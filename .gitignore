@@ -1,0 +1,65 @@
+# 个人记忆和认证材料
+memories/
+**/memories/
+MEMORY.md
+**/MEMORY.md
+memory_summary.md
+**/memory_summary.md
+raw_memories.md
+rollout_summaries/
+**/rollout_summaries/
+auth.json
+**/auth.json
+
+# 数据库及 SQLite 运行文件
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# 会话、日志、缓存、插件缓存和 worktrees
+sessions/
+**/sessions/
+logs/
+**/logs/
+cache/
+**/cache/
+plugins/cache/
+worktrees/
+**/worktrees/
+
+# 凭据和本机环境
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.codex/
+.codex/config.toml
+config.toml
+config.local.toml
+config.machine.toml
+**/config.local.toml
+**/config.machine.toml
+
+# 构建依赖、缓存、备份和临时结果
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+**/node_modules/
+dist/
+build/
+.cache/
+**/.cache/
+tmp/
+temp/
+*.bak
+*.backup
+*.tmp
+*~

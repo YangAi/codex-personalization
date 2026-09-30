@@ -1,0 +1,16 @@
+# 人工合并基线：不是完整 config.toml，也不是原生 include 文件。
+# 仅包含本快照合同允许的白名单字段。
+model = "gpt-6-astra"
+model_reasoning_effort = "high"
+personality = "pragmatic"
+service_tier = "priority"
+
+[agents]
+max_depth = 2
+max_threads = 20
+
+[features]
+skills = true
+multi_agent = true
+goals = true
+js_repl = false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Complexity Review"
+  short_description: "Review code for removable complexity"
+  default_prompt: "Use $complexity-review to review this diff for over-engineering and removable complexity."

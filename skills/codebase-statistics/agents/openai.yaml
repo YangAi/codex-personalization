@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Statistics"
+  short_description: "Measure code, docs, tests, and coverage"
+  default_prompt: "Use $codebase-statistics to produce a module-level code, documentation, test, and coverage report for this repository."

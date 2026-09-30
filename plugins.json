@@ -1,0 +1,17 @@
+{
+  "plugins": {
+    "browser@openai-bundled": true,
+    "codex-app-tools@openai-bundled": true,
+    "computer-use@openai-bundled": true,
+    "documents@openai-primary-runtime": true,
+    "github@openai-curated": true,
+    "pdf@openai-primary-runtime": true,
+    "presentations@openai-primary-runtime": true,
+    "sentry@openai-curated": true,
+    "spreadsheets@openai-primary-runtime": true,
+    "superpowers@superpowers-dev": true,
+    "template-creator@openai-primary-runtime": true,
+    "unified-computer-use@openai-bundled": true,
+    "visualize@openai-bundled": true
+  }
+}

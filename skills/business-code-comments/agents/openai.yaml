@@ -1,0 +1,4 @@
+interface:
+  display_name: "业务代码注释"
+  short_description: "逐文件核对并精简注释，讲清职责与调用边界，随改动同步维护"
+  default_prompt: "使用 $business-code-comments，检查本次修改的每个手写源码文件，按真实需要补、改、删注释，并核对说明与实现一致。"

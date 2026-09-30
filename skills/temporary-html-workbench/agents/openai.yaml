@@ -1,0 +1,4 @@
+interface:
+  display_name: "临时 HTML 工作台"
+  short_description: "生成 /tmp 下的临时阅读和 review 页面"
+  default_prompt: "使用 $temporary-html-workbench 为这个复杂 review 或报告生成一次性的 /tmp HTML 工作台；正式 Markdown/代码/证据是事实源，HTML 只面向人阅读、即用即抛。"

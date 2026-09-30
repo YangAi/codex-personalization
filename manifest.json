@@ -1,0 +1,2137 @@
+{
+  "metadata": {
+    "snapshot_date": "2026-09-30",
+    "auto_sync": false,
+    "source_roots": [
+      "~/.codex",
+      "~/.agents"
+    ],
+    "generated_files_excluded": [
+      ".gitignore",
+      "README.md",
+      "config/common.toml",
+      "plugins.json",
+      "manifest.json"
+    ]
+  },
+  "files": [
+    {
+      "target": "agents/bounded-worker.toml",
+      "source": "~/.codex/agents/bounded-worker.toml",
+      "sha256": "87139a6b45fa880e1d75c71e79e1a9c18a076b8b00b824b7dc470e63f325c42f",
+      "executable": false
+    },
+    {
+      "target": "agents/correctness-reviewer.toml",
+      "source": "~/.codex/agents/correctness-reviewer.toml",
+      "sha256": "e72f9629951b08dcc372422c595532efb91ad0db45ce7abc826028b220ef9aa5",
+      "executable": false
+    },
+    {
+      "target": "agents/protocol-worker.toml",
+      "source": "~/.codex/agents/protocol-worker.toml",
+      "sha256": "253e9b27d2d8e90015590d0e93e813b559966ea7537eb16ed1fb15cb5bac8f27",
+      "executable": false
+    },
+    {
+      "target": "agents/scope-reviewer.toml",
+      "source": "~/.codex/agents/scope-reviewer.toml",
+      "sha256": "f436a34d2be21944896afd72396181df6a5aa51cfcfce0167130c1ca63314d33",
+      "executable": false
+    },
+    {
+      "target": "global/AGENTS.md",
+      "source": "~/.codex/AGENTS.md",
+      "sha256": "1e789c2f01867d8da431ff0efcb184051081be4a6438af66d84e59eb947d9ce4",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/LICENSE",
+      "source": "~/.agents/skills/archify/LICENSE",
+      "sha256": "2f724fa953b4eaa8ec75fa56919ce474b57adce54d2456a3791510bc53735cbd",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/SKILL.md",
+      "source": "~/.agents/skills/archify/SKILL.md",
+      "sha256": "fe4445b1c33706e8dc70c805cd1609272c1194a6dff1c5c8251abda3ca88cf4b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/assets/template.html",
+      "source": "~/.agents/skills/archify/assets/template.html",
+      "sha256": "95886aa9c7e466cf81fa3b26e90e4338c1e5fc7460477549626a97061791a58c",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/bin/archify.mjs",
+      "source": "~/.agents/skills/archify/bin/archify.mjs",
+      "sha256": "ed7b3f657c922d2c11523cca78d43b8e6e09b7a3245ec1319cf5145aad2a4cc4",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/bin/open-artifact.mjs",
+      "source": "~/.agents/skills/archify/bin/open-artifact.mjs",
+      "sha256": "add1722186683c12770c575585bbb8774919c15b87361e10d2fe834623223159",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/bin/preview.mjs",
+      "source": "~/.agents/skills/archify/bin/preview.mjs",
+      "sha256": "c1f470655f3d09cf1a2f6745ab3cec407e5246926237b92a67d673c74e339e02",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/bin/visual-check.mjs",
+      "source": "~/.agents/skills/archify/bin/visual-check.mjs",
+      "sha256": "1c7bf59b871ae2333919e034e79cd506a51be4a51ad93689bde35c809a07ae5c",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/delta/architecture-delta.mjs",
+      "source": "~/.agents/skills/archify/delta/architecture-delta.mjs",
+      "sha256": "c89203f7f4954adc5626246f5dbf8b26486d7c3631c5978487fc664aaa0ed64f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/agent-run.lifecycle.json",
+      "source": "~/.agents/skills/archify/examples/agent-run.lifecycle.json",
+      "sha256": "af939579dcafc8b4c49f09594591577994398aee57a57369d4c791dfc0d85a42",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/agent-tool-call.workflow.json",
+      "source": "~/.agents/skills/archify/examples/agent-tool-call.workflow.json",
+      "sha256": "9c94c8c0b2104478b77befb4cc5e343d381acba6e66645ab17616fde20b60e05",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/async-job-roundtrip.sequence.json",
+      "source": "~/.agents/skills/archify/examples/async-job-roundtrip.sequence.json",
+      "sha256": "545f20920c89b69c2bb1f15508d5543fddbeb15cffba61e102206e04bd5a5cd9",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/cache-miss-request.sequence.json",
+      "source": "~/.agents/skills/archify/examples/cache-miss-request.sequence.json",
+      "sha256": "4bbaa6ca3cd4036002fd5d0f3a332eb922cec69d09bac3d7925f95beb4308389",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/checkout-platform.base.architecture.json",
+      "source": "~/.agents/skills/archify/examples/checkout-platform.base.architecture.json",
+      "sha256": "c112195e7285e3e4aedaeab3e1f85f5891d30fccc2c260aebe4e1da12c80cf84",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/checkout-platform.head.architecture.json",
+      "source": "~/.agents/skills/archify/examples/checkout-platform.head.architecture.json",
+      "sha256": "e3aaf47f77afeadafc81c6ce853dc1df68cc1e6932dec972cf478f4008fdda99",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/dataflow-product-analytics.html",
+      "source": "~/.agents/skills/archify/examples/dataflow-product-analytics.html",
+      "sha256": "3c30dd770f181415c11ec0b0526d86991af2177fb790182ecb7bf47d0c798cd7",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/deployment-release.lifecycle.json",
+      "source": "~/.agents/skills/archify/examples/deployment-release.lifecycle.json",
+      "sha256": "735c2c5819266e6ea2a71775b6eefce98b53030ce90cb721dc8e1d022ce5be71",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/event-stream.dataflow.json",
+      "source": "~/.agents/skills/archify/examples/event-stream.dataflow.json",
+      "sha256": "a92d6597ddbe164f395da32a7d4b33cfae08edd7d9600a6fb45a2058e5bbb43e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/incident-response.workflow.json",
+      "source": "~/.agents/skills/archify/examples/incident-response.workflow.json",
+      "sha256": "5c760c82eee545dfb7da38a4e628059d7891af4cfbfc13c8a7009ea64f69aa1b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/lifecycle-agent-run.html",
+      "source": "~/.agents/skills/archify/examples/lifecycle-agent-run.html",
+      "sha256": "9ef047c4a029fa4649d84a0c299552a5d02f31ac0e3a51b7187b6696f33ed718",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/product-analytics.dataflow.json",
+      "source": "~/.agents/skills/archify/examples/product-analytics.dataflow.json",
+      "sha256": "6fa38a7ccedf96da592d60b392783b846188eaa3ec9136c6dc06ca020e43a110",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/production-deployment.architecture.json",
+      "source": "~/.agents/skills/archify/examples/production-deployment.architecture.json",
+      "sha256": "738e9c7f22e4e6e88f5aafc087dc58409105927daa9a79aaf240c8393654494f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/release-delivery.workflow.json",
+      "source": "~/.agents/skills/archify/examples/release-delivery.workflow.json",
+      "sha256": "e5c880417eac1623923c3dd5461e0c78acd762e1621a28bd53fc14a84cad6a91",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/sequence-cache-miss-request.html",
+      "source": "~/.agents/skills/archify/examples/sequence-cache-miss-request.html",
+      "sha256": "738d651b8c3f3ff8b5b5298834cbd8b7acda5f46a456c5be031647cbc6eb2216",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/web-app-rendered.html",
+      "source": "~/.agents/skills/archify/examples/web-app-rendered.html",
+      "sha256": "b1753910784abc7e37952868051861c2c90d953aeb80342ebb59febdeec87612",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/web-app.architecture.json",
+      "source": "~/.agents/skills/archify/examples/web-app.architecture.json",
+      "sha256": "483350f5297df682aba4e4a0fa491307ce3d3abd725ae4df07fab177490752cf",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/examples/workflow-agent-tool-call-rendered.html",
+      "source": "~/.agents/skills/archify/examples/workflow-agent-tool-call-rendered.html",
+      "sha256": "a7a3b2836f7f5795173db40527a9d2df1c53c99ac3a08049617ccef3072629c0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/package-lock.json",
+      "source": "~/.agents/skills/archify/package-lock.json",
+      "sha256": "ac3759587e5a5ecbae168fec63ac4dfda0cfa8d232f752597117076648798dcb",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/package.json",
+      "source": "~/.agents/skills/archify/package.json",
+      "sha256": "db735316d5cd20586f25b25d6c3cd8d8cbd31726767698df73ab815e53625104",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/recipes/scenarios.mjs",
+      "source": "~/.agents/skills/archify/recipes/scenarios.mjs",
+      "sha256": "8220aeaae507dcecedd4e544940b4db46accb0502b2bb512e87ca2ed6670e07f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/references/authoring-contract.md",
+      "source": "~/.agents/skills/archify/references/authoring-contract.md",
+      "sha256": "35220be7dee5792d630e0b5d5a3e4d57ddf16a497015a4674d0fdb0910f7811b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/references/delivery-contract.md",
+      "source": "~/.agents/skills/archify/references/delivery-contract.md",
+      "sha256": "15d2fb47412288c5a489c402877bf92e774d10f481f16f9d1af2fdd907fc0ba6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/references/viewer-runtime.md",
+      "source": "~/.agents/skills/archify/references/viewer-runtime.md",
+      "sha256": "dc0d9ffe6b9987d73d2d48710fce5ab4c120bbf1940ff1eb9355259c5d4f32b6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/architecture/grid.mjs",
+      "source": "~/.agents/skills/archify/renderers/architecture/grid.mjs",
+      "sha256": "f6de99c32436feed3378b0ddef516bb4732ff27a89c543b50635d4d14a15a55a",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/architecture/render-architecture.mjs",
+      "source": "~/.agents/skills/archify/renderers/architecture/render-architecture.mjs",
+      "sha256": "c49ba91dd57d78bd2a3a5852ba1cdc8bf6b2afd1d96845ff3b240bdae55c5be0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/dataflow/README.md",
+      "source": "~/.agents/skills/archify/renderers/dataflow/README.md",
+      "sha256": "18c4f86ba62fcee371d9fe38094625b3a68cc76231c36ab8c8124acb4c1ffa42",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/dataflow/render-dataflow.mjs",
+      "source": "~/.agents/skills/archify/renderers/dataflow/render-dataflow.mjs",
+      "sha256": "89b173216c638017baa24e90a6c42ab9ce13d7e43eb2371aa871109563a5a1a4",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/lifecycle/README.md",
+      "source": "~/.agents/skills/archify/renderers/lifecycle/README.md",
+      "sha256": "ec9b27ebf4c6a8fa675f11995c47753d3283423bac09980a4cd476d6bae9a9f8",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/lifecycle/render-lifecycle.mjs",
+      "source": "~/.agents/skills/archify/renderers/lifecycle/render-lifecycle.mjs",
+      "sha256": "ac37f1afed1a1d9b70bcae3113edb1d945b0699e11efaeda9e35f03ba3cb56cf",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/sequence/README.md",
+      "source": "~/.agents/skills/archify/renderers/sequence/README.md",
+      "sha256": "c18894766441faa0d1c88fe02a96f0eabe05e1d477463f8ec52b94728cec3b88",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/sequence/render-sequence.mjs",
+      "source": "~/.agents/skills/archify/renderers/sequence/render-sequence.mjs",
+      "sha256": "f6ce2758522405343dcf13f3de20407a00a1f079b2eca67c8518bbc015e83ace",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/cli.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/cli.mjs",
+      "sha256": "0d221a5368b61d09ea4f21d14c6c31b2fea48b3b49edb205021261a068c271a8",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/diagnostics.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/diagnostics.mjs",
+      "sha256": "27ac252f47abbda260643f7400c126bab840aca5c050005d721ae32b87744136",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/engineering-profiles.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/engineering-profiles.mjs",
+      "sha256": "7e99f9d5423f66cc9ab6224da56dc2d5aa6c6faec29178034794e9db6b5b2889",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/generated-validators.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/generated-validators.mjs",
+      "sha256": "89201a8f0916991b597f620891a885c697540de621fd4c0e836fca57acaba102",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/geometry.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/geometry.mjs",
+      "sha256": "71e5ee761fced528afa613821e4d4ad47699e1067b83439a1152617536b4cf23",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/layout-report.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/layout-report.mjs",
+      "sha256": "44c2f74a20e483dd37dae6791ede39284ce3bac1a2a13872d2912999e8504df5",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/legend.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/legend.mjs",
+      "sha256": "d195da3f1c5fceaf09d994335de7e95b891d6a53147f763be7c5224f26036887",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/output-path.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/output-path.mjs",
+      "sha256": "9c61692cf9debc99f5cb86e0df8c474d0665921345fecdfc13ded3828c94f0a8",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/repository-evidence.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/repository-evidence.mjs",
+      "sha256": "e36c109c84b338ea77d2ae74e9fa9ffe4317e7780a2be8d4d78e588ddb387677",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/text-fit.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/text-fit.mjs",
+      "sha256": "35b6ef2c64d88c1ea4e5aab2af7c4e8a2c2e1be62db71263787d39a9797e7dea",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/utils.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/utils.mjs",
+      "sha256": "c99f5f7744031413cc289dd2628ad0ff514ba3a8ac602da24b8c8ef9e0c63e0c",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/shared/validator.mjs",
+      "source": "~/.agents/skills/archify/renderers/shared/validator.mjs",
+      "sha256": "7460d7fcbcdf710649256c5e96142ae26d807a655d3296ee8caf7f5e158622cc",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/workflow/README.md",
+      "source": "~/.agents/skills/archify/renderers/workflow/README.md",
+      "sha256": "dea221f672ce8cc2d8c7bdd850ee10d75cc7289915d3ab58ce2fdedf1a145592",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/renderers/workflow/render-workflow.mjs",
+      "source": "~/.agents/skills/archify/renderers/workflow/render-workflow.mjs",
+      "sha256": "4f8e16ca648b485486ce4ff7c7d0dba4ec5af4a2d0ec8c9f41c7208ae9baba68",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/README.md",
+      "source": "~/.agents/skills/archify/schemas/README.md",
+      "sha256": "a280d6f9fee20ad7f0e75e43b82675d85f89578d6743519e1e19888d307a4d73",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/architecture.schema.json",
+      "source": "~/.agents/skills/archify/schemas/architecture.schema.json",
+      "sha256": "2f2fad88bed1b408a9fd65d62f94f86c43eeefa2e82ff11edc8a2a5f20ac1a07",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/common.schema.json",
+      "source": "~/.agents/skills/archify/schemas/common.schema.json",
+      "sha256": "7cbd0cfff3715fb89a50c75188c7893db853f7f27a821522142717300da1c3e4",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/dataflow.schema.json",
+      "source": "~/.agents/skills/archify/schemas/dataflow.schema.json",
+      "sha256": "436a03b806061f623fbe9913a1476e61c8af2273047620bc91a823249bb15356",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/lifecycle.schema.json",
+      "source": "~/.agents/skills/archify/schemas/lifecycle.schema.json",
+      "sha256": "3dc62d8d382e1495c5b43b5a4570716bd57e8e9e02f46b447ba37896b0cf917c",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/sequence.schema.json",
+      "source": "~/.agents/skills/archify/schemas/sequence.schema.json",
+      "sha256": "2da7f92f6fdf12d218edfc4a0b96c494bcf96572982152be002cf5cabf04f272",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/schemas/workflow.schema.json",
+      "source": "~/.agents/skills/archify/schemas/workflow.schema.json",
+      "sha256": "4c0d90c4216b8c0fb456dd0912048d00ecc363b6c0cb53faa2837c3d729b2608",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/scripts/check-render-output.mjs",
+      "source": "~/.agents/skills/archify/scripts/check-render-output.mjs",
+      "sha256": "aec2aa7e56993707248307f596bfcce9a5adbb0af1593f2d2ed5a309de8cd8da",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/scripts/generate-validators.mjs",
+      "source": "~/.agents/skills/archify/scripts/generate-validators.mjs",
+      "sha256": "a5f5f67d3cd4675b16fa620043a5463f3c15aad89afb1b0c7cf42cf35e883f9a",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/scripts/render-examples.mjs",
+      "source": "~/.agents/skills/archify/scripts/render-examples.mjs",
+      "sha256": "a173a053fb26c0ac3cd72eb9b4e50411e67ca8c50bec57f05d4ca8ba79db2c0b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/adaptive-reader-layout.test.mjs",
+      "source": "~/.agents/skills/archify/test/adaptive-reader-layout.test.mjs",
+      "sha256": "574f67a534057df75d968c96c8bf4c6d1ae8a635e1bb6d93d665c0fb24ff6557",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/animation.test.mjs",
+      "source": "~/.agents/skills/archify/test/animation.test.mjs",
+      "sha256": "74f2bed95bbd660cd7ea51a9bc40d526cd82d8aca07bbf2ae0c8a155d813f8bf",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/architecture-delta.test.mjs",
+      "source": "~/.agents/skills/archify/test/architecture-delta.test.mjs",
+      "sha256": "6b1bbcda1540256a5836d9cf2697fabcf793adc8150dc95be94b838c8b38fbf9",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/authored-reachability.test.mjs",
+      "source": "~/.agents/skills/archify/test/authored-reachability.test.mjs",
+      "sha256": "b243c1568c8470a28cfbebc6b9db4dfe0302e7f37f5c451ccffec53de23fd01b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/authoring-safety-contract.test.mjs",
+      "source": "~/.agents/skills/archify/test/authoring-safety-contract.test.mjs",
+      "sha256": "3d10473045b4e253e90ec8dd862133634dce971d0f09408b4debd08604f8012a",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/automatic-port-spread.test.mjs",
+      "source": "~/.agents/skills/archify/test/automatic-port-spread.test.mjs",
+      "sha256": "c067dcb02a57576ab282ebb6203c3056d9211c15300c413f0a209f4eee4044f5",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/chapter-delta-preview.test.mjs",
+      "source": "~/.agents/skills/archify/test/chapter-delta-preview.test.mjs",
+      "sha256": "c15569c4d0c3c15d38ae9f0364e1ded90d1a610833f00f21d73f52120ce905b0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/chapter-handoff.test.mjs",
+      "source": "~/.agents/skills/archify/test/chapter-handoff.test.mjs",
+      "sha256": "83afb2aef107bceaeec9749b35440be46ec160d5e115dd73cba6c4efc4f826d0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/chapter-rail.test.mjs",
+      "source": "~/.agents/skills/archify/test/chapter-rail.test.mjs",
+      "sha256": "968515a2bec290f820bbdebe67e1388f7951f7ff8392b2a93244983ec865f5a2",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/cli.test.mjs",
+      "source": "~/.agents/skills/archify/test/cli.test.mjs",
+      "sha256": "35f3fd3532b1341ac9c6ceab3d855e63abc7160b95502aa3c75c64e1cb3bec6f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/community-proof-intake.test.mjs",
+      "source": "~/.agents/skills/archify/test/community-proof-intake.test.mjs",
+      "sha256": "2ba9ed1daf4df30e985b608609c4a6524cbbbe884d02ca1bf225288d7762ac77",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/cursor-onboarding.test.mjs",
+      "source": "~/.agents/skills/archify/test/cursor-onboarding.test.mjs",
+      "sha256": "eda54bcffd77ffc238f1c45cf8094a203697a44a7bb4587196ee2c8cb59124b6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/degraded.test.mjs",
+      "source": "~/.agents/skills/archify/test/degraded.test.mjs",
+      "sha256": "b7cdbd22d594c627a4d8b0b6403e403a0599df9229c561c9bb435ce200ce1344",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/delivery-contract.test.mjs",
+      "source": "~/.agents/skills/archify/test/delivery-contract.test.mjs",
+      "sha256": "1da27d15e987bc74a8a3db98e5db5ad8da3356aceffc9f094fb16ce3b864a042",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/diagram-guide.test.mjs",
+      "source": "~/.agents/skills/archify/test/diagram-guide.test.mjs",
+      "sha256": "7b3c430a9849c8f5622c1486ac01dd413da1cf2c41735107680158fe5ef87d55",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/engineering-profile.test.mjs",
+      "source": "~/.agents/skills/archify/test/engineering-profile.test.mjs",
+      "sha256": "d5419dc45da1927a2cac1b998fdd5d1bbdbc68369ccb17cffaf4d98a90e0e242",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/finder.test.mjs",
+      "source": "~/.agents/skills/archify/test/finder.test.mjs",
+      "sha256": "212f64d7880473e534ae16a607b73cc76d183ec82480666fefee5b10a7b4f94e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/fixtures/v1-baseline/agent-run.lifecycle.json",
+      "source": "~/.agents/skills/archify/test/fixtures/v1-baseline/agent-run.lifecycle.json",
+      "sha256": "b2264f4b2eff23e69b3dc79922062e942fc64ed0bec4f939fa53dda3cacd82d6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/fixtures/v1-baseline/agent-tool-call.workflow.json",
+      "source": "~/.agents/skills/archify/test/fixtures/v1-baseline/agent-tool-call.workflow.json",
+      "sha256": "4903056b3634e02cce9fd7c71b61fb27e6db455480c8d776a7005346b3afc564",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/fixtures/v1-baseline/cache-miss-request.sequence.json",
+      "source": "~/.agents/skills/archify/test/fixtures/v1-baseline/cache-miss-request.sequence.json",
+      "sha256": "047914c4dc4ed753b6b9f100ebaf6e7f15f9b72af0913e3a8e7a223bdef39aaa",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/fixtures/v1-baseline/product-analytics.dataflow.json",
+      "source": "~/.agents/skills/archify/test/fixtures/v1-baseline/product-analytics.dataflow.json",
+      "sha256": "6da9959f729d81c4cdf8895fb6611080ff0368c3cde48b00b0081495a006140d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/fixtures/v1-baseline/web-app.architecture.json",
+      "source": "~/.agents/skills/archify/test/fixtures/v1-baseline/web-app.architecture.json",
+      "sha256": "5fb15d0e0f7e5ed3a1a3f2e7ee406fb50aae126818c58db24f77236b07dd63f6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/gallery.test.mjs",
+      "source": "~/.agents/skills/archify/test/gallery.test.mjs",
+      "sha256": "eeda6e3ab71411724a1464819bbf0df9e88de7e2dd5f5731a93ec3709e570bc0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/generate-validators.test.mjs",
+      "source": "~/.agents/skills/archify/test/generate-validators.test.mjs",
+      "sha256": "d7c09443154ae5a7a030ab91857fcee1e6a302c4e6a8dd95e9669585d82f87b9",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/geometry.test.mjs",
+      "source": "~/.agents/skills/archify/test/geometry.test.mjs",
+      "sha256": "4f0507b0ccafb188b470f6e69a993ac506c1716bc653763be66f3bd113ba8b26",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/golden.mjs",
+      "source": "~/.agents/skills/archify/test/golden.mjs",
+      "sha256": "ad0a1e34a43d4ab07a97fbca5c2d2358162a240fabda3a69d419bce6631ea6b7",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/grid.test.mjs",
+      "source": "~/.agents/skills/archify/test/grid.test.mjs",
+      "sha256": "ebf1cd47535148c43b578eb10df0260f0f55cb6811d06c01375fbb408bf2cf6b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/guide-page.test.mjs",
+      "source": "~/.agents/skills/archify/test/guide-page.test.mjs",
+      "sha256": "cb7b40ffbca2a901b59e9bb0a2318e53d654d5caf7e9010b88580b1e26002043",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/guide.test.mjs",
+      "source": "~/.agents/skills/archify/test/guide.test.mjs",
+      "sha256": "8c0d8db6ba3a79d902fdb89d77c75518b232a52153794ec70e28056d3d2e2b68",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/guided-views.test.mjs",
+      "source": "~/.agents/skills/archify/test/guided-views.test.mjs",
+      "sha256": "dad2d7e93ce550657a039bb9a8fec6d248f3c568f1fd5d657945314ed4dc7f06",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/intent-trace.test.mjs",
+      "source": "~/.agents/skills/archify/test/intent-trace.test.mjs",
+      "sha256": "c5dec206aa9a45a57c0ea20b369d9c7332506d1d3fbef228ce43ca2d50e08e33",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/landing.test.mjs",
+      "source": "~/.agents/skills/archify/test/landing.test.mjs",
+      "sha256": "b8bdaf3f2494394c1ae4d300567ecef03a834ea1186ab6b93419d15c8b14979e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/layout-rules.test.mjs",
+      "source": "~/.agents/skills/archify/test/layout-rules.test.mjs",
+      "sha256": "ef503bdc8c3eb99fcfab6e0352c28b7d9499c7eefe76352b472bebad0867a852",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/legend-contract.test.mjs",
+      "source": "~/.agents/skills/archify/test/legend-contract.test.mjs",
+      "sha256": "b60d1587d6e60987f796223f4ed87842590616c1c6544cce3f02007e1867241d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/motion-governor.test.mjs",
+      "source": "~/.agents/skills/archify/test/motion-governor.test.mjs",
+      "sha256": "02609189ef79e6b44f9b5b6c1a5c1716886201714fb16212eeb038ab12785b8c",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/open-artifact.test.mjs",
+      "source": "~/.agents/skills/archify/test/open-artifact.test.mjs",
+      "sha256": "fab9d65f5ed0844182b0ee62ced9412e364179960ef65fee020b0d23d977eb55",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/ordinary-model-floor.test.mjs",
+      "source": "~/.agents/skills/archify/test/ordinary-model-floor.test.mjs",
+      "sha256": "4927b007f21a926b638ce33704450c0b3515f649c137bddfa6fdbd938fe158e6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/output-path.test.mjs",
+      "source": "~/.agents/skills/archify/test/output-path.test.mjs",
+      "sha256": "ad4bf9b4256d2c4cf10721a75ae61372ae6d13a6e1bea2dd46fd2074c0cafb9f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/presentation.test.mjs",
+      "source": "~/.agents/skills/archify/test/presentation.test.mjs",
+      "sha256": "9c0fd988a3123762218093ddb8b8189998272318695347ed6fb924cec490280a",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/preset-tryon.test.mjs",
+      "source": "~/.agents/skills/archify/test/preset-tryon.test.mjs",
+      "sha256": "92c45df6deac7ccefcb8c1c38ad0f0ba7f42ddd737e5ef0baa9d15aa57ef1719",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/preview-contract.test.mjs",
+      "source": "~/.agents/skills/archify/test/preview-contract.test.mjs",
+      "sha256": "170e7576bb8bb18fa90538759b07111e03d840d76a46c419489c26d58250b95e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/preview.test.mjs",
+      "source": "~/.agents/skills/archify/test/preview.test.mjs",
+      "sha256": "26fcd349cd3f97d6bc79831b0c803886c196363a7f9ca9ad1ebcac54b8cbceb2",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/proof-aperture.test.mjs",
+      "source": "~/.agents/skills/archify/test/proof-aperture.test.mjs",
+      "sha256": "f393b9935bb9d915e301a1bf974b67faa72161a2717d6b65077e1060280e9af2",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/reach-share-card.test.mjs",
+      "source": "~/.agents/skills/archify/test/reach-share-card.test.mjs",
+      "sha256": "d10c7241364fbf7bd9c0b31a19120ed430cb5aad12b03eb2c5985fb973ae9870",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/readme-showcase.test.mjs",
+      "source": "~/.agents/skills/archify/test/readme-showcase.test.mjs",
+      "sha256": "c0cff7ac097b381a38d01d55756e43a5badb0ba9f8c9b44d22df99c17cf3383d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/real-repository-proof.test.mjs",
+      "source": "~/.agents/skills/archify/test/real-repository-proof.test.mjs",
+      "sha256": "564675919c22b00bd4621dc64e4a59ec22ace29d7d08233447c8ba8cb7e54354",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/relationship-direct-explorer.test.mjs",
+      "source": "~/.agents/skills/archify/test/relationship-direct-explorer.test.mjs",
+      "sha256": "573aa835cc072b37246d0c1464a866ddb9a340abc8609354d34d3b714aab6ee0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/relationship-lens.test.mjs",
+      "source": "~/.agents/skills/archify/test/relationship-lens.test.mjs",
+      "sha256": "6a9cb990d250b4cc98d11cab2cd66db094d75293bb387e7396f8de9a5982a97d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/relationship-permalink.test.mjs",
+      "source": "~/.agents/skills/archify/test/relationship-permalink.test.mjs",
+      "sha256": "6b08ecc09f22da5789b15a2b5ac57b05d6e2e9325dff3c992cb73076010f0386",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/relationship-pulse.test.mjs",
+      "source": "~/.agents/skills/archify/test/relationship-pulse.test.mjs",
+      "sha256": "c15ac8f463ca7978dd48c18698b8700ae408ae05a9eebfd334425d74fad96c18",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/release-identity.test.mjs",
+      "source": "~/.agents/skills/archify/test/release-identity.test.mjs",
+      "sha256": "261333e256394ada3beecda8df429f3c5137f858e06cb00807840dcb4283e808",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/release-package-gates.test.mjs",
+      "source": "~/.agents/skills/archify/test/release-package-gates.test.mjs",
+      "sha256": "9edf46263f1d010a40d8e1987b0af1c19dfc2fed050c80c5246ef69707dd9f5d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/render-output-checks.test.mjs",
+      "source": "~/.agents/skills/archify/test/render-output-checks.test.mjs",
+      "sha256": "85b6f69159295fa9f7e47418a2c3e881636d72c4dbe3f73ec5d8ba5f828885d8",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/repair-receipt.test.mjs",
+      "source": "~/.agents/skills/archify/test/repair-receipt.test.mjs",
+      "sha256": "277b4c881c00be8ce478de6909844be20e196af9b13e0798610a888d032119f4",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/repository-evidence.test.mjs",
+      "source": "~/.agents/skills/archify/test/repository-evidence.test.mjs",
+      "sha256": "f98e6cbcb0495a412d5d895c95c9c73c6e197ddb4c17d1011267e7940fb3532b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/route-journey.test.mjs",
+      "source": "~/.agents/skills/archify/test/route-journey.test.mjs",
+      "sha256": "baf4a0ec8ca67e781840136d57c18e7580bc9edede8763d2d124441698bfc45f",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/route-probe.test.mjs",
+      "source": "~/.agents/skills/archify/test/route-probe.test.mjs",
+      "sha256": "71ea0d2365bfcb492fd84dd4e3945d96dfe0115eb2614921ee738805a661158e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/route-share-card.test.mjs",
+      "source": "~/.agents/skills/archify/test/route-share-card.test.mjs",
+      "sha256": "13a644ee37a39c098dcaa2804c230a9c63653627798f125f5d2a438ea0d61b18",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-camera.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-camera.test.mjs",
+      "sha256": "1243637d25754827f981dd4b3099d8dbf95d7b6d8a3ba66deda59dfdd9627a64",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-flow.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-flow.test.mjs",
+      "sha256": "305dad25e06dc01825f01cb6889411cc7a6db36ceaac624f7bc6c6136ce53a76",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-legend-gateway.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-legend-gateway.test.mjs",
+      "sha256": "c9d8b6543c4ea4954cfecaf5c234ef075400056c0084004ac11d1925915788ef",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-lens.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-lens.test.mjs",
+      "sha256": "d7a5532c3df8fa2e95d5b5d7b3648a8e95b6974ab379846a6e15e12b89c8795b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-passport.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-passport.test.mjs",
+      "sha256": "7a133e5e95abedfa0820aff7e98c076e50191ed9272d4b6859a025c969446617",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-radar.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-radar.test.mjs",
+      "sha256": "d96c3065be592136050d47d4d690f795aab4e20b0f243dfd713b192914623de8",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/semantic-zoom.test.mjs",
+      "source": "~/.agents/skills/archify/test/semantic-zoom.test.mjs",
+      "sha256": "7b0106565104340c1809694098a53b1d4640cc50e8055735c055e0656cba6288",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/settled-flow.test.mjs",
+      "source": "~/.agents/skills/archify/test/settled-flow.test.mjs",
+      "sha256": "e079d492252d77612439fc055a6d79ef545829b12539aefac496f796ac90165e",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/share-card-export.test.mjs",
+      "source": "~/.agents/skills/archify/test/share-card-export.test.mjs",
+      "sha256": "c6c8559c55aba4f6233c837caa2cadec57b131d6bd10ef5148359c73863b1596",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/skill-metadata.test.mjs",
+      "source": "~/.agents/skills/archify/test/skill-metadata.test.mjs",
+      "sha256": "cdce3c00385ae3964395e17a6c804072cc72991ef3345f1c561af3c33cb9a4e6",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/start-page.test.mjs",
+      "source": "~/.agents/skills/archify/test/start-page.test.mjs",
+      "sha256": "2b30cb4d67924c3413bea387672a4fdcf8a8e2e98fffc207763ab6619c7246b1",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-beat-navigator.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-beat-navigator.test.mjs",
+      "sha256": "6b6c0ab5b396e8a608d337cd8e351d4118a75678a5d90620943249b1bc53d7b0",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-carrier.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-carrier.test.mjs",
+      "sha256": "05143cd9c5f28ac5041fcb46daddf830ac171c0bf72335a8f9623a14916bf8bc",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-director-strip.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-director-strip.test.mjs",
+      "sha256": "be1283b9cc53fd86d42e56322970b78194e5817edc99e01d81dcfe9cb069f1a2",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-follow-camera.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-follow-camera.test.mjs",
+      "sha256": "1b7b660dc322da296b4374e0af0e63e69ff3c6aa83de153142c3bc743582e1ff",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-horizon.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-horizon.test.mjs",
+      "sha256": "4136e9b4e296048e422f44d64e3d10f9d81884d1a6f099d5eb0c33c4c1e5d8dd",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-moment-link.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-moment-link.test.mjs",
+      "sha256": "7cab7c13d68abc60de25aa112a6ba5e6034dc4a9b5c81cdec388e83e0d18429d",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-shelf.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-shelf.test.mjs",
+      "sha256": "b734d038ca09136f46b5b514d1f19b8ca8bfa3377839d27cbcc338179c7da210",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/story-trail.test.mjs",
+      "source": "~/.agents/skills/archify/test/story-trail.test.mjs",
+      "sha256": "9ec4a06fcd365cc7a4ecc31927a004d98a62bab0eb6f3dd9feefa4e9f7ae009b",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/toolbar-polish.test.mjs",
+      "source": "~/.agents/skills/archify/test/toolbar-polish.test.mjs",
+      "sha256": "560db4791626da4d3dabcdc100b10eef1de22ad5bb83236cf4aa8195e3cccc36",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/v1-compatibility.test.mjs",
+      "source": "~/.agents/skills/archify/test/v1-compatibility.test.mjs",
+      "sha256": "fcec9a325d6028078bc3c47b3748e4202e677c469b6b8ea466bc2a82193fe234",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/visual-check.test.mjs",
+      "source": "~/.agents/skills/archify/test/visual-check.test.mjs",
+      "sha256": "ceaa480318366127a363bd184cc8a2869ecb201d8405868d518d2d1cd49340fa",
+      "executable": false
+    },
+    {
+      "target": "skills/archify/test/webm-artifact.smoke.mjs",
+      "source": "~/.agents/skills/archify/test/webm-artifact.smoke.mjs",
+      "sha256": "2933354f291325f55b0915cb558cb7770bd1bf40512aa3a256d14181b7e0929b",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-shangri-la-template/SKILL.md",
+      "source": "~/.codex/skills/artifact-template-shangri-la-template/SKILL.md",
+      "sha256": "5e5398c280c0dff467a7aecefbba3ac725d0b9ee1520877b2c70aeef2b7766cc",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-shangri-la-template/agents/openai.yaml",
+      "source": "~/.codex/skills/artifact-template-shangri-la-template/agents/openai.yaml",
+      "sha256": "8d732bb52711514c7c9deb662102aa0b4174408b376ea570f80043fb543409ec",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-shangri-la-template/artifact-template.json",
+      "source": "~/.codex/skills/artifact-template-shangri-la-template/artifact-template.json",
+      "sha256": "809c64b42be1f603434873698306295e5344a7871d8a173d6665b89470f62b78",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-shangri-la-template/assets/preview.png",
+      "source": "~/.codex/skills/artifact-template-shangri-la-template/assets/preview.png",
+      "sha256": "b5342db39194a1482c0738ba9371eb5d4798120815da26bb24e1386b9977f53a",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-shangri-la-template/assets/reference.pptx",
+      "source": "~/.codex/skills/artifact-template-shangri-la-template/assets/reference.pptx",
+      "sha256": "62263d740bdd70f9c96829e51f2a2745b078ae3992928803335b8c45acbed65d",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/SKILL.md",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/SKILL.md",
+      "sha256": "dc45160ab18d529b9a9826834c59212e3c8991569416c2f7c82c0e465a1d67cb",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/agents/openai.yaml",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/agents/openai.yaml",
+      "sha256": "406018fa17db00f26724a9f19b6131ee0490c754f91af453d7ab2e1810612258",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/artifact-template.json",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/artifact-template.json",
+      "sha256": "809c64b42be1f603434873698306295e5344a7871d8a173d6665b89470f62b78",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/assets/preview.png",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/assets/preview.png",
+      "sha256": "b5342db39194a1482c0738ba9371eb5d4798120815da26bb24e1386b9977f53a",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/assets/reference.pptx",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/assets/reference.pptx",
+      "sha256": "62263d740bdd70f9c96829e51f2a2745b078ae3992928803335b8c45acbed65d",
+      "executable": false
+    },
+    {
+      "target": "skills/artifact-template-tictoc-it/preview.png",
+      "source": "~/.codex/skills/artifact-template-tictoc-it/preview.png",
+      "sha256": "b5342db39194a1482c0738ba9371eb5d4798120815da26bb24e1386b9977f53a",
+      "executable": false
+    },
+    {
+      "target": "skills/business-code-comments/SKILL.md",
+      "source": "~/.codex/skills/business-code-comments/SKILL.md",
+      "sha256": "6d351f04a20233ba2a38b81090cec78c734edfffee92053e363bd819e0fa9334",
+      "executable": false
+    },
+    {
+      "target": "skills/business-code-comments/agents/openai.yaml",
+      "source": "~/.codex/skills/business-code-comments/agents/openai.yaml",
+      "sha256": "4621be5437d725ab39e9da7ca23be9e1673296953fc7d84e6fbe0aa5479e42d8",
+      "executable": false
+    },
+    {
+      "target": "skills/closeout-and-archive-task/SKILL.md",
+      "source": "~/.codex/skills/closeout-and-archive-task/SKILL.md",
+      "sha256": "1acb9d30d8c09842950fa95db83e3ce5ee9279c26e053ba4bca3b23658dea304",
+      "executable": false
+    },
+    {
+      "target": "skills/closeout-and-archive-task/agents/openai.yaml",
+      "source": "~/.codex/skills/closeout-and-archive-task/agents/openai.yaml",
+      "sha256": "02efe68a0b55f619bc2dff84c3ea3d3f7b1a98c5d21426bc83eb1c09c196c8ec",
+      "executable": false
+    },
+    {
+      "target": "skills/codebase-statistics/SKILL.md",
+      "source": "~/.codex/skills/codebase-statistics/SKILL.md",
+      "sha256": "56815f2a2d8e9ccdcae37f0786413270c1c63b927e687b18b0d0c463ed60f78f",
+      "executable": false
+    },
+    {
+      "target": "skills/codebase-statistics/agents/openai.yaml",
+      "source": "~/.codex/skills/codebase-statistics/agents/openai.yaml",
+      "sha256": "1d63ab7029adc2ca499cd0094b2ba33ad8765e3e60a190181fef21e19ec019ac",
+      "executable": false
+    },
+    {
+      "target": "skills/codebase-statistics/scripts/codebase_stats.py",
+      "source": "~/.codex/skills/codebase-statistics/scripts/codebase_stats.py",
+      "sha256": "29fe63e6fb833b9d983a33022c3f25d07646006ad4c18e951d71c9db3af8aea4",
+      "executable": true
+    },
+    {
+      "target": "skills/complexity-review/SKILL.md",
+      "source": "~/.codex/skills/complexity-review/SKILL.md",
+      "sha256": "2269cbdfb8a19498137cac2f8cd70f13252d230dfe166b67a3ed3bad19e244a2",
+      "executable": false
+    },
+    {
+      "target": "skills/complexity-review/agents/openai.yaml",
+      "source": "~/.codex/skills/complexity-review/agents/openai.yaml",
+      "sha256": "c4c8bb89697d82f9aeef739aa4885ca7946aa81f0a270dc6f9e0a4643f48e653",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/SKILL.md",
+      "source": "~/.agents/skills/impeccable/SKILL.md",
+      "sha256": "9d124382509eb15da0862f145bca0e53be00aaddb05272e4efc9a0832de048a9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/impeccable_asset_producer.toml",
+      "source": "~/.agents/skills/impeccable/agents/impeccable_asset_producer.toml",
+      "sha256": "d2be0f7b066b1af4f52a9c61539e4c50deaf4b0673e2bf2b7ea429e4c02c830f",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/impeccable_documenter.toml",
+      "source": "~/.agents/skills/impeccable/agents/impeccable_documenter.toml",
+      "sha256": "d5922228b571900e21a47855d7de9e081c2246fc9cec6c6235b1a6da31098896",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/impeccable_finish_reviewer.toml",
+      "source": "~/.agents/skills/impeccable/agents/impeccable_finish_reviewer.toml",
+      "sha256": "4420b0265029caf82d3d1bd5672d570e848856369c528d650ed8128fef098fdd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/impeccable_manual_edit_applier.toml",
+      "source": "~/.agents/skills/impeccable/agents/impeccable_manual_edit_applier.toml",
+      "sha256": "7c519ed4a94aa01677b741afa9ae56c71d3b9bc19f48f4166d87b1e4579613ed",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/openai.yaml",
+      "source": "~/.agents/skills/impeccable/agents/openai.yaml",
+      "sha256": "cbd8bd68fa00935dd0f179adb169252629cf7ee443ea9dc7db77e7ef2cf77446",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/adapt.md",
+      "source": "~/.agents/skills/impeccable/reference/adapt.md",
+      "sha256": "bead87679caad7c537dd7c04c3bb78be56ac7eec279ad6aad7322f48ff2df2d9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/adapt.native.md",
+      "source": "~/.agents/skills/impeccable/reference/adapt.native.md",
+      "sha256": "6acc0bf221a4ddc6e5c6438348920b2ca2393b29c4314dbde2cdc23f2b1a9639",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/android.md",
+      "source": "~/.agents/skills/impeccable/reference/android.md",
+      "sha256": "058f81f256134841875fd3183e06b37a023de0c877fd2b9eecd97011640791fe",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/animate.md",
+      "source": "~/.agents/skills/impeccable/reference/animate.md",
+      "sha256": "d658c48ffbe0031e8e3b318996cad6ceafe29e40aa50d5bb25e4bf1d6839dc7c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/audit.md",
+      "source": "~/.agents/skills/impeccable/reference/audit.md",
+      "sha256": "910461b1c1f8216155165955c860a884a1e2f557cb38f21ef512ea90ef6503c2",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/audit.native.md",
+      "source": "~/.agents/skills/impeccable/reference/audit.native.md",
+      "sha256": "1b10f9ad3d3a1494ee1bbdf35bb6aa453e98defa6e1ae99177b167795054a4f1",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/bolder.md",
+      "source": "~/.agents/skills/impeccable/reference/bolder.md",
+      "sha256": "f964506c0fae87b3c2c1db7016ddc9be9ef970bbcf5548d684b997b5d5991586",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/clarify.md",
+      "source": "~/.agents/skills/impeccable/reference/clarify.md",
+      "sha256": "173dd66abe65633910dcb04a51f40d6ff2a793f87088f022a02fc4cad24dd133",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/colorize.md",
+      "source": "~/.agents/skills/impeccable/reference/colorize.md",
+      "sha256": "bc5f71f1129d0f2c310d913d07c8dc609a1d25644121bd78c308f42d52a0b9e9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/craft-floor.md",
+      "source": "~/.agents/skills/impeccable/reference/craft-floor.md",
+      "sha256": "e802e4f7bdc89050a9c0f2ca506e1d493a2316e6e810c0336c57aa073717ef3e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/craft.md",
+      "source": "~/.agents/skills/impeccable/reference/craft.md",
+      "sha256": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/critique.md",
+      "source": "~/.agents/skills/impeccable/reference/critique.md",
+      "sha256": "869932e7b8d22e251b5af97bfba8c1c01c41ddfaeff66ee0151e9ddcef91bd9c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/degraded/asset-producer.md",
+      "source": "~/.agents/skills/impeccable/reference/degraded/asset-producer.md",
+      "sha256": "e28c0d9e42b127ebf09762ae160b9e94a376576f66fb1d66888871467fb11884",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/degraded/documenter.md",
+      "source": "~/.agents/skills/impeccable/reference/degraded/documenter.md",
+      "sha256": "97a09e350c383cb2f6bba027b83bedffd12a23b1b439ad4a045a48953eb19365",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/degraded/finish-reviewer.md",
+      "source": "~/.agents/skills/impeccable/reference/degraded/finish-reviewer.md",
+      "sha256": "16a6a402f1cece340fd4b0db63f5bd3b57bdac0c53559b48c2ba8bd7ac418d8b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/degraded/manual-edit-applier.md",
+      "source": "~/.agents/skills/impeccable/reference/degraded/manual-edit-applier.md",
+      "sha256": "9aae8d5bfb72a8cf3473dca74d5046e28002c0b43a7f9b3c14cd0f1a06c8deb4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/delight.md",
+      "source": "~/.agents/skills/impeccable/reference/delight.md",
+      "sha256": "098a891028ce59c212b747d3c70468dd750aff7053a703d1336045ed31e0da7c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/distill.md",
+      "source": "~/.agents/skills/impeccable/reference/distill.md",
+      "sha256": "ea8432c90c30ecb0426662a681ead5c0941113079704e1a766cda09e85b15b4f",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/doctor.md",
+      "source": "~/.agents/skills/impeccable/reference/doctor.md",
+      "sha256": "c7a439efd70bdc232da970d0695c60502525e5b7e882ad9d5b1f4794b00dd260",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/document.md",
+      "source": "~/.agents/skills/impeccable/reference/document.md",
+      "sha256": "3673248740bcdd1122ccc610093ba2fe52f3943a61ce0b7170b74dc49e5b6098",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/extract.md",
+      "source": "~/.agents/skills/impeccable/reference/extract.md",
+      "sha256": "31b90048c0b540daec46762a10c2b6b6434737a89af005054d8b848d829d003b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/harden.md",
+      "source": "~/.agents/skills/impeccable/reference/harden.md",
+      "sha256": "b31ff29c7a1ea979c6d039f7e8d17007410697ab49536690dca109f0af3f20f8",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/hooks.md",
+      "source": "~/.agents/skills/impeccable/reference/hooks.md",
+      "sha256": "bf83d84025e4af80c6aa13f872c0bf9cd5fb227f98d828f2fff4c3848cf06fd0",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/init.md",
+      "source": "~/.agents/skills/impeccable/reference/init.md",
+      "sha256": "09edecac88d50cd6046c8a43e741685c0f845cf59254116bc85f543a6aa81384",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/ios.md",
+      "source": "~/.agents/skills/impeccable/reference/ios.md",
+      "sha256": "40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/layout.md",
+      "source": "~/.agents/skills/impeccable/reference/layout.md",
+      "sha256": "2d5eba1b9493f85c149a197fe6c4e9d015f5e68c49f24f5210a237cee4e44348",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/live-setup.md",
+      "source": "~/.agents/skills/impeccable/reference/live-setup.md",
+      "sha256": "d649665aaead9e8ac4ccba57bbc7726d276c5bcb464130eb914f6c08cd79d711",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/live.md",
+      "source": "~/.agents/skills/impeccable/reference/live.md",
+      "sha256": "2b4b05cae6d54fe0f9633e79cfc5bc58262548de89c25225b7a7728221ca64be",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/new-work.md",
+      "source": "~/.agents/skills/impeccable/reference/new-work.md",
+      "sha256": "10a4be8e9ad311003b5f2f461046a4a0e306dbaefbc16a812f768877f1c4b03a",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/onboard.md",
+      "source": "~/.agents/skills/impeccable/reference/onboard.md",
+      "sha256": "ef2dde00030580ed2765cbf7be9b2ea4a6f64cb915b804fd6f6abcf38051c7b9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/operate.md",
+      "source": "~/.agents/skills/impeccable/reference/operate.md",
+      "sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/optimize.md",
+      "source": "~/.agents/skills/impeccable/reference/optimize.md",
+      "sha256": "f672ef8251a3ed4051a053d30819664951b17540b2899acd27d20e500c234abc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/overdrive.md",
+      "source": "~/.agents/skills/impeccable/reference/overdrive.md",
+      "sha256": "fce6688138d2ceb1e3d2cde5231f54b1d8dc8748b4c95a7919aa83b6f924cf96",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/polish.md",
+      "source": "~/.agents/skills/impeccable/reference/polish.md",
+      "sha256": "e6bbc05a9e1f905811d19401c1e6c7b97588375454e1462dbd811f803d239b07",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/quieter.md",
+      "source": "~/.agents/skills/impeccable/reference/quieter.md",
+      "sha256": "190a4e642ca362d7499f3c3ab123e21f18f75457d11f072b545a183f296e6495",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/routing.md",
+      "source": "~/.agents/skills/impeccable/reference/routing.md",
+      "sha256": "b2fda1126e4a05d127f656d878d9baa593860bd8bc7f70186f8e13c5474c14cc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/shape.md",
+      "source": "~/.agents/skills/impeccable/reference/shape.md",
+      "sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/typeset.md",
+      "source": "~/.agents/skills/impeccable/reference/typeset.md",
+      "sha256": "6d803447fb419ee718012f6263d2685ad462a14dc08c338392e28b79823a0553",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/visualize.md",
+      "source": "~/.agents/skills/impeccable/reference/visualize.md",
+      "sha256": "552e5b0eaed94fb2f694bdf52735bf4918c7c374e588c01914b02837f8b444ec",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/command-metadata.json",
+      "source": "~/.agents/skills/impeccable/scripts/command-metadata.json",
+      "sha256": "6bdbc3f745ceee15e10b050f109ce42bbeb53ab3c3b5239257de1d596654dee7",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/concept-seed.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/concept-seed.mjs",
+      "sha256": "8ea706b9aedaa2a5c8cac88cf5cf5a2252bd90ff9430f0e7c1e79bddfa50fa17",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/context-signals.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/context-signals.mjs",
+      "sha256": "c7c70735fae0834576636fb9b9c32504a7f08efc95fdc4db97a469f6ca4dd2c4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/context.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/context.mjs",
+      "sha256": "74261ab4799140e12770ab52789105e708bd60f7e30d44007c2338376356d8a1",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/critique-storage.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/critique-storage.mjs",
+      "sha256": "17c14fc03d9c53f7f48dfe6e8ef2a15d2a35c9b8f341ddb25720e01cc1ca68e9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detect-csp.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detect-csp.mjs",
+      "sha256": "2d80520bef13cb93107699714bc0d2be5a2787a9aa079ecec91b94508a8125a4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detect.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detect.mjs",
+      "sha256": "f5dfd05ca1e314acd8ed79c6301a20a1b844f2eb6691bd63e04116a8e7efb187",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/browser/injected/index.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/browser/injected/index.mjs",
+      "sha256": "636c59afe083227d6f7d03613a60bd2ac5fe5092b2efc4f4ff52cb6dd4ab79dd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/cli/main.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/cli/main.mjs",
+      "sha256": "a319e56a41da58b1f6cccff8ca77dbc1f090fadce693fbc057276a315f53891f",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/design-system.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/design-system.mjs",
+      "sha256": "52d854090acb933bff492b17ed42ffd8032f705851aae381032572c54d5527fc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/detect-antipatterns-browser.js",
+      "source": "~/.agents/skills/impeccable/scripts/detector/detect-antipatterns-browser.js",
+      "sha256": "5fa3b211e05d77e015c1443117f9b41074f65bf9eb49c23e1f9a2d960b2815fc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/detect-antipatterns.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs",
+      "sha256": "c48465e64d390d97e7a3891fbe443e2abe45c3c6da58b5df26cb847bb88018cc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/engines/browser/detect-url.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs",
+      "sha256": "a972cb4fc1390ba131e6cd9707b4b20aa2730ad04c43b0a9551321777c04c8e9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/engines/regex/detect-text.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs",
+      "sha256": "799ac535620096cf497ee9ab8cf81010d65749586644f7152a2dea95496528ac",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs",
+      "sha256": "498cd6541e27fc8c9265e98fcee99a45b91eca2f3902f34c190dacbc0659b31d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs",
+      "sha256": "06437c765cddd1b0bd8b90f216fce0b8b34f3016eda54cb7a8947c03bef8f729",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
+      "sha256": "b4520b3f001079bd175bf20d46c5197b1b8ec5fb98fdf72c50a24c0b6598ee99",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/findings.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/findings.mjs",
+      "sha256": "8b8af7212c8515d6791a8af1375d0619a9f9a707a881e6fbd850e4216b3f8eca",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/node/file-system.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/node/file-system.mjs",
+      "sha256": "a6369b2573cf8af096a5f38f85a9cf4ee3af68817846a0ec9047534cbe05d05e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/profile/profiler.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/profile/profiler.mjs",
+      "sha256": "5e201f3557360bd368a3977fecf925f376fd95f8a4dd6c4cc63fbd62848cda43",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/registry/antipatterns.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/registry/antipatterns.mjs",
+      "sha256": "4544ccca3d7c341d878b941fbe20620750dbf9d29dd6d15e063128a1e390b345",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/rules/checks.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/rules/checks.mjs",
+      "sha256": "fd02ff7e5af0ab13cdcf3ce7ac4bc7c2f937d408ce853c25e387841819bf45b6",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/shared/color.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/shared/color.mjs",
+      "sha256": "3e10dc8c3d8f19c6c76ac53d4a129ae1500f0a544d23e4c7d67c83c56b2a454d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/shared/constants.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/shared/constants.mjs",
+      "sha256": "606f50159d56b5e972724c13933e63220696636215292e5316846426f3e12896",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/shared/fonts.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/shared/fonts.mjs",
+      "sha256": "869c297295a10082d87988f31c136c5df9ddad84da0c2bbba2e85e1261e320a6",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/shared/inline-ignores.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/shared/inline-ignores.mjs",
+      "sha256": "74c80303e25f017b4671ae299b9fca424a5f7714203d19207a8d8896dfd2eecc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/detector/shared/page.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/detector/shared/page.mjs",
+      "sha256": "b4cef5548d84fa90d15e6b42b20be9ef74ed05e4e6e46076ec5acc61b343315c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/doctor.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/doctor.mjs",
+      "sha256": "859c3450436106252957c2f7481e368751dfe6383fc7a78ab87d405c39bad182",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/embed-prompt.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/embed-prompt.mjs",
+      "sha256": "166db97ec593659eb4c41fc3a2461e7f65d697731b420ba950a00ca2d1295c81",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/generate-image.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/generate-image.mjs",
+      "sha256": "0994c7ab8bc280b9b09676bc0296ca9eea8609b00b1a48eb783486f145c0f338",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/hook-admin.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/hook-admin.mjs",
+      "sha256": "7985b9e77049bf747e5d9b7a11a143c69e9568109e52e408327ae3ddb9fa279d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/hook-before-edit.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/hook-before-edit.mjs",
+      "sha256": "49224a98a9addbeaca554b648c3973cb0250ba4cf9dfb56a1b4469c56d98dccc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/hook-lib.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/hook-lib.mjs",
+      "sha256": "0c710385ccfe5e58b045e7f88c8c5fdaae35d5c4441133c2939c910d93c2d88c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/hook.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/hook.mjs",
+      "sha256": "4e3629e60d2672258ab98ae382325096a237f100cb0f430d9f692b6d5b93cc7e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/artifact-schema.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/artifact-schema.mjs",
+      "sha256": "ad0a72e96c74be09490b1aea095478e307f45d707b15021c922cbd4466619359",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/composition-catalog.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/composition-catalog.mjs",
+      "sha256": "a733122589e5bf6dbfcfbc2f9d016d6f54db0e4cebf278ac7f6a9cea374c9916",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/concept-catalog.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/concept-catalog.mjs",
+      "sha256": "43fa911f54d6f36384c727a62b4bfead8a7b282d0d7ad56230fdd59d1be2ac01",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/design-parser.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/design-parser.mjs",
+      "sha256": "94d3a97903157c54d3c7a41f929ef5059c29b11d736f7cb52db82a55488ad76f",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/impeccable-config.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/impeccable-config.mjs",
+      "sha256": "7297e323a700ef8f819641169ebb1c1ae09e7f730d947eaf77a83dd415c2e3fd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/impeccable-paths.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/impeccable-paths.mjs",
+      "sha256": "276ec7ac47e3c250e76616755d83cca4846f0f951b51c29f985ec84b51282aa2",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/is-generated.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/is-generated.mjs",
+      "sha256": "2d6c37f821cb42161264068b81c4c97629a653b661403cedadb5eb23099d0acc",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/open-system-browser.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/open-system-browser.mjs",
+      "sha256": "3785ef4ba47bbbe176469e2536e8ef29e885f955970404f46ff34763f831bf11",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/provider.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/provider.mjs",
+      "sha256": "998c57324fdab98a0bfbd01a6099eadac7276038da961697d6069bbdeb0e5856",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/roll-selection.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/roll-selection.mjs",
+      "sha256": "769cf0d4f8ea8aaee78ae29c7ee9ec27a18070b2137e0ee18adff862c84634e5",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/staleness-deep.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/staleness-deep.mjs",
+      "sha256": "c6ea09855e346a3b3bdb9601bbe843db07cbd25e9ebac67d93bc75e14a372725",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/staleness-notice.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/staleness-notice.mjs",
+      "sha256": "2770f3360119836822a5823d08248976e327d49adbb06caee1492493e257c8c4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/staleness.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/staleness.mjs",
+      "sha256": "bd1164f90403275180ac522e4d76167ded94e8b090275c3976a894f88156641b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/surface-briefs.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/surface-briefs.mjs",
+      "sha256": "abcc992d8d05475f8761b4d9147ffdf0258e17facb9abedcc0c77c7a56600e0d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/target-args.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/target-args.mjs",
+      "sha256": "8f8b902d9ec7dbad0431226bb8aea935cd67d68878d19d95a605be0585056f31",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/target-slug.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/target-slug.mjs",
+      "sha256": "dbc2670ad1461658d1b43fe15778ac220bc0db57af1f3fd8ccb6251b5ca5a2a4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/lib/template-extensions.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/lib/template-extensions.mjs",
+      "sha256": "1a3808237835998f3fea600424c64ab1775beac7e0c344d6b23f472ffc2a3e64",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-accept.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-accept.mjs",
+      "sha256": "f823b4f71a6ae21ffb8b52aa3a78768f0bee551329cf76ad4144e4680a05c154",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-browser-dom.js",
+      "source": "~/.agents/skills/impeccable/scripts/live-browser-dom.js",
+      "sha256": "bcfa4022e741f8034b841aed76b9ea3f6a64a8e08e4dfa43ba99f8be65a73393",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-browser-session.js",
+      "source": "~/.agents/skills/impeccable/scripts/live-browser-session.js",
+      "sha256": "dddcb8b941f7460aa6a134f7d456b1820747172c12e01de36dab3265b1065cff",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-browser.js",
+      "source": "~/.agents/skills/impeccable/scripts/live-browser.js",
+      "sha256": "0a22b857f473c2bf38f69c278ab82b7c69c6621ea102a76b699030a1b74327f5",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-commit-manual-edits.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-commit-manual-edits.mjs",
+      "sha256": "f179372ebcd34723cfca72bf718853beb5cfa05ea3a02e9137508d585eb94aa9",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-complete.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-complete.mjs",
+      "sha256": "28db300c3a5b42ee01d4250a664020523d2b85158fa987d92c403cab19ae030c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-copy-edit-agent.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-copy-edit-agent.mjs",
+      "sha256": "e33514592d56b8e8416f3e7c58ee11a2416047ad559c096c3f16c4e9fc57c41c",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-discard-manual-edits.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-discard-manual-edits.mjs",
+      "sha256": "fa967fe27e442dd6c9b467713dd4a05c5d2189af03ad76b98bae9f6642cda545",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-inject.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-inject.mjs",
+      "sha256": "0e1bc4e9a43b74d4b4571ff2191f813b8716346a4bcafe7d42bd84a47397d92e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-insert.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-insert.mjs",
+      "sha256": "057c81807b2f02d565edd41456fb10a43fb01209cb60a541b58f653e480f8991",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-manual-edit-evidence.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-manual-edit-evidence.mjs",
+      "sha256": "c5a36c361c435fc023e17be16a78aaf672adb48a6a74e8177cfa775592502638",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-poll.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-poll.mjs",
+      "sha256": "ae7529597d53b5a11cd3a53b5b54f377ccb92968f521acaa08a1744ebd14dc14",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-resume.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-resume.mjs",
+      "sha256": "b5c9e4b1c27ea2dbbf95b563df7314ddb77c6aa75ce2c760cde15f7082ccbec0",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-server.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-server.mjs",
+      "sha256": "40b1b93948c46f85d1397443730efc3f01474949f5cc0414f45c154fb6ba74c2",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-status.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-status.mjs",
+      "sha256": "12ce152c6aec4ea2c938bd629b8406de0ee9926586e5af9fe550ab06bba88639",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-target.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-target.mjs",
+      "sha256": "7f18323b89167804c2d9005d4766b159c81268c9f21daab9fdec24f513f25eb0",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-wrap.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live-wrap.mjs",
+      "sha256": "f0c5845155c76cd01422a5de92e15e1bb81bb531a2c2985edb21965c5ad38c0a",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live.mjs",
+      "sha256": "d59eb657dfb142fcb3fc9c159efd7ec50d62f2294eabecc6134c6cabda6d3996",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/accept-css.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/accept-css.mjs",
+      "sha256": "b72ea8f2cfc445598e8948f55e1625f5045ff1c5b968c246b92dbc839d4b6f1e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/accept-verify.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/accept-verify.mjs",
+      "sha256": "fcb04462d65b664f6d663a4fe993acd41921dea7d3c387b7755332290f951580",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/browser-script-parts.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/browser-script-parts.mjs",
+      "sha256": "74e9d7cdfb5851eb827770e6c44ec4eac532522c54f51999be7a42676f6e234e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/completion.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/completion.mjs",
+      "sha256": "d7821979aec5fbc2028a6d98aa3d0abe34b88b0e2527f6df4e4f71e5782430bd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/event-validation.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/event-validation.mjs",
+      "sha256": "ef06987cfc2c8d8cde0e292fafec4a1aeba9fb43d84dffe2526fac803668c598",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/astro.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/astro.mjs",
+      "sha256": "9bc679fd9e2f2800e97519bd16f36af7afb696d61391a08f7c9bbc687f03e87d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/detect-utils.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/detect-utils.mjs",
+      "sha256": "c69d859d73574784c33e6ac81e537022d619dbaf7f6f2d3637317a3df41b30f8",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/index.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/index.mjs",
+      "sha256": "54936fa60f0abb9483fbaac59ba9797c4173e9a77f504ff3df9a32b208ae1bab",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/journal.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/journal.mjs",
+      "sha256": "536535b977a063fe220447a78cdd351fbc224ac1bfb1bdd1f0827577ad4a5954",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/nextjs.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/nextjs.mjs",
+      "sha256": "a724f8fd9be4ef0c58c268c81e0ff651da4ee6c5a7a7a96258932aaab0d3842e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/nuxt.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/nuxt.mjs",
+      "sha256": "8f243e1e91f59b1a61036c0adf45ba4ea49e78983ee56d4634a6d567dfa7d263",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/script-src.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/script-src.mjs",
+      "sha256": "3594a9941214bcea837f2807bd1e77aca33aeb5cea5f4212f5c03f802e6d7f26",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/static-html.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/static-html.mjs",
+      "sha256": "4521a21f9b2d171d78a923d4e2c000b729549055f1f82ca1f1725be9455c10f1",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/sveltekit.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/sveltekit.mjs",
+      "sha256": "4f4cb04e6c584f7f179933c79f75514f2c7086a29205527667ba214a60022c2b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/tag-strategy.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/tag-strategy.mjs",
+      "sha256": "deb03caaaaef15da569c7453d7a6839dc9a47cf504d5c6c74f1127a84d23c4eb",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/tanstack-start.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/tanstack-start.mjs",
+      "sha256": "be7b9135a7b934f29f119c301cf3572b622045120d65ec47444ee58ca51acd62",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/frameworks/vite-generic.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/vite-generic.mjs",
+      "sha256": "63fadafbecf340f037e9d52912483774aa9a41761b1680b9c8cf9c2e5bba30b3",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/generation-preflight.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/generation-preflight.mjs",
+      "sha256": "d98806a798bc0425c204e3dcbbf40071fe9ab46a95bcfb3624f36740b6a0f1da",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/insert-ui.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/insert-ui.mjs",
+      "sha256": "c86839fc9be98eadc0ff6afaa6ab010a7539e9af77e8deeba898cb93f7f311f4",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/instructions.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/instructions.mjs",
+      "sha256": "9bebb2689fbf4f454b3c3afb2b58e1bcb70705113b05041f959f67caa5c802e1",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/manual-apply.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/manual-apply.mjs",
+      "sha256": "c0e7fc5c3d4a7d6e1d6a8e6f85cbe005e5dc01d77b16fd0735605f287c4c8b66",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
+      "sha256": "5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/manual-edits-buffer.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/manual-edits-buffer.mjs",
+      "sha256": "bbd1aba1b9bc891cba771ee8b891d344542119967ae4666e7147da59de5485fd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/poll-lanes.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/poll-lanes.mjs",
+      "sha256": "a516bc942c55b66be915619794f4ec79aadf94d6966c6fc7aee24f1fbaa60ab3",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/roots.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/roots.mjs",
+      "sha256": "715e9658cb28746c126faf24bbd3cd949e1ebc5dd189eb455887544ae4efbf12",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/session-store.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/session-store.mjs",
+      "sha256": "03217be8aad575f3ce44c1a634c40a013ca18edeefa81894450637af2603c411",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/source-lock.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/source-lock.mjs",
+      "sha256": "2919dd7641a5ff2320a01a1bf9f9adcff6e7e2f2b3ccb1b48cdf0b5c091b3803",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/source-search.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/source-search.mjs",
+      "sha256": "429dcbcf21785df225fa97a24906dec11b5170e76df6ed0a2b098fa2c2057de2",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/svelte-ast.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/svelte-ast.mjs",
+      "sha256": "11feee00b0637e5960c2045f3dca290eb00ceef00f9a09e3fbf3458abfa8779d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/svelte-component.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/svelte-component.mjs",
+      "sha256": "234dae2735aae9385716416a4e958d6890ec7cb42dec2e158fe128e8856eaf97",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/sveltekit-adapter.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/sveltekit-adapter.mjs",
+      "sha256": "b12650fd2b9801331fe13d4a2af60197e248954142aa2c09a7508c2a698e0e39",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/tanstack-adapter.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/tanstack-adapter.mjs",
+      "sha256": "e0265a317130051f51ff85c51fcd48056ac37dcd8665caa366cbd3fab6865690",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/ui-surfaces.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/ui-surfaces.mjs",
+      "sha256": "eccf5853861fd2df44a094037b9fa9302f7de8035e53c956bf8cbac7cd6c4baa",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live/vocabulary.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/live/vocabulary.mjs",
+      "sha256": "f1765c853a8894074f511f7b34bda815552e45ea6458babee0ace97416c652ed",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/modern-screenshot.umd.js",
+      "source": "~/.agents/skills/impeccable/scripts/modern-screenshot.umd.js",
+      "sha256": "bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/palette.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/palette.mjs",
+      "sha256": "6e09e15188033bfb8fe1f8de66f667c2b8b13d48cb55b1f50808330856e5fe16",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/pin.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/pin.mjs",
+      "sha256": "82c50a1bcabc9dda6487b1dd61bf74a8c2d67befd387aba6a0e283a2dd5ab144",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/serve-question.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/serve-question.mjs",
+      "sha256": "5d1d4d9e078960222cf1790605aec2d8b286fcbf7e6d7a6a2106b23d362cd90a",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/surface-brief.mjs",
+      "source": "~/.agents/skills/impeccable/scripts/surface-brief.mjs",
+      "sha256": "acd03bf38f6aef2b5d5287cefccacac018063b5b5356c99d191b3bd012f28ed3",
+      "executable": false
+    },
+    {
+      "target": "skills/kds-release-notes/SKILL.md",
+      "source": "~/.codex/skills/kds-release-notes/SKILL.md",
+      "sha256": "e00e3d67b8609df115bbcb9e1bdbff0626e83a90aad61008a56162c19a4c3193",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/LICENSE.txt",
+      "source": "~/.codex/skills/playwright/LICENSE.txt",
+      "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/NOTICE.txt",
+      "source": "~/.codex/skills/playwright/NOTICE.txt",
+      "sha256": "417d5d3372914ecfd9fe102ac1d7dc2119253209f9718d6c222f616876c1904b",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/SKILL.md",
+      "source": "~/.codex/skills/playwright/SKILL.md",
+      "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/agents/openai.yaml",
+      "source": "~/.codex/skills/playwright/agents/openai.yaml",
+      "sha256": "ddda43720fc566fffa45264be8f17f7745a3cee28d5245d41d3b963bc9967230",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/assets/playwright-small.svg",
+      "source": "~/.codex/skills/playwright/assets/playwright-small.svg",
+      "sha256": "f1d213c0f76735d8272c3d3e9fbf71fe7b894e2d1588907044c780f2c33a9732",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/assets/playwright.png",
+      "source": "~/.codex/skills/playwright/assets/playwright.png",
+      "sha256": "521669f088c838196c6c852ccc9abdd7234d8f37fc9a8a7a9af7db2d50193381",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/references/cli.md",
+      "source": "~/.codex/skills/playwright/references/cli.md",
+      "sha256": "7c069a8206ba20b9ddbdc42436b04de30bb3aa4a825ba98680757ee62e954900",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/references/workflows.md",
+      "source": "~/.codex/skills/playwright/references/workflows.md",
+      "sha256": "a2b5835a00ebee3906c146adf7f764f7718ea3f89a8702d86eaa135dfe0fc8c2",
+      "executable": false
+    },
+    {
+      "target": "skills/playwright/scripts/playwright_cli.sh",
+      "source": "~/.codex/skills/playwright/scripts/playwright_cli.sh",
+      "sha256": "aa3fdff5d0e4556177f4dfd5f04117e772aa54f94b6a2e34b6c0edf629c6b9b5",
+      "executable": true
+    },
+    {
+      "target": "skills/shadcn/SKILL.md",
+      "source": "~/.agents/skills/shadcn/SKILL.md",
+      "sha256": "deba6c5152d9835892fa7dffeb1fedbb689ddac7e59e14e57ec5eaf9463309e4",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/agents/openai.yml",
+      "source": "~/.agents/skills/shadcn/agents/openai.yml",
+      "sha256": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/assets/shadcn-small.png",
+      "source": "~/.agents/skills/shadcn/assets/shadcn-small.png",
+      "sha256": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/assets/shadcn.png",
+      "source": "~/.agents/skills/shadcn/assets/shadcn.png",
+      "sha256": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/cli.md",
+      "source": "~/.agents/skills/shadcn/cli.md",
+      "sha256": "a381e35bf36fe7bb851952c13707e01e82434fd7a4a4e53f6df26c6370838904",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/customization.md",
+      "source": "~/.agents/skills/shadcn/customization.md",
+      "sha256": "84c1d47168c4b8adb5840e4af30a4e373ae3377c1110478c8974f398dd63f5ba",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/evals/evals.json",
+      "source": "~/.agents/skills/shadcn/evals/evals.json",
+      "sha256": "58aca2760b0cc5265bb575f76cd8eed344b88544314b8cb2cd53e0b8007dc936",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/mcp.md",
+      "source": "~/.agents/skills/shadcn/mcp.md",
+      "sha256": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/registry.md",
+      "source": "~/.agents/skills/shadcn/registry.md",
+      "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/base-vs-radix.md",
+      "source": "~/.agents/skills/shadcn/rules/base-vs-radix.md",
+      "sha256": "2b2deb47d004285220c1fc6b38bb2edc2d0ccbcdafd031b0b189d5d8ed0d1ba8",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/chat.md",
+      "source": "~/.agents/skills/shadcn/rules/chat.md",
+      "sha256": "fcbc4eb29a3998fa3e24e9f7f1cbb2b9f33e98cb5b66a153eeccdb74e78f9612",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/composition.md",
+      "source": "~/.agents/skills/shadcn/rules/composition.md",
+      "sha256": "f282df828d83a91132a846ddb62eea149a7c7c94822e9ca88cfddf85af01aa41",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/forms.md",
+      "source": "~/.agents/skills/shadcn/rules/forms.md",
+      "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/icons.md",
+      "source": "~/.agents/skills/shadcn/rules/icons.md",
+      "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535",
+      "executable": false
+    },
+    {
+      "target": "skills/shadcn/rules/styling.md",
+      "source": "~/.agents/skills/shadcn/rules/styling.md",
+      "sha256": "47bd2c3b6216b96af0ab169063a83dfef7f80c58536cf69445a6f4d22753326c",
+      "executable": false
+    },
+    {
+      "target": "skills/temporary-html-workbench/SKILL.md",
+      "source": "~/.codex/skills/temporary-html-workbench/SKILL.md",
+      "sha256": "fd725088d03284023ef625690a03c211f7e3aa54870686c196975773d831510d",
+      "executable": false
+    },
+    {
+      "target": "skills/temporary-html-workbench/agents/openai.yaml",
+      "source": "~/.codex/skills/temporary-html-workbench/agents/openai.yaml",
+      "sha256": "e2d9e6575369ec6be94435e65b51a0c64ea400f013ed0a09750ed13758b09f18",
+      "executable": false
+    },
+    {
+      "target": "skills/tools-start-add-service/SKILL.md",
+      "source": "~/.codex/skills/tools-start-add-service/SKILL.md",
+      "sha256": "046102977153b56eb315e009be7d7f4d493920922c60a56fe78572b4aacc7c2e",
+      "executable": false
+    },
+    {
+      "target": "skills/tools-start-add-service/agents/openai.yaml",
+      "source": "~/.codex/skills/tools-start-add-service/agents/openai.yaml",
+      "sha256": "694bb7efeed8c8dca164bdf1d155ffbd51dc3f2fc7a76ab05fb35bc59c5c4015",
+      "executable": false
+    },
+    {
+      "target": "skills/tools-start-add-service/references/service-config.md",
+      "source": "~/.codex/skills/tools-start-add-service/references/service-config.md",
+      "sha256": "6ea849439f7490b82586f5e2ef6d3b7f8af12e903385bce8545176e17cd93d41",
+      "executable": false
+    }
+  ]
+}

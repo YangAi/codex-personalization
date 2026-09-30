@@ -1,0 +1,4 @@
+interface:
+  display_name: "任务收口与归档"
+  short_description: "核对任务真实完成边界并安全归档当前 Codex 对话任务"
+  default_prompt: "Use $closeout-and-archive-task to close out and archive this Codex task."
