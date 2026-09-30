@@ -1,6 +1,6 @@
-# Codex 个性化本地快照
+# Codex 静态个性化配置
 
-这是以 2026-09-30 当前 Mac 的配置为初始基线建立的 Codex 个性化 Git 仓库，用于维护三台机器共同使用的静态规则、技能和偏好。仓库仅在本地初始化和提交，尚未配置远端、推送或部署到任何实际 `.codex` 目录及远程机器。
+这是以 2026-09-30 当前 Mac 的配置为初始基线建立的 Codex 个性化 Git 仓库，用于维护三台机器共同使用的静态规则、技能和偏好。私有远端为 https://github.com/YangAi/codex-personalization 。三台的运行工作副本统一放在 `~/.local/share/codex-personalization`。
 
 ## 目录和来源
 
@@ -11,11 +11,11 @@
 - `plugins.json`：当前 `config.toml` `[plugins]` 的 enabled 配置意向清单，不是“已安装锁文件”，不能证明插件代码已收录或环境可还原。
 - `manifest.json`：仅覆盖源文件副本；不覆盖本 README、`.gitignore`、`config/common.toml`、`plugins.json` 或 manifest 自身等生成文件。
 
-源目录和运行副本目前尚未接管。本仓库尚无安装器或自动同步功能。后续应先在本仓库修改并提交，再比较目标差异、备份并显式应用；发现目标有独立修改时先合并，不能直接覆盖。项目内 `AGENTS.md` 仍由各项目仓库负责。保留现有安装路径 `.codex/skills` 的个人技能兼容约定；机器 hooks、rules 的历史批准、登录、notify 和 MCP 继续保留在机器本地。
+`scripts/link.py` 将全局规则、4 个 Agent 和 13 个个人技能接入原安装位置，共 18 个符号链接。默认只预检；加 `--apply` 才执行。现有相同文件会先备份；遇到内容差异、陌生链接或全局 override 会停止。station 首次安装通过已核对的旧 AGENTS 哈希明确替换并备份，后续不需要此例外。没有自动同步。修改链接文件就是修改本机的 Git 工作副本；发现独立修改时先合并，不能直接覆盖。项目内 `AGENTS.md` 仍由各项目仓库负责。保留现有安装路径 `.codex/skills` 的个人技能兼容约定；机器 hooks、rules 的历史批准、登录、notify 和 MCP 继续保留在机器本地。
 
 `manifest.json` 是首次导入的来源凭证。后续正常编辑由 Git 历史记录，不需要把已经修改的文件伪装成与首次来源相同；重新导入外部来源时，才核对并更新相应来源记录。技能脚本原样导入，本次没有重写代码或注释。
 
-`superpowers@superpowers-dev` 的本机自维护源是 `/Users/yangai/FutureSpace/workspaces/superpowers`。本快照没有复制插件缓存或插件源，也没有猜测安装命令；使用它前需独立准备对应插件源，因此不能据此宣称已收录插件代码或可还原全部环境。
+`superpowers@superpowers-dev` 独立于此仓库维护，源为 `YangAi/superpowers`。本次将提交 `b92c887c0c872317c6d4e1abbb9d598adca6dfba` 通过 Git bundle 传到远端的 `~/.local/share/superpowers-git`，使用原生 `codex plugin marketplace add` / `codex plugin add` 安装版本 `6.2.0-yangai.7`。未复制插件安装缓存。此仓库的 `plugins.json` 只是意向清单，插件须独立安装和验证。
 
 ## 排除和可移植性边界
 
@@ -32,4 +32,33 @@
 
 ## 验证边界
 
-本轮验证源文件副本的 SHA256、执行位、13 个 `SKILL.md`、4 个 agent TOML、全局 `AGENTS.md` 哈希、符号链接和排除项，并解析 JSON/TOML。验证是静态快照一致性检查，不涵盖技能运行、插件安装、跨机器行为或生产环境效果。
+首次导入核对了源文件 SHA256、执行位、13 个 `SKILL.md`、4 个 Agent TOML、全局 AGENTS 和排除项。接入脚本的 9 个测试在 Mac Python 3.14、station Python 3.9.6、aliyun Python 3.6.8 均通过；三台重复 apply 均为 18 项 managed。公共配置通过官方 app-server `config/batchWrite` 逐字段合并，写后全量比较，证明其余用户配置未被改变。通过新 app-server 的 `skills/list` 核对技能发现；这不代表每个技能的外部工具都已运行验证。
+
+
+## 日常修改与更新
+
+每台的 `~/.codex/AGENTS.md`、4 个 Agent 定义和 13 个个人技能源文件都指向本机工作副本。修改任一机器上的共享文件后，在该机器的仓库检查 `git diff`，确认没有凭据，再提交和推送；其他机器显式拉取。不要用 `reset --hard` 或强制覆盖解决差异。
+
+```sh
+cd ~/.local/share/codex-personalization
+git status --short
+git pull --ff-only
+python3 scripts/link.py --apply
+```
+
+连接 GitHub 需要该主机可用的网络和仓库读取权限。首次安装因网络问题，station 的后续更新及 aliyun 的克隆使用 SSH 传递 Git bundle；aliyun 尚未配置 GitHub 账号或 deploy key，不能据此宣称直接 `git pull` 已可用。可继续从已取得最新提交的 Mac 仓库离线更新：
+
+```sh
+# Mac 上执行；bundle 只包含已提交的 main。
+git -C ~/.local/share/codex-personalization bundle create /tmp/codex-personalization.bundle main
+scp /tmp/codex-personalization.bundle aliyun:/tmp/codex-personalization.bundle
+ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-personalization.bundle main && git -C "$HOME/.local/share/codex-personalization" merge --ff-only FETCH_HEAD'
+```
+
+必要时将 `aliyun` 换成 `station`。目标有未提交冲突或分叉时停止处理，不自动覆盖。完成更新后新开 Codex 会话；已运行会话不作为新配置生效的证据。
+
+`config/common.toml` 是人工维护的公共字段基线，**不通过链接覆盖整份 config.toml，也不会随 git pull 自动应用**。公共配置变化时，先备份该机器配置，再通过官方配置接口只合并这些字段并验证；`plugins.json` 的变化同样需要单独安装/授权。记忆、登录、代理、MCP、信任与机器权限继续各自维护。
+
+## 备份与恢复
+
+原项保存在各主机 `~/.codex/personalization-backups/`，目录权限 700。链接安装备份有 `mapping.json`：按记录顺序的索引对应 `originals/000` 等文件，`replace` 有原项，`create` 没有原项。恢复前检查目标仍是本仓库创建的链接，再移除该链接，把对应原项移回；有后续修改先保留，禁止直接覆盖。配置备份位于单独的 `config-*` 子目录，不进入 Git。脚本运行中发生异常会回滚本轮已完成的链接和移动；它不提供强制覆盖或后台更新。
