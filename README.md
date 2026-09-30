@@ -37,7 +37,7 @@
 
 ## 日常修改与更新
 
-每台的 `~/.codex/AGENTS.md`、4 个 Agent 定义和 13 个个人技能源文件都指向本机工作副本。修改任一机器上的共享文件后，在该机器的仓库检查 `git diff`，确认没有凭据，再提交和推送；其他机器显式拉取。不要用 `reset --hard` 或强制覆盖解决差异。
+每台的 `~/.codex/AGENTS.md`、4 个 Agent 定义和 13 个个人技能源文件都指向本机工作副本。修改共享文件后，在对应仓库检查 `git diff`，确认没有凭据，再提交；由具备写权限的 Mac 推送，其他机器显式拉取。aliyun 的 deploy key 只有读取权限，不能推送。不要用 `reset --hard` 或强制覆盖解决差异。
 
 ```sh
 cd ~/.local/share/codex-personalization
@@ -46,7 +46,15 @@ git pull --ff-only
 python3 scripts/link.py --apply
 ```
 
-连接 GitHub 需要该主机可用的网络和仓库读取权限。首次安装因网络问题，station 的后续更新及 aliyun 的克隆使用 SSH 传递 Git bundle；aliyun 尚未配置 GitHub 账号或 deploy key，不能据此宣称直接 `git pull` 已可用。可继续从已取得最新提交的 Mac 仓库离线更新：
+连接 GitHub 需要该主机可用的网络和仓库读取权限。aliyun 已配置本仓库专用只读 deploy key，私钥仅在 `/root/.ssh/codex-personalization_ed25519`，权限 600；GitHub 主机公钥通过 HTTPS API 取得并保存在专用 known_hosts 中，严格校验保持开启。该身份通过仓库级 `core.sshCommand` 绑定，不影响其他仓库。
+
+aliyun 当前仍无法直接解析 `ssh.github.com`。从 Mac 执行以下命令，可在本次连接中借用 Mac 网络拉取；连接结束后通道自动关闭，不常驻：
+
+```sh
+ssh -o ExitOnForwardFailure=yes -R 127.0.0.1:18444:ssh.github.com:443 aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch ssh://git@127.0.0.1:18444/YangAi/codex-personalization.git refs/heads/main:refs/remotes/origin/main && git -C "$HOME/.local/share/codex-personalization" merge --ff-only origin/main'
+```
+
+首次安装的 Git bundle 方式仍可用于 station 等网络不通的情形：
 
 ```sh
 # Mac 上执行；bundle 只包含已提交的 main。
@@ -73,8 +81,11 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 | 公共配置字段 | 一致 | 一致，已备份 | 一致，已备份 |
 | Superpowers 6.2.0-yangai.7 | 已安装 | 已安装 | 已安装 |
 | 文档/PDF/PPT/表格运行时插件 | 已有 | 已有 | 当前插件源未提供 |
-| 默认模型真实调用 | 被服务端拒绝，CLI 需升级 | 同左 | 同左 |
+| CLI 版本 | 0.159.2 | 0.159.2 | 0.159.2 |
+| gpt-6-astra 临时只读会话 | 通过 | 通过，经临时代理 | 通过，经临时代理 |
 
 三台 Superpowers 文件树 SHA256 都是 `b254f2a02bb16dc8d04e24534a744da6f5c059859edb90ab30f2cc015ba8b1fe`。station 另外通过原生插件命令补装了清单中的 Sentry；第三方账户授权不属于此接入的验收结论。桌面专用插件和操作系统工具能力未宣称三台一致。
 
-三台 CLI 0.144.5 的临时只读真实调用均返回：`The 'gpt-6-astra' model requires a newer version of Codex.` 因而本轮证明的是文件接入、配置一致和技能发现，尚未证明默认模型的完整会话运行，也未用模型输出验证四个 Agent profile。官方 npm 于验收时返回最新稳定版 0.159.2；运行时升级是待确认的后续步骤。未擅自改换公共默认模型。
+三台 CLI 已从 0.144.5 升到验收时官方 npm 最新稳定版 0.159.2，保留 gpt-6-astra 默认模型。三台临时只读会话均以退出码 0 返回，并准确识别全局中文提交规则、四个 Agent profile 的名称/模型/effort，以及抽查的 archify、impeccable、shadcn、business-code-comments 技能。四个 profile 的实际委派执行未额外测试。新 app-server 再次读取公共配置均一致，技能解析错误均为空。
+
+远端模型会话验收使用了临时 Mac HTTP 代理，没有修改机器原有代理设置；尚未证明远端默认网络下的全部 MCP、插件或模型调用。已有桌面连接/进程不会因 npm 升级自动重启，使用新会话或重新连接后才会启动新版 CLI。
