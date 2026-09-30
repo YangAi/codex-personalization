@@ -62,3 +62,19 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 ## 备份与恢复
 
 原项保存在各主机 `~/.codex/personalization-backups/`，目录权限 700。链接安装备份有 `mapping.json`：按记录顺序的索引对应 `originals/000` 等文件，`replace` 有原项，`create` 没有原项。恢复前检查目标仍是本仓库创建的链接，再移除该链接，把对应原项移回；有后续修改先保留，禁止直接覆盖。配置备份位于单独的 `config-*` 子目录，不进入 Git。脚本运行中发生异常会回滚本轮已完成的链接和移动；它不提供强制覆盖或后台更新。
+
+
+## 2026-09-30 接入验收记录
+
+| 项目 | 当前 Mac | station | aliyun |
+| --- | --- | --- | --- |
+| 18 项规则/Agent/技能链接 | 已接入 | 已接入 | 已接入 |
+| 13 个个人技能被新 app-server 发现 | 通过，无解析错误 | 通过，无解析错误 | 通过，无解析错误 |
+| 公共配置字段 | 一致 | 一致，已备份 | 一致，已备份 |
+| Superpowers 6.2.0-yangai.7 | 已安装 | 已安装 | 已安装 |
+| 文档/PDF/PPT/表格运行时插件 | 已有 | 已有 | 当前插件源未提供 |
+| 默认模型真实调用 | 被服务端拒绝，CLI 需升级 | 同左 | 同左 |
+
+三台 Superpowers 文件树 SHA256 都是 `b254f2a02bb16dc8d04e24534a744da6f5c059859edb90ab30f2cc015ba8b1fe`。station 另外通过原生插件命令补装了清单中的 Sentry；第三方账户授权不属于此接入的验收结论。桌面专用插件和操作系统工具能力未宣称三台一致。
+
+三台 CLI 0.144.5 的临时只读真实调用均返回：`The 'gpt-6-astra' model requires a newer version of Codex.` 因而本轮证明的是文件接入、配置一致和技能发现，尚未证明默认模型的完整会话运行，也未用模型输出验证四个 Agent profile。官方 npm 于验收时返回最新稳定版 0.159.2；运行时升级是待确认的后续步骤。未擅自改换公共默认模型。
