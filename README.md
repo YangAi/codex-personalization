@@ -89,3 +89,12 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 三台 CLI 已从 0.144.5 升到验收时官方 npm 最新稳定版 0.159.2，保留 gpt-6-astra 默认模型。三台临时只读会话均以退出码 0 返回，并准确识别全局中文提交规则、四个 Agent profile 的名称/模型/effort，以及抽查的 archify、impeccable、shadcn、business-code-comments 技能。四个 profile 的实际委派执行未额外测试。新 app-server 再次读取公共配置均一致，技能解析错误均为空。
 
 远端模型会话验收使用了临时 Mac HTTP 代理，没有修改机器原有代理设置；尚未证明远端默认网络下的全部 MCP、插件或模型调用。已有桌面连接/进程不会因 npm 升级自动重启，使用新会话或重新连接后才会启动新版 CLI。
+
+
+## astack 中文复刻基线
+
+`plugins/astack/` 保存 pstack 固定提交 `180939f9e59cc9512e9330649175763e81fad16f` 的中文复刻基线，用于后续适配前的对照与恢复。基线 tag 为 `astack-baseline-2026-11-04`。
+
+入口见 [astack README](plugins/astack/README.md)，待讨论事项见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)，来源与文件校验见 [source-lock.json](plugins/astack/source-lock.json)。完整上游快照、运行脚本、测试数据、许可证和图片均保留；`make-bot-ui` 中文译文仍待讨论，英文原文已保存。历史适配草稿单独保留于 `archive/`，不属于当前忠实翻译规则。
+
+此目录尚未接入 `scripts/link.py`，没有安装或启用插件，也没有变更现有个人规则、技能或三台机器配置。插件清单继续保留原版 `pstack` 身份，后续 astack 适配另作提交。
