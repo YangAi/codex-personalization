@@ -15,7 +15,7 @@
 
 `manifest.json` 是首次导入的来源凭证。后续正常编辑由 Git 历史记录，不需要把已经修改的文件伪装成与首次来源相同；重新导入外部来源时，才核对并更新相应来源记录。技能脚本原样导入，本次没有重写代码或注释。
 
-`superpowers@superpowers-dev` 独立于此仓库维护，源为 `YangAi/superpowers`。本次将提交 `b92c887c0c872317c6d4e1abbb9d598adca6dfba` 通过 Git bundle 传到远端的 `~/.local/share/superpowers-git`，使用原生 `codex plugin marketplace add` / `codex plugin add` 安装版本 `6.2.0-yangai.7`。未复制插件安装缓存。此仓库的 `plugins.json` 只是意向清单，插件须独立安装和验证。
+历史基线曾启用 `superpowers@superpowers-dev`，源为 `YangAi/superpowers`。当时将提交 `b92c887c0c872317c6d4e1abbb9d598adca6dfba` 通过 Git bundle 传到远端的 `~/.local/share/superpowers-git`，使用原生 `codex plugin marketplace add` / `codex plugin add` 安装版本 `6.2.0-yangai.7`。未复制插件安装缓存。当前目标已改为停用 Superpowers、启用 astack；`plugins.json` 仍只是意向清单，实际切换按 [0.1.14 迁移步骤](plugins/astack/docs/harness/migration-0.1.14.md)执行并验证。
 
 ## 排除和可移植性边界
 
@@ -93,8 +93,10 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 
 ## astack 插件
 
-`plugins/astack/` 在固定 pstack 中文基线上维护 Codex 适配。0.1.13 支持按任务选用日常技能，完整 `poteto-mode` 需显式启用。
+`plugins/astack/` 在固定 pstack 中文基线上维护 Codex 适配。0.1.14 由 astack 承接日常研发方法，13 个技能按需调用，完整 `poteto-mode` 仍需显式启用。
 
 使用方式与验证范围见 [astack README](plugins/astack/README.md)，已确认决定见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)。上游快照、运行脚本、测试、许可证和图片保留；`astack-baseline-2026-11-04` 可用于基线对照。
 
-仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。本次提交不改变 `scripts/link.py`、全局规则、个人角色、`plugins.json` 或任何机器的日常启用配置。
+仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。全局 `AGENTS.md` 保留授权、协作及完成要求，具体方法与宿主操作由 astack 维护。旧 `business-code-comments` 保留显式入口，日常检查由 astack 的 `no-comments` 处理。
+
+`plugins.json` 的目标是 astack 启用、Superpowers 停用；`scripts/link.py` 不写插件开关，个人角色和模型配置保持原值。源码改动不等于机器部署完成。已经建立符号链接的机器在更新源 checkout 时就会读取新的全局规则；先按[迁移步骤](plugins/astack/docs/harness/migration-0.1.14.md)准备并验证插件，再更新规则源。
