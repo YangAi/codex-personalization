@@ -1,0 +1,11 @@
+{
+  "name": "astack",
+  "version": "0.1.13",
+  "description": "按任务选用调查、设计、实现与验证技能；poteto-mode 由用户显式启用。",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "astack",
+    "shortDescription": "中文研发工作流"
+  }
+}

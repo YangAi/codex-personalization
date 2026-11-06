@@ -1,13 +1,12 @@
 ---
 name: typescript-best-practices
-description: TypeScript 最佳实践。阅读或编辑任何 .ts 或 .tsx 文件时使用。
+description: "用于编写或审查 TypeScript 类型、边界和实现。仅读文件定位符号或修改非代码文字时不触发。"
 paths: ["**/*.ts", "**/*.tsx"]
-disable-model-invocation: true
 ---
 
 # TypeScript best practices
 
-先应用 **type-system-discipline** 原则技能。
+涉及类型约束时，读取 [Type System Discipline](../principle-type-system-discipline/SKILL.md) 的相关规则。按本次实际改动使用下面的规范，不为补齐清单改写无关代码。
 
 | 规则 | 摘要 |
 |------|---------|
@@ -22,7 +21,7 @@ disable-model-invocation: true
 | 类型守卫 | 必须验证其声称的事实。说谎的守卫比 `as` 更糟，因为 bug 藏在声称安全的名字后面。命名为 `isX` 或 `hasX`。 |
 | 穷尽性 | 在 default 分支内联 `const _exhaustive: never = x;`，让新增变体时编译器报错。 |
 | 优先 `satisfies` 而非 `as` | 验证值，同时不拓宽字面量类型。 |
-| 边界验证 | 在数据进入边界的位置解析为具名领域类型。`Record<string, unknown>`（无论写成什么形式）到解析处为止。内部信任类型。参见 **boundary-discipline** 原则技能。 |
+| 边界验证 | 在数据进入边界的位置解析为具名领域类型。`Record<string, unknown>`（无论写成什么形式）到解析处为止。后续复用类型或解析器实际保证且仍有效的条件。参见 [Boundary Discipline](../principle-boundary-discipline/SKILL.md)。 |
 | 从 schema 派生类型 | 声明新接口前，先考虑 `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof`。 |
 | 对象参数 | 传对象，不用位置参数，让参数次序通过命名自解释。热点路径跳过此规则（逐帧渲染、分词器、解析器）。 |
 | 真实测试 | 能实际运行的内容就不要 mock。优先使用框架真实的测试原语，包含泄漏 / 可释放资源检查，并在运行中的构建里验证 UI。只 mock 无法在本地运行的内容。 |

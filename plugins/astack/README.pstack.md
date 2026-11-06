@@ -129,7 +129,7 @@ Claude Code 从仓库根目录的 [`harness/pstack/`](https://github.com/cursor/
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 希望 Agent 开始前复述你的目标和问题。只有输入 `/in-your-own-words` 时才运行。 |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | 发送前，希望提示词更深入而非更冗长：顶尖专业人士会做哪些未被要求的事、从什么原始材料开始、使用哪些方法和工具，以及什么外部检查能证明结果正确。返回改写后的提示词，保留你的选择空间，不执行任务。只有输入 `/sharpen` 时才运行。 |
 | [`/how`](./skills/how/SKILL.md) | 希望有人带你理解子系统如何工作。 |
-| [`/why`](./skills/why/SKILL.md) | 想知道为什么这样构建。运行时发现可用 MCP，并并行查询各证据类别：版本控制、issue 跟踪器、长篇文档、实时聊天、基础设施可观测性、错误跟踪、分析仓库。 |
+| [`/why`](./skills/why/SKILL.md) | 想知道为什么这样构建。先查相关代码、原始 PR 和引用记录，按证据缺口扩查；支持完整历史调查。 |
 | [`/recall`](./skills/recall/SKILL.md) | 开始或恢复工作，希望根据自己的聊天历史和共享记录重建某个主题的近期上下文，得到简洁的现状简报。 |
 | [`/ketchup`](./skills/ketchup/SKILL.md) | 希望用平实语言和小型图示了解本聊天自上次发言以来的变化，并列出所有待你处理的事项，让你只凭回复就能决定，即使这会让回复变长。 |
 | [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | 希望将 `/ketchup` 近况更新做成带字幕的简短幻灯片视频，并在下方用文字列出待决定事项。 |
@@ -139,7 +139,6 @@ Claude Code 从仓库根目录的 [`harness/pstack/`](https://github.com/cursor/
 | [`/swarm`](./skills/swarm/SKILL.md) | 希望 N 个 worker 并行处理不同切片或竞赛，再汇总为一份报告。 |
 | [`/interrogate`](./skills/interrogate/SKILL.md) | 已有 diff，希望不同模型尝试使其失败，只保留实际运行证明的发现。 |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | 希望根据自己的真实工作方式，起草个人 `-mode` 技能。 |
-| [`/make-bot-ui`](./skills/make-bot-ui/SKILL.md) | 希望构建页面或面板，让按钮通过 webhook 唤醒 Grok Bot，包括 sender key 交接及 Tailscale。 |
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | 希望选择 pstack 各角色的模型。它检测模型并写入配置规则。 |
 | [`/reflect`](./skills/reflect/SKILL.md) | 一个长任务已交付，希望将做法沉淀为技能修改。 |
 | [`/correct`](./skills/correct/SKILL.md) | 不断纠正 Agent 的同类错误。它挖掘历史中的错误类别，在最高可行层次修复每类错误（先架构，再类型、lint 和 CI，再测试，最后文档），并维护规则与执行机制的对应表。 |

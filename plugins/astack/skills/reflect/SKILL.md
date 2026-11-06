@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Reflect
 
+在 Codex 中，执行前先读取[Codex 宿主说明](../../docs/harness/codex.md)，按其中的工具、模型、权限和路径映射执行本技能。
+
 从当前对话挖掘持久经验，再将其转为技能修改。
 
 用户说‘reflect’或‘/reflect’时调用。对话无关紧要、偏题，或已经被父 Agent 正确遵循的现有技能覆盖时，跳过。一次性情况不是经验。

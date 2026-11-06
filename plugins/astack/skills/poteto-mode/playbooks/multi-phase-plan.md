@@ -3,7 +3,7 @@
 **你负责计划，不负责代码。计划是一份清单，负责人逐项执行，操作者根据证据审计。** 计划就是交付物，不要实施。
 
 1. 改动只有一两个文件，且方法显而易见时，跳过计划。说明这一点，然后停止。
-2. 编写计划前，通过原型解决未决问题。每个问题都运行 `playbooks/prototype.md`。保留分支、SHA 和截图，放入附录 A。只有运行无法解决的产品或偏好决定才询问操作者。提供选项，见 **never-block-on-the-human** 原则技能。
+2. 编写计划前，通过原型解决未决问题。每个问题都运行 `playbooks/prototype.md`。保留分支、SHA 和截图，放入附录 A。业务选择遵循主入口的“自主性”规则：默认模式下，把运行无法决定的关键产品或偏好选择交给操作者；已明确委托的 Autonomous run 中自行选择、记录理由并事后汇报，用户保留的决定除外。见 **never-block-on-the-human** 原则技能。本流程仍只交付计划；第 7 步的执行关卡保持有效。
 3. 使用 Subagent 探索，设置 `subagent_type: "poteto-agent"`，并按 Subagent 一节显式指定模型，见 **guard-the-context-window** 原则技能。按 Subagent 一节，为每个 Subagent 选择适合任务的推理档位以及快速或标准速度。每个返回文件引用、惯例、测试命令和入口。不内联倾倒内容。
 4. 将下面的骨架复制到计划文件，并填满每个占位符。除非操作者指定路径，否则写到 Agent 存储的 `docs/` 下。保留每个标题和子块，并保持所示顺序。每个 PR 一节。一个 PR 是一项有自己证据的改动，见 **sequence-verifiable-units** 原则技能。在 **How to read this** 中写明执行流程。执行可以合并时选 `playbooks/autopilot-full.md`。由操作者合并 PR 时选 `playbooks/autopilot-stack.md`。持续项目计划采用 `playbooks/orchestrate.md`。
 5. 完整遵循 `/technical-writing` 编写，再应用 `/unslop`。正文只采用一种 Diátaxis 模式，即 How-to。解释与参考资料放入附录。每个标题都说明任务或发现。不使用长破折号，不用冒号连接句中成分。
@@ -23,7 +23,7 @@
 
 One box is one unit of work. Every box names the evidence that checks it. 嵌套复选框是上一级复选框的子步骤。Check a box only when its evidence exists，证据可以是文件、日志行、截图、测试运行或 SHA。正文是操作指南，附录负责解释和记录。
 
-项目计划运行 `pstack/skills/poteto-mode/playbooks/<execution playbook>.md`。<谁负责合并，以及哪些 PR ID 属于操作者保留的事项，只推进到可合并。>
+项目计划运行 `pstack/skills/poteto-mode/playbooks/<执行流程文件名>.md`。<谁负责合并，以及哪些 PR ID 属于操作者保留的事项，只推进到可合并。>
 
 Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
 
@@ -32,14 +32,14 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 ### Arm the program
 
 - [ ] 向操作者说明协议和本计划，然后停止。只有操作者明确允许开始，才启动执行。
-- [ ] 项目计划启动时，从主干读取以下文件。每次触发时重新读取。
-  - [ ] `git show origin/main:pstack/skills/poteto-mode/playbooks/<execution playbook>.md`
+- [ ] 项目计划启动及每次触发时都核对流程来源。Codex 从本次选定的 astack 安装版本读取流程和技能，项目控制技能从项目声明的位置读取。以下主干命令仅用于 Cursor。
+  - [ ] `git show origin/main:pstack/skills/poteto-mode/playbooks/<执行流程文件名>.md`
   - [ ] `git show origin/main:pstack/skills/swarm/SKILL.md`
-  - [ ] `git show origin/main:<control skill path>`
+  - [ ] `git show origin/main:<控制技能路径>`
   - [ ] `git show origin/main:pstack/skills/poteto-mode/playbooks/opening-a-pr.md`
-  - [ ] `git show origin/main:pstack/skills/<each other leaf skill the program uses>`
-- [ ] 操作者允许开始后，使用下方提示词启用 `/loop 1h` 审计触发。绝不只凭记忆维持节奏。
-- [ ] 逐字使用此触发提示词。"从主干重新读取执行流程。对照它审计当前操作，并在本次触发中修正偏差。探查每条活跃验证路径，只根据实际副作用判断进展。立即停止卡住的路径，并派发替代者。随后，仅当审计发现之前状态消息尚未报告的已跟踪变化时，才在聊天中向操作者发送简短 status message，例如打开 PR、代码就绪的 Head、某轮启动或结束、判定、合并、卡住的 Agent 及采取的动作、阻塞新增或解除，或者只有操作者能作的决定。逐项说明这些变化，不说其他内容。不重复表格、已合并列表或未变化的阻塞。如果审计没有发现这些变化，结束轮次且不输出回复文字。无论哪种情况，都在决定记录中记下本次触发的一行。该行写明报告的事项，或注明没有事项。"
+  - [ ] `git show origin/main:pstack/skills/<本计划使用的其他独立技能>`
+- [ ] 操作者允许开始后，使用下方提示词启用 `/loop 1h` 审计。Codex 按本次 astack 安装包的 `docs/harness/codex.md#loop` 将每小时 heartbeat 绑定当前对话；把实际安装路径带入提示，读回登记结果。计划阶段只列出这一步。
+- [ ] 逐字使用此触发提示词。"从本计划指定的宿主来源重新读取执行流程。对照它审计当前操作，并在本次触发中修正偏差。探查每条活跃验证路径，只根据实际副作用判断进展。停止卡住的路径；替换写入执行者前，确认旧 Agent 及其相关写入操作已停止，再派发替代者。无法确认时报告该任务阻塞，不另开分支或竞速接管，其他独立任务继续。随后，仅当审计发现之前状态消息尚未报告的已跟踪变化时，才在聊天中向操作者发送简短 status message，例如打开 PR、代码就绪的 Head、某轮启动或结束、判定、合并、卡住的 Agent 及采取的动作、阻塞新增或解除，或者只有操作者能作的决定。逐项说明这些变化，不说其他内容。不重复表格、已合并列表或未变化的阻塞。如果审计没有发现这些变化，结束轮次且不输出回复文字。无论哪种情况，都在决定记录中记下本次触发的一行。该行写明报告的事项，或注明没有事项。"
 - [ ] 操作者要求暂缓或停止时，立即向每位负责人发送零写入命令。
 
 ### Spawn owners
@@ -54,9 +54,9 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 ### PR mechanics，适用于每个 PR
 
 - [ ] 统一确定一次代码托管平台。默认 `gh`；如果 `command -v origin` 成功且 Origin 能解析仓库，所有 PR 操作都用 `origin pr`。记录任何回退到 `gh` 的情况。绝不要求 `gt`。
-- [ ] 按 **Opening a PR** 创建 Ready PR，绝不创建 Draft。运行环境有内置 PR 工具时使用它，否则根据所选托管平台使用 `origin pr create --status open --base <base-branch>` 或 `gh pr create --base <base-branch>`。栈中的子 PR 指向父分支。
+- [ ] 按 **Opening a PR** 核对仓库约定与授权，将实际 base、分支、Draft/Ready、推送及合并条件写进各负责人任务。堆叠且仓库允许时子 PR 指向父分支。
 - [ ] 向 PR 推送前，运行一次仓库的 Lint 和 Typecheck。推送时保持 Hook 开启。
-- [ ] 每次 Commit 前运行 `/deslop`，Review 前运行 `/no-comments`。
+- [ ] 每次 Commit 前运行 `/deslop`，手写源码改动由实现者执行 `no-comments`，Review 前只补查增量。
 - [ ] 按 `../references/bugbot-triage.md` 分诊每条 Bugbot 和安全审查者评论。
 - [ ] 报告代码就绪及执行 Babysit 之前，Rebase 到当前主干。修复轮次保持该合并基线。只有合并准备时、与主干发生 `git merge-tree` 冲突、CI 失败源自主干改动，或针对同一文件的已知并发改动已合入时，才再次 Rebase。
 
@@ -119,8 +119,8 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 **Review gate.** 操作者在合并前审阅。
 
-- [ ] 将路径 <n> 的 screenshot 复制到 `<media path>/<pr-id>-review-<slug>.png`。
-- [ ] 在路径的 VM 上录制展示改动的 30 到 60 秒 video，保存为 `<media path>/<pr-id>-review.mp4`。
+- [ ] 将路径 <n> 的 screenshot 复制到 `<媒体文件路径>/<pr-id>-review-<slug>.png`。
+- [ ] 在路径的 VM 上录制展示改动的 30 到 60 秒 video，保存为 `<媒体文件路径>/<pr-id>-review.mp4`。
 - [ ] 在聊天中发布截图和视频。停在可合并状态，等待 operator 点击。
 
 **Merge.**

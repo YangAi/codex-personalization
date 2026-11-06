@@ -5,12 +5,12 @@
 ## 理解
 
 - `/poteto-mode 阅读 <thread>。用你自己的话，以平实英语复述根本问题。`
-- `/in-your-own-words <long or messy ask>`
-- `/sharpen <the prompt you're about to send>`
+- `/in-your-own-words <冗长或尚未理清的需求>`
+- `/sharpen <准备发送的提示词>`
 - `/poteto-mode 调查为什么出现 <symptom>。告诉我已知事实、使用的数据，以及你认为最可能的假设。暂时不要改任何代码。`
 - `用 /how 理解 <subsystem>。然后用 /why 找出它最近为什么出问题。`
 - `/recall 我上周关于 <topic> 的工作，然后阅读 <issue>。`
-- `/teach 向我解释你为什么采用这种实现，而不是 <other way>。你做了哪些取舍？`
+- `/teach 向我解释你为什么采用这种实现，而不是 <另一种做法>。你做了哪些取舍？`
 - `/poteto-mode 接手这个分支。阅读决策日志，找出已完成的内容并继续。不要重做已完成的工作。`
 
 ## 构建
@@ -18,7 +18,7 @@
 - Bug：`/poteto-mode <symptom>。先复现，再修复和验证。`
 - 应用中的 bug：`/poteto-mode 用 /verify-<app> 复现这个问题。如果在 main 上也能复现，就修复它，并给我看视频证据。`
 - 有低成本测试的 bug：`/poteto-mode 先复现 <bug>。如果有低成本测试路径，就用 /tdd 处理。然后修复并重新运行。`
-- 功能：`/poteto-mode 添加 <behavior>。<current output> 必须保持逐字节一致。两者都要验证。`
+- 功能：`/poteto-mode 添加 <behavior>。<现有输出> 必须保持逐字节一致。两者都要验证。`
 - 重构：`/poteto-mode 将 <code> 移到一个模块中，行为完全不变。先记录当前输出，再证明改动后没有变化。`
 - 性能：`/poteto-mode <operation> 在 <fixture> 上耗时 <time>。追踪它，修复测量确认的原因，展示前后对比。`
 
@@ -26,7 +26,7 @@
 
 - `/poteto-mode 为 <feature> 制作几种方案的原型。提供截图或视频供我比较。`
 - `/poteto-mode 我们需要 <feature>。先用 /architect 处理，通过原型回答未决问题。继续前让我审核。`
-- `/poteto-mode 先写一篇我会如何使用 <new package> 的教程。然后用 /teach 解释它为什么优于当前方案。`
+- `/poteto-mode 先写一篇我会如何使用 <新包名> 的教程。然后用 /teach 解释它为什么优于当前方案。`
 - `请 /arena 对这个聊天及我们的做法提供第二意见。`
 - `/poteto-mode 将这个设计转成计划。拆成小而可验证的 PR，每个 PR 都有自己的验证步骤。`
 - `/poteto-mode 规划从 <library> 到 <target> 的迁移。拆成小而可验证的 PR。结果必须与原版完全一致，包括 bug。`

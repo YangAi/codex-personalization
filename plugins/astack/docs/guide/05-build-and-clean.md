@@ -68,15 +68,7 @@ bug 有低成本本地测试路径时，整条提示词可以只有两个词：
 
 ## 用 `/no-comments` 清理注释 <a id="strip-the-comments-with-no-comments"></a>
 
-注释需要单独检查，而且不能由写注释的 Agent 来做。作者会像你为自己辩护一样，为自己的注释辩护。因此，审核前交给新的视角：
-
-```text
-/no-comments 处理这个 diff
-```
-
-[`/no-comments`](../../skills/no-comments/SKILL.md) 会派发 [Comment Sicko](../../agents/comment-sicko.md)，这是一个只读审核者，其保留清单很短：许可证头、公开 API 的文档注释、解释代码无法表达内容的链接，以及由无法重塑的外部依赖强制形成的行为。其他都删除。你自己代码中的意外行为不享受这种豁免。相应注释会作为重构标记返回，`/no-comments` 对接受的标记从根因修复。注释声称某项约束，例如“不得删除”时，技能会提议将主张编码为类型、测试或 lint。无论如何，注释都会被删除。
-
-应分清这几个职责：`/deslop` 清理代码中的冗余和劣质内容，`/unslop` 清理文字，`/no-comments` 将注释交给没有编写它们的审核者。
+实现者按 [no-comments](../../skills/no-comments/SKILL.md) 检查本次手写源码改动。保留有依据且难以从实现看出的说明，清理过时和重复文字。也可以显式要求 `/no-comments 处理这个 diff`。只有需要独立意见时才使用 [Comment Sicko](../../agents/comment-sicko.md)。
 
 **陷阱：**整理不是可选润色。带有复述性注释和防御性冗余的 diff，在审核者看来仍未完成；多余代码也正是下一个 bug 藏身之处。如果 diff 显得注水，提交前就说 `deslop 它`，不要等审核指出后再处理。
 

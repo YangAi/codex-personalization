@@ -38,17 +38,17 @@
 ### 我的配置 <a id="my-configuration"></a>
 
 - 来源 Slack 频道：`<channel>`
-- 可选运维频道：`<channel or none>`
+- 可选运维频道：`<频道，如无则注明>`
 - 仓库和默认分支：`<repo>`、`<branch>`
-- 跟踪器：`<type, team, project, labels, intake status>`
-- 路由表：`<path or none>`
-- 分诊身份：`<slack identity>`
-- 控制技能：`<configured skill or adapter>`
-- 功能地图：`<committed same-repo path outside the copied pack, or behavior to paraphrase>`
-- 模型：`<triage, reproduce, code, media review>`
-- 状态 emoji 字符串：`<seen, reproducing, reproduced, blocked, fixing, failed, pull request opened>`
-- 预算：`<polling, verdict wait, follow-up, repro, rejection, fix>`
-- 可选 bot token 能力：`<none, file download, or editable operations status>`
+- 跟踪器：`<类型、团队、项目、标签和受理状态>`
+- 路由表：`<路径，如无则注明>`
+- 分诊身份：`<Slack 身份>`
+- 控制技能：`<已配置的技能或适配器>`
+- 功能地图：`<同仓库中已提交且位于复制包之外的路径，或用自己的话描述相关行为>`
+- 模型：`<分诊、复现、编写代码和审核媒体材料各用的模型>`
+- 状态 emoji 字符串：`<已看到、复现中、已复现、受阻、修复中、失败和已创建 PR 分别使用的 emoji>`
+- 预算：`<轮询、等待判定、跟进、复现、驳回和修复各自的预算>`
+- 可选 bot token 能力：`<无额外能力、可下载文件或可编辑运维状态>`
 
 从 [`configuration.example.yaml`](./templates/configuration.example.yaml) 和 [`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md) 开始。在本包之外复制并填写它们，例如放在 `.cursor/benny/` 下。密钥值保存在密钥管理器或环境中。
 

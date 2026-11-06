@@ -1,9 +1,12 @@
 ---
 name: setup-pstack
-description: 配置 pstack 各角色使用的模型及推理预算。检测可用模型，并写入一条始终应用的规则，覆盖技能默认值。用于 /setup-pstack、“配置 pstack 模型”、“pstack 预算”或更改 pstack 的模型选择。
+description: 检查 pstack 角色模型与预算。在 Codex 中核对当前角色和可用能力；在 Cursor 中检测模型并配置规则。用于 /setup-pstack 或用户要求检查、配置 pstack 模型时。
+disable-model-invocation: true
 ---
 
 # Setup pstack
+
+在 Codex 中，执行[Codex 宿主说明的设置步骤](../../docs/harness/codex.md#入口与设置)，报告结果后结束。以下步骤用于 Cursor。
 
 写入 `~/.cursor/rules/pstack-models.mdc`，这是一条始终应用的规则，用于设置 pstack 各角色的模型。
 

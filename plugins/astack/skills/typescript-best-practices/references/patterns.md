@@ -75,17 +75,20 @@ const isNonEmpty = <T>(arr: T[]): arr is NonEmpty<T> => arr.length > 0;
 type Pairs<T> = [T, T][];
 ```
 
-用起点加时长表达时间区间：
+用起点加时长表达时间区间，需要时推导终点。业务要求时长为有限的非负数时，在创建区间时校验：
 
 ```ts
-// 不要这样做：不变量只由注释维持
-type TimeRange = { start: Date; end: Date }; // start <= end
+type TimeRange = { readonly start: Date; readonly durationMs: number };
 
-// 应这样做：无法写出负区间，需要时推导终点
-type TimeRange = { start: Date; durationMs: number };
+function createTimeRange(start: Date, durationMs: number): TimeRange {
+  if (!Number.isFinite(durationMs) || durationMs < 0) {
+    throw new RangeError("时长必须是有限的非负数");
+  }
+  return { start, durationMs };
+}
 ```
 
-让 `durationMs` 保持普通 number。只有原始数字可能被误传到需要时长的位置时，才按品牌类型规则加品牌，不要本能地加。选择让错误状态无法构造的表示，再在其上提供所需读取方式（`pairs.flat()`、`rangeEnd()` 辅助函数）。
+这里的保证来自 `createTimeRange`。`number` 本身允许负数，直接构造对象也可以绕过这个函数。调用方拿到经该函数创建的区间时，可以复用已验证的时长。反序列化得到的原始值应在读取边界解析，并通过同一创建路径进入业务逻辑。
 
 ## 最简单的全定义类型
 
@@ -273,11 +276,11 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## 边界验证
 
-数据进入边界时验证一次，内部信任类型。参见 **boundary-discipline** 原则技能。
+在数据进入时解析格式和值域，后续只复用仍然成立的保证。参见 [Boundary Discipline](../../principle-boundary-discipline/SKILL.md)。
 
 - **线上协议格式**（proto、JSON-RPC）：使用 `ignoreUnknownFields` 解析，让向前兼容的改动不破坏旧客户端。
 - **持久化 JSON：**使用有版本的 blob，在解析外围加 try/catch。
-- **不要在调用链深处重新验证。**
+- **同一约束仍有保证时，省去重复校验。** 异步操作后若依赖可变状态，在操作生效时由负责该状态的模块判断。
 
 ## 从 schema 派生类型
 

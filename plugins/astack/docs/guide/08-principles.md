@@ -39,15 +39,15 @@ separate before serializing shared state。为每次尝试提供独立 worktree�
 - [Outcome-Oriented Execution](../../skills/principle-outcome-oriented-execution/SKILL.md) 让重写收敛到目标设计，而不保留本应丢弃的兼容状态。
 - [Experience First](../../skills/principle-experience-first/SKILL.md) 优先用户得到的结果，而不是实现便利。
 - [Exhaust the Design Space](../../skills/principle-exhaust-the-design-space/SKILL.md) 没有先例时，制作两三个相互竞争的原型。
-- [Build the Lever](../../skills/principle-build-the-lever/SKILL.md) 构建执行工作或证明结果的脚本，让审核者可以重跑。Agent 不断手工做同一件事时，让它写出自己希望拥有的工具或技能。如果脚本每次都能以相同方式完成某一步，就用脚本，把 Agent 留给需要判断的地方。
+- [Build the Lever](../../skills/principle-build-the-lever/SKILL.md) 优先复用能完成工作或证明结果的工具，留下审核者可以复核的证据。Agent 不断手工做同一件事时，让它写出自己希望拥有的工具或技能。如果脚本每次都能以相同方式完成某一步，就用脚本，把 Agent 留给需要判断的地方。
 
 架构原则决定状态、验证和兼容逻辑放在哪里：
 
 - [Model the Domain](../../skills/principle-model-the-domain/SKILL.md) 将重复规则编码到一个结构中，而不是散落的条件判断。
-- [Boundary Discipline](../../skills/principle-boundary-discipline/SKILL.md) 在边界验证，内部信任类型。
+- [Boundary Discipline](../../skills/principle-boundary-discipline/SKILL.md) 要求先明确每条约束由谁保证，到使用处仍有效时直接复用。
 - [Type System Discipline](../../skills/principle-type-system-discipline/SKILL.md) 让非法状态无法表达。
 - [Make Operations Idempotent](../../skills/principle-make-operations-idempotent/SKILL.md) 让重试收敛到相同最终状态。
-- [Migrate Callers Then Delete Legacy APIs](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) 在同一轮中迁移并删除。
+- [Migrate Callers Then Delete Legacy APIs](../../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) 在调用者可同批切换的内部重构中迁移并删除旧 API。对外接口或涉及门店多版本兼容时，先评估影响并由用户确认。
 - [Separate Before Serializing Shared State](../../skills/principle-separate-before-serializing-shared-state/SKILL.md) 在增加协调之前先消除共享。
 
 验证原则定义什么才算证据：

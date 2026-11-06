@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Show me your work
 
+在 Codex 中，执行前先读取[Codex 宿主说明](../../docs/harness/codex.md)，按其中的工具、模型、权限和路径映射执行本技能。
+
 维护一份权威日志。
 
 ## 格式

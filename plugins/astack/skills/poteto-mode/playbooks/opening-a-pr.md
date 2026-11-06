@@ -1,12 +1,12 @@
 ### Opening a PR
 
-在其他每个流程结束时调用。
+其他流程需要交付 PR 时调用；先核对[仓库规则与授权](../SKILL.md#repo-git)。
 
-**Worktree。** 从基于 main 的 Git Worktree 开始工作。Subagent 继承它。同一分支上的多次 `Task` 调用，每次各用独立 Worktree，或在调用之间运行 `git fetch && git reset --hard origin/<branch>`。脏分支中有无关工作时，先导出 Patch，建立新 Worktree，再应用 Patch。Worktree 混乱时，从 main 重置，以最小改动重做。
+**Worktree。** 按[目标仓库规则](../SKILL.md#repo-git)选择 checkout、基线和分支，核对未提交改动的归属。复用合适的现场；仓库要求隔离时使用其规定的机制。保留归属不明的工作，重置或改写历史须有覆盖具体操作的授权。
 
-**Commit。** 频繁提交。创建 PR 前，Rebase 为小而有序的 Commit。每个 Commit 都是未来的一个 PR：可以独立合并，并以顺序讲清改动过程。修复属于刚创建的 Commit 时使用 Amend；可分离时创建新 Commit。Commit 正文不重复标题。
+**Commit。** 频繁提交。创建 PR 前，Rebase 为小而有序的 Commit。按完整、便于审阅的改动组织 Commit，回归用例与对应修复一起提交。拆成独立 PR 的改动必须能在其目标分支上独立验收。修复属于刚创建的 Commit 时使用 Amend；可分离时创建新 Commit。Commit 正文不重复标题。
 
-**PR。** Commit 前，对 Diff 运行 `/deslop`，来自 `cursor-team-kit`；Review 前运行 `/no-comments`。使用 `/technical-writing` 编写每个 PR 标题、描述和 Commit 正文，应用除 Diátaxis 外的所有层次，并遵循 STE 词汇规则：每个动作使用同一个词、保留冠词、能用普通动词时不用 `-ing` 形式；然后应用 `/unslop`。
+**PR。** Commit 前，对 Diff 运行 `/deslop`，来自 `cursor-team-kit`；Review 前按 `no-comments` 补查尚未检查的手写源码改动。使用 `/technical-writing` 编写每个 PR 标题、描述和 Commit 正文，应用除 Diátaxis 外的所有层次，并遵循 STE 词汇规则：每个动作使用同一个词、保留冠词、能用普通动词时不用 `-ing` 形式；然后应用 `/unslop`。
 
 **标题。** 使用 Conventional Commits 格式 `type(scope): subject`，末尾不加句号。Type 例如 `feat`、`fix`、`docs`、`refactor`、`test`、`chore` 或 `perf`。Scope 是领域，例如 `pstack` 或 `poteto-mode`。Subject 简短、使用祈使语气；当真实符号承载了改动含义时，写出它，例如 `fix(pstack): retarget opening-a-pr babysit trigger`。
 
@@ -25,10 +25,10 @@
 
 **内置 PR 工具。** 运行环境提供内置 PR 工具时，通过它创建、编辑、修改目标和标记 Ready，绝不用托管平台 CLI。通过 CLI 创建的 PR 会缺少该工具跟踪的信息。工具未覆盖的操作使用已选定的托管平台；没有这类工具时，所有 PR 操作都使用该平台。
 
-**规模与堆叠。** 宁可五个范围小的 PR，也不要一个大 PR。PR 栈是一条 Base 分支链。根 PR 指向主干。每个子分支 Rebase 到父分支的确切 Tip，PR 指向父分支。父 PR 合并后，按 `playbooks/shipping.md` 第 4 步，将子 PR 移到主干。没有内置 PR 工具时，根据选定平台，用 `origin pr create --status open --base <parent-branch>` 或 `gh pr create --base <parent-branch>` 创建子 PR，用 `origin pr edit <pr> --base <parent-branch>` 或 `gh pr edit <pr> --base <parent-branch>` 修改目标。只有独立工作才从主干创建分支。对栈进行实质工作前，先 Rebase 到主干。
+**规模与堆叠。** 宁可五个范围小的 PR，也不要一个大 PR。PR 栈是一条 Base 分支链。根 PR 指向仓库指定的目标分支。每个子分支 Rebase 到父分支的确切 Tip，PR 指向父分支。父 PR 合并后，按 `playbooks/shipping.md` 第 4 步，将子 PR 移到主干。没有内置 PR 工具时，根据选定平台和下述就绪状态创建子 PR，用 `origin pr edit <pr> --base <parent-branch>` 或 `gh pr edit <pr> --base <parent-branch>` 修改目标。只有独立工作才从主干创建分支。对栈进行实质工作前，先 Rebase 到主干。
 
-**就绪状态。** 每个 PR 都以 Ready 状态创建，绝不创建 Draft。内置 PR 工具可能默认 Draft，因此每次通过它创建时都设置 `draft: false`。使用 Origin 时传入 `--status open`。使用 `gh` 时省略 `--draft`。如果 PR 仍以 Draft 创建，通过 PR 工具标记 Ready，或根据选定平台运行 `origin pr ready <number>` 或 `gh pr ready <number>`。提及 PR 状态之前，先运行 `origin pr view <number>` 或 `gh pr view <number>`。
+**就绪状态。** 按仓库工作流、任务授权及专用流程的限制确定 Draft 或 Ready，创建时传入对应状态。只有满足仓库规定的转换条件且有授权时才转 Ready。创建或转换后回读 base、head 和状态；Benny 的仅 Draft 限制继续有效。
 
 **Babysit。** 打开 PR 不会启动 Babysit。贴出 URL 并继续构建。先完成阶段或整个栈。只有整个栈存在后，用户要求时才单独运行一轮 Babysit。每新建一个 PR 就 Babysit，会拖住构建，并把检查耗在后续推送还会重新触发检查的 Commit 上。如果反馈偏离原意，提出异议。
 
-创建 PR 的 Subagent 运行 `/deslop` 和 `/no-comments`，并贴出 URL。随后返回父 Agent，不执行 Babysit，除非它是 Autopilot-full 或 Autopilot-stack 负责人。该负责人的任务说明已经分配了 Babysit 循环，这就是 `playbooks/babysit.md` 等待的请求。负责人在报告代码就绪之后启动循环，报告可合并状态，并且不受本文件和 `playbooks/babysit.md` 中“等整个栈构建完再 Babysit”的规则限制。
+创建 PR 的 Subagent 运行 `/deslop`，按上述规则补查增量，并贴出 URL。随后返回父 Agent，不执行 Babysit，除非它是 Autopilot-full 或 Autopilot-stack 负责人。该负责人的任务说明已经分配了 Babysit 循环，这就是 `playbooks/babysit.md` 等待的请求。负责人在报告代码就绪之后启动循环，报告可合并状态，并且不受本文件和 `playbooks/babysit.md` 中“等整个栈构建完再 Babysit”的规则限制。

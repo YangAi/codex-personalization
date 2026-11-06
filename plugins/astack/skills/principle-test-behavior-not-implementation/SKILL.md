@@ -1,7 +1,6 @@
 ---
 name: principle-test-behavior-not-implementation
-description: "编写、修改或保留测试时使用。断言代码使用者可观察的行为，让测试在行为损坏时失败，在只改变内部实现时继续通过。"
-disable-model-invocation: true
+description: "用于新增、修改或审查测试，判断断言是否保护使用者可观察的行为。仅运行已有测试时不触发。"
 ---
 
 # Test Behavior, Not Implementation

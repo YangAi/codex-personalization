@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Arena
 
+在 Codex 中，执行前先读取[Codex 宿主说明](../../docs/harness/codex.md)，按其中的工具、模型、权限和路径映射执行本技能。
+
 启动任何工作前建立 todolist，每个阶段一项（界定任务、并行派发、交叉评判、选择、移植、验证）。
 
 ## Phase A：界定任务

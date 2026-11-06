@@ -1,6 +1,6 @@
 # 通过 `/poteto-mode` 路由工作 <a id="route-work-through-poteto-mode"></a>
 
-`/poteto-mode` 是主入口。你给它一个目标，它会匹配 23 个 playbook 之一，将该 playbook 的步骤复制到待办列表，再按步骤需要调用其他技能。本页介绍好的提示词是什么样，以及它实际可以有多简短。
+`/poteto-mode` 是主入口。你给它一个目标，它会从 23 条流程中选出一条，将步骤复制到待办列表，再按步骤需要调用其他技能。本页介绍好的提示词是什么样，以及它实际可以有多简短。
 
 ![调度员拉动道岔操纵杆，让轨道手推车上的机器人驶向亮着灯的入口；上方的 /poteto-mode 发车牌列着 BUG FIX、FEATURE 和 INVESTIGATION。](./images/router.jpg)
 
@@ -25,7 +25,7 @@ flowchart TD
     J --> K
 ```
 
-图中展示常见路线。其他 playbook 还包括：持续优化指标、诊断运行时症状和捕获的 trace、原型、视觉一致性、编写和评估技能、自主运行、创建 PR、持续照看 PR 或 stacked PR 直到可合并、交付已验证的 stacked PR、自动推进 PR 队列或 stacked PR、编排项目规模的工作、恢复会话、安全暂停、多阶段计划，以及清理 worktree。[playbook 目录](../../skills/poteto-mode/playbooks/) 包含完整集合。
+图中展示常见路线。其他流程 还包括：持续优化指标、诊断运行时症状和捕获的 trace、原型、视觉一致性、编写和评估技能、自主运行、创建 PR、持续照看 PR 或 stacked PR 直到可合并、交付已验证的 stacked PR、自动推进 PR 队列或 stacked PR、编排项目规模的工作、恢复会话、安全暂停、多阶段计划，以及清理 worktree。[流程目录](../../skills/poteto-mode/playbooks/) 包含完整集合。
 
 ## 说清目标，不必安排仪式 <a id="say-the-goal-not-the-ceremony"></a>
 
@@ -35,7 +35,7 @@ flowchart TD
 /poteto-mode 重试后，用户会收到两条通知。先复现，再修复和验证。
 ```
 
-这是一条 Bug fix 提示词。“先复现”是真实约束，不是客气话，playbook 会遵守它。观察待办列表填入 Bug fix 步骤。被跳过的步骤仍然可见，标为 `skip: <reason>`。
+这是一条 Bug fix 提示词。“先复现”是真实约束，不是客气话，流程会按这个顺序执行。观察待办列表填入 Bug fix 步骤。被跳过的步骤仍然可见，标为 `skip: <reason>`。
 
 ## 提示词应该包含什么 <a id="what-goes-in-a-prompt"></a>
 
@@ -64,7 +64,7 @@ flowchart TD
 /poteto-mode 阅读这个讨论串。用你自己的话，以平实英语复述根本问题。暂时不要改任何代码。
 ```
 
-误读会在复述中暴露，此时还没有代码。现在纠正，只花一条消息，而不是做出一次错误修复。只想复述、不运行 playbook 时，使用 [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md)。它会复述 Agent 认为你的目标是什么，以及你正在尝试解决什么问题。
+误读会在复述中暴露，此时还没有代码。现在纠正，只花一条消息，而不是做出一次错误修复。只想复述、不运行流程时，使用 [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md)。它会复述 Agent 认为你的目标是什么，以及你正在尝试解决什么问题。
 
 不确定提示词是否找准方向时，在发送前对它运行 [`/sharpen`](../../skills/sharpen/SKILL.md)：
 
@@ -90,7 +90,7 @@ Agent 会说明：顶尖专业人士会做哪些你没有要求的事，会从�
 持续推进直到完成
 ```
 
-简短也有效，因为 playbook 提供结构，而 Custom Mode 让 `/poteto-mode` 每一轮都留在上下文中。[设置 pstack](./01-setup.md#run-your-first-task) 介绍了如何启动。你的话传达意图，技能负责严谨执行。
+简短也有效，因为流程已经列出了步骤，而 Custom Mode 让 `/poteto-mode` 每一轮都留在上下文中。[设置 pstack](./01-setup.md#run-your-first-task) 介绍了如何启动。你的话传达意图，技能负责严谨执行。
 
 ## 用“新任务”切换任务 <a id="switch-tasks-with-new-task"></a>
 
@@ -100,7 +100,7 @@ Agent 会说明：顶尖专业人士会做哪些你没有要求的事，会从�
 /poteto-mode 新任务。查明为什么退出登录后缓存条目还在。暂时不要改任何代码。
 ```
 
-“新任务”告诉 `/poteto-mode` 重新匹配，而不是继续上一个 playbook。“暂时不要改任何代码”将这次任务限定为 Investigation。没有这两句话，正在执行 Feature 的模式容易把问题视为下一个功能步骤。
+“新任务”告诉 `/poteto-mode` 重新匹配，而不是继续上一条流程。“暂时不要改任何代码”将这次任务限定为 Investigation。没有这两句话，正在执行 Feature 的模式容易把问题视为下一个功能步骤。
 
 ## 为并行工作提供独立机器 <a id="give-parallel-work-its-own-machine"></a>
 
@@ -112,7 +112,7 @@ Agent 会说明：顶尖专业人士会做哪些你没有要求的事，会从�
 /poteto-mode 新任务。从 <base> 创建分支和全新 worktree，再将解析器改动移植到那里。
 ```
 
-每个任务使用独立分支和 worktree，意味着 Agent 不会踩到彼此的文件。worktree 会消耗磁盘和机器资源，因此笔记本一次只能运行少数几个。[Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) 对代码改动本来就使用 worktree，因此通常只在特定基线或位置很重要时，才需要明确提出。
+每个任务使用独立分支和 worktree，意味着 Agent 不会踩到彼此的文件。worktree 会消耗磁盘和机器资源，因此笔记本一次只能运行少数几个。[Opening a PR 流程](../../skills/poteto-mode/playbooks/opening-a-pr.md) 对代码改动本来就使用 worktree，因此通常只在特定基线或位置很重要时，才需要明确提出。
 
 worktree 会不断累积。磁盘紧张时，可以问：
 
@@ -120,7 +120,7 @@ worktree 会不断累积。磁盘紧张时，可以问：
 /poteto-mode 是什么占满了磁盘？清理那些可以安全清理的 worktree。
 ```
 
-[Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-cleanup.md) 根据合并状态、未提交工作及仍在使用它的聊天，对每个 worktree 分类。只有证据允许的才删除；包含未提交工作的则暂停，等你决定。
+[Worktree cleanup 流程](../../skills/poteto-mode/playbooks/worktree-cleanup.md) 根据合并状态、未提交工作及仍在使用它的聊天，对每个 worktree 分类。先核对实际内容并展示具体删除清单，得到你确认后才删除。未跟踪或被忽略的内容不自动视为可丢弃，PR 合并也不会自动触发此流程。
 
 ## 让它继续运行 <a id="leave-it-running"></a>
 
@@ -132,7 +132,7 @@ worktree 会不断累积。磁盘紧张时，可以问：
 
 你将在稍后审核的工作，会路由到 [`/figure-it-out`](../../skills/figure-it-out/SKILL.md)。它设计执行阶段，并维护 [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) 决策日志。[在你睡觉时运行工作](./07-overnight.md) 介绍完整的通宵工作约定。
 
-**陷阱：**不要在提示词中枚举技能（“先用 /how，再用 /architect，再用 /arena……”）。playbook 已经安排好顺序，手写序列通常会重排或遗漏它本来会保留的步骤。只有希望覆盖某个具体选择时，才点名技能。
+**陷阱：**不要在提示词中枚举技能（“先用 /how，再用 /architect，再用 /arena……”）。流程已经安排好顺序，手写序列通常会重排或遗漏它本来会保留的步骤。只有希望覆盖某个具体选择时，才点名技能。
 
 完整路由规则见 [`poteto-mode`](../../skills/poteto-mode/SKILL.md) 本身。
 

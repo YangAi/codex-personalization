@@ -6,25 +6,25 @@
 
 ## 每项功能的模板 <a id="per-feature-template"></a>
 
-### `<feature name>`
+### `<功能名称>`
 
-`<one-line user-visible purpose>`
+`<用一句话说明用户可以用它做什么>`
 
 #### 用户如何到达 <a id="how-a-user-gets-there"></a>
 
-- 点击路径：`<screen> -> <menu, tab, or panel> -> <control>`
-- 键盘快捷键：`<shortcut or none>`
+- 点击路径：`<页面> -> <菜单、标签页或面板> -> <控件>`
+- 键盘快捷键：`<快捷键，如无则注明>`
 
 #### 控制适配器如何操作 <a id="how-the-control-adapter-drives-it"></a>
 
-- 使用 `<adapter action>`，传入 `<inputs>`，应出现 `<visible result>`。
-- 重置：`<how the adapter returns to a fresh state>`。
+- 使用 `<适配器操作>`，传入 `<输入值>`，应出现 `<可见结果>`。
+- 重置：`<适配器如何恢复到初始状态>`。
 
 #### 稳定选择器 <a id="stable-selectors"></a>
 
-- `<role and accessible name>`
-- `<ARIA relationship>`
-- `<data-component or purpose-named data attribute>`
+- `<角色和无障碍名称>`
+- `<ARIA 关联关系>`
+- `<data-component 或按用途命名的 data 属性>`
 
 绝不使用生成的 CSS 或 StyleX 类、动态 hash、子元素索引或脆弱的 DOM 位置。
 
@@ -33,28 +33,28 @@
 - 默认、悬停、键盘焦点可见、激活、禁用
 - 加载、空、错误
 - 选中、打开、展开
-- `<relevant feature-specific variants>`
+- `<该功能需要覆盖的其他状态>`
 
 标明不适用的状态。
 
 #### 前置条件与设置 <a id="preconditions-and-setup"></a>
 
-- 身份验证：`<account state>`
-- 数据：`<fixture>`
-- 权限：`<role>`
-- 标志：`<flag or none>`
-- 服务：`<required availability>`
+- 身份验证：`<账号状态>`
+- 数据：`<测试数据>`
+- 权限：`<角色>`
+- 标志：`<功能开关，如无则注明>`
+- 服务：`<哪些服务必须可用>`
 
 #### 证据与交叉检查 <a id="evidence-and-cross-check"></a>
 
-- 截图：`<app identity, feature, and discriminating state>`
-- 视频：`<entry path, interaction, and final state>`
-- 交叉检查：`<read-only state or value that confirms the UI>`
+- 截图：`<能辨认应用、功能和具体状态的画面>`
+- 视频：`<进入路径、交互过程和最终状态>`
+- 交叉检查：`<可通过只读方式核对界面结果的状态或数值>`
 
 #### 易错点 <a id="gotchas"></a>
 
-- `<known dead end or wrong surface>`
-- `<safe environment translation>`
+- `<已知走不通的路径或容易进错的界面>`
+- `<如何在安全环境中完成对应操作>`
 
 ## 虚构示例 <a id="fictional-example"></a>
 

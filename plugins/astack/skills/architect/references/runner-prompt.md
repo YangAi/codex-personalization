@@ -12,7 +12,7 @@
 - 共享状态：如果两个执行者都可能写入，问‘会发生什么？’如果答案不是‘什么也不会发生’，按照 **separate-before-serializing-shared-state** 原则技能，默认让每个执行者拥有独立状态，在读取边界合并。
 - 让边界可见。函数体使用 `not implemented` 错误，复杂逻辑用 `// TODO` 伪代码，文档注释说明意图和不变量。读者应能只读类型和签名，就追踪数据从输入到输出的过程。
 - 将不变量编码进类型：难以误用的类型 > 运行时检查 > 文字注释，遵循 **encode-lessons-in-structure** 原则技能。
-- 按照 **boundary-discipline** 原则技能，在边界验证，在内部信任类型。业务逻辑使用纯函数，外壳保持薄。
+- 按 [Boundary Discipline](../../principle-boundary-discipline/SKILL.md) 指出每条关键约束由谁保证，以及到使用处是否仍然成立。业务逻辑使用纯函数，外壳保持薄。
 - 每个不变量只保留一个事实来源。派生，不要同步。
 - 在适用场景采用幂等状态转换，遵循 **make-operations-idempotent** 原则技能。问一问：操作执行两次或中途崩溃，会发生什么。
 - 保持短调用链。如果追踪流程需要超过三个文件，按照 **laziness-protocol** 和 **minimize-reader-load** 原则技能，将层级展开压平。

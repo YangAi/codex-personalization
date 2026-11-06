@@ -1,6 +1,6 @@
 ---
 name: principle-migrate-callers-then-delete-legacy-apis
-description: "在旧调用方仍存在时引入新内部 API 的场景中使用。同批迁移调用方并删除旧 API，不保留兼容层。"
+description: "重构并替换旧 API 时，判断调用者能否同批迁移，以及何时需要评估兼容影响并由用户确认。"
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,4 @@ disable-model-invocation: true
 
 - 更新测试，使其断言新契约，并删除仅保护重构前实现细节的测试
 
-**适用条件：**
-- 没有外部用户依赖向后兼容
-- 项目能够承受协调实施的破坏性变更
-- 新 API 属于简化或重构工作的一部分
+简化或重构 API 时，按 [Refactoring 第 5 步](../poteto-mode/playbooks/refactoring.md) 判断。已验证可同批切换的内部调用者可直接迁移并删除旧 API。对外接口或涉及门店多版本兼容时，先评估影响，由用户确认迁移方案后实施。

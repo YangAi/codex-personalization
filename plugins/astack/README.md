@@ -1,8 +1,38 @@
 # astack
 
-当前阶段建立 pstack 的完整中文翻译基线，再讨论与本机机制的差异。当前已完成 57 / 58 个主插件技能（24 个原则技能、33 个功能技能）、`benny` 的 3 个自动化专用技能、全部 23 个独立流程、2 份 Agent 定义及 52 份说明、参考资料与模板，共 137 份文本文件。另已完整保留 435 份原版脚本、测试、配置、插件清单、许可证和图片资源；`upstream/pstack/` 保存全部 573 份上游文件。唯一尚未写入的技能译文是被本机 Hook 拦截的 `make-bot-ui`。这仍是翻译基线，不是已经安装或验证可运行的插件。
+astack 0.1.13 提供按任务选择的中文研发技能。日常调查、设计、修复与验证可以独立调用；`poteto-mode` 保留为用户显式选择的完整流程。
 
-需要逐项讨论的原版要求、内部张力与本机差异，单独记录在 [DISCUSSION.md](DISCUSSION.md)。记录问题不代表修改或启用对应规则。
+插件包含 57 个技能和 23 条 poteto-mode 流程。上游固定于 `180939f9e59cc9512e9330649175763e81fad16f`，原文、脚本、测试、许可证和资源保留在 `upstream/pstack/`。历史中文基线见 tag [`astack-baseline-2026-11-04`](https://github.com/YangAi/codex-personalization/tree/astack-baseline-2026-11-04/plugins/astack)。Bot UI 已从适配层排除，原文仍保留。
+
+已有讨论与实施边界见 [DISCUSSION.md](DISCUSSION.md)，本版按需调用决定见 D34。Benny 自动化、station 交接和外部系统写入并不因安装插件而启用。
+
+## 按需调用
+
+| 任务 | 技能 |
+| --- | --- |
+| 代码如何工作、设计为何如此 | `how`、`why` |
+| 高风险关键设计 | `architect` |
+| 复现并修复缺陷 | `principle-fix-root-causes`、`tdd` |
+| 检查测试行为、改动影响及完成证据 | `principle-test-behavior-not-implementation`、`blast-radius`、`principle-prove-it-works` |
+| 性能测量、减少不必要的复杂度 | `benchmark-checklist`、`principle-laziness-protocol` |
+| TypeScript 实现与审查、技术文档 | `typescript-best-practices`、`technical-writing` |
+
+以上 12 个技能可按描述自动选用，其余 45 个保留显式入口。自动选用不意味着每次都运行全部技能。简单调查由当前 Agent 完成；局部修复不启动架构竞赛。委派依据任务的独立边界和已有授权，角色及模型由实际宿主配置决定。
+
+需要完整 poteto-mode 流程时明确调用 `astack:poteto-mode`。单独调用其他技能或读取一条相关原则，不会启用其整套触发规则。
+
+## 在 Codex 中使用
+
+在本仓库根目录运行以下命令会将 astack 安装到当前 Codex 环境。打开新会话后直接描述任务，或在技能选择器中选择具体技能。明确选择 `astack:poteto-mode` 才进入完整流程；`astack:setup-pstack` 只读检查当前角色。
+
+```sh
+codex plugin marketplace add "$PWD"
+codex plugin add astack@codex-personalization
+```
+
+[Codex 宿主说明](docs/harness/codex.md)规定主入口和单独技能共用的执行方式。日常工作留在当前供应商内；外部审查按仓库约定单独执行。0.1.13 已在 Codex CLI 0.159.2 中通过隔离安装、57 个技能加载和 5 项代表性入口检查，覆盖 Sol xhigh 与 Astra high。详见[验证记录](docs/harness/validation-0.1.13.md)；这不代表全部技能的业务流程已经验证，也不替代两套 harness 的效果对比。
+
+Codex 的 [`/loop` 规则](docs/harness/codex.md#loop)覆盖即时迭代、用户明确指定的持续目标（`/goal`）、PR 监听和当前对话的定时审计（`heartbeat`）。
 
 ## 阅读入口
 
@@ -46,14 +76,14 @@
 | `create-verification-skill` | [SKILL.md](skills/create-verification-skill/SKILL.md) | [原文](upstream/pstack/skills/create-verification-skill/SKILL.md) | 3 份功能地图示例 |
 | `maintain-verification-skill` | [SKILL.md](skills/maintain-verification-skill/SKILL.md) | [原文](upstream/pstack/skills/maintain-verification-skill/SKILL.md) | 原版无附属文件 |
 
-功能地图示例：[Notes 索引](skills/create-verification-skill/references/feature-map-example/README.md)、[创建笔记](skills/create-verification-skill/references/feature-map-example/create-note.md)、[搜索笔记](skills/create-verification-skill/references/feature-map-example/search.md)。示例中四个 H2 名称及 `Preconditions:` 是原版明文规定的格式标识，保持英文；按钮名、测试数据、命令和参数也原样保留，其余说明全文翻译。示例的步骤缺口照原文保留，见讨论清单 D26；没有在本机运行这些示例。
+功能地图示例：[Notes 索引](skills/create-verification-skill/references/feature-map-example/README.md)、[创建笔记](skills/create-verification-skill/references/feature-map-example/create-note.md)、[搜索笔记](skills/create-verification-skill/references/feature-map-example/search.md)。示例中四个 H2 名称及 `Preconditions:` 是原版明文规定的格式标识，保持英文；按钮名、测试数据、命令和参数也原样保留，其余说明全文翻译。D26 已补齐创建快捷键和浏览器搜索截图的操作步骤；示例应用仍待实际运行。
 
 ## 其余功能技能
 
 | 技能 | 作用 | 中文译文 | 固定版本原文 |
 | --- | --- | --- | --- |
 | `correct` | 将重复错误转成结构、类型、检查与规则 | [SKILL.md](skills/correct/SKILL.md) | [原文](upstream/pstack/skills/correct/SKILL.md) |
-| `no-comments` | 调用 Comment Sicko，处理注释及其约束 | [SKILL.md](skills/no-comments/SKILL.md) | [原文](upstream/pstack/skills/no-comments/SKILL.md) |
+| `no-comments` | 默认检查手写源码改动中的注释 | [SKILL.md](skills/no-comments/SKILL.md) | [原文](upstream/pstack/skills/no-comments/SKILL.md) |
 | `typescript-best-practices` | TypeScript 类型、边界、测试与遥测规范 | [SKILL.md](skills/typescript-best-practices/SKILL.md) | [原文](upstream/pstack/skills/typescript-best-practices/SKILL.md) |
 | `unslop` | 去除 AI 写作痕迹 | [SKILL.md](skills/unslop/SKILL.md) | [原文](upstream/pstack/skills/unslop/SKILL.md) |
 | `technical-writing` | 技术文档与工程文字规范 | [SKILL.md](skills/technical-writing/SKILL.md) | [原文](upstream/pstack/skills/technical-writing/SKILL.md) |
@@ -71,7 +101,6 @@
 | `show-me-your-work` | 记录并审阅 TSV 决策日志 | [SKILL.md](skills/show-me-your-work/SKILL.md) | [原文](upstream/pstack/skills/show-me-your-work/SKILL.md) |
 | `setup-pstack` | 设置各角色模型及推理预算 | [SKILL.md](skills/setup-pstack/SKILL.md) | [原文](upstream/pstack/skills/setup-pstack/SKILL.md) |
 | `poteto-help` | 解释入口、技能选择、成本与故障处理 | [SKILL.md](skills/poteto-help/SKILL.md) | [原文](upstream/pstack/skills/poteto-help/SKILL.md) |
-| `make-bot-ui` | 构建通过 webhook 唤醒 Grok Bot 的页面 | 暂未写入，见下方说明 | [原文](upstream/pstack/skills/make-bot-ui/SKILL.md) |
 
 本批附属资料共 9 份：
 
@@ -83,11 +112,10 @@
 
 `unslop` 和 `technical-writing` 中作为分析对象的英文正反例保留原文，否则会失去原例所说明的英语写作问题。自然语言提示词示例已翻译；其中 slash 命令、占位符、技能名及其他标识保持英文。`reflect` 的输出分类、TSV 字段、模型配置角色及模型值也保留原文。
 
-`make-bot-ui` 原文已保存并核对固定版本。保存其 Markdown 译文时，本机 PreToolUse Codex guard 拒绝写入，理由为“high-risk secret access, exfiltration, or destructive path operation”。该操作仅拟保存含安装命令与凭据操作说明的译文，没有执行文中命令或读取密钥。未绕过 Hook；该文件不计入已完成数量。
 
 ## 上游说明与 benny 自动化
 
-上游 README 全文单独保存为 [README.pstack.md](README.pstack.md)，保留其原有相对链接；当前 README 继续作为 astack 翻译索引，并保留已确认的后续适配记录。原文中指向根 README 的链接仍指向本索引，可从上方入口阅读上游全文。
+上游 README 的基线译文单独保存为 [README.pstack.md](README.pstack.md)，其中的原版行为说明供对照，当前自主决策规则以主入口和 D01 为准；保留其原有相对链接；当前 README 继续作为 astack 翻译索引，并保留已确认的后续适配记录。原文中指向根 README 的链接仍指向本索引，可从上方入口阅读上游全文。
 
 | 指南 | 中文译文 |
 | --- | --- |
@@ -182,7 +210,7 @@
 | `poteto-agent` | [poteto-agent.md](agents/poteto-agent.md) | [原文](upstream/pstack/agents/poteto-agent.md) |
 | `comment-sicko` | [comment-sicko.md](agents/comment-sicko.md) | [原文](upstream/pstack/agents/comment-sicko.md) |
 
-Agent 定义同样保留原始字段与行为要求。`comment-sicko` 要求逐字输出的首句 `Yes... Ha ha ha... Yes!` 作为固定输出标识保留英文，没有改成中文台词。
+当前版的 `comment-sicko` 仅在需要独立意见时提供只读审查，具体标准由 `no-comments` 维护。
 
 ## 版本与来源
 
@@ -208,31 +236,58 @@ Agent 定义同样保留原始字段与行为要求。`comment-sicko` 要求逐�
 | `skills/show-me-your-work/scripts/log.sh` | 创建或追加 TSV 决策日志。 |
 | `skills/statechart/scripts/statechart` | 运行 TLC 检查 TLA+ 模型并输出报告和适用的 Mermaid 状态图；可能通过 `mise` 安装 Java 与 TLC。 |
 | 测试及 `statechart/scripts/test/corpus/` | 保留测试代码、模型、配置、退出码与预期输出；包括 33 份不翻译的 `report.md`。 |
-| `plugin.json`、`.cursor-plugin/plugin.json` | 保留原版插件身份及发现路径；其中名称和版本仍为 `pstack`、`0.15.36`，尚未做 astack 安装适配。 |
+| `plugin.json`、`.cursor-plugin/plugin.json` | 基线保留上游身份。当前通用清单和 Codex 清单声明 `astack`；Cursor 专属清单沿用基线。 |
 | `package.json`、`bun.lock`、`tsconfig.json` | 依赖声明、锁定版本、测试命令和类型检查配置。 |
 | `LICENSE`、`.gitignore`、图片 | 原版许可、忽略规则、Logo 和指南插图。原有 `LICENSE.pstack` 同时保留。 |
 
 迁移仅复制和校验资源，没有安装依赖、运行新增工具、启用插件或修改本机配置。`benny` 的配置样例已在此前交付，仍为未启用的样例。
 
-## 翻译边界
+## 基线翻译边界
 
-逐段保留原有结构、触发条件、强制程度、例外、停止条件及依赖引用，不加入本机适配规则。原版的 Cursor 机制、Subagent 策略、模型配置、审批习惯、注释要求和 PR 规则均照实翻译；原文中的冲突或疑点也不在翻译时修正。
+基线 tag 中的译文逐段保留原有结构、触发条件、强制程度、例外、停止条件及依赖引用，不加入本机适配规则。当前工作副本仅修改下方已确认并落实的事项；未讨论部分继续保留基线。原版的 Cursor 机制、Subagent 策略、模型配置、审批习惯、注释要求和 PR 规则均照实翻译；原文中的冲突或疑点也不在翻译时修正。
 
-这是一份待审阅的翻译基线，尚未安装或启用。文中指令是在翻译上游内容，不代表本次任务获得了执行这些操作的授权。
+个人日常环境未安装或启用此插件。保留或修改技能说明不代表本次任务获得了执行其中操作的授权。`source-lock.json` 继续作为最初导入与资源迁移的来源凭证，后续适配由 Git 差异记录，不改写上游哈希。
 
 以下内容尚未交付或不属于本轮翻译：
 
-- 受 Hook 拦截的 `make-bot-ui` 译文。
 - `statechart/scripts/test/corpus/` 的 33 份 `report.md` 是脚本测试预期输出，不作为使用说明翻译；本轮未改写测试数据。
-- Cursor 与 Codex 的能力映射、插件打包、setup、审核服务及 station 交互。
+- 真实任务中的多 Agent 验证、审核服务及 station 交互。Codex 打包和 setup 入口见上节。
 
-译文中的原始相对路径全部保留。23 个流程和 24 个原则文件已齐备，`blast-radius` 引用的 `unslop`、形式化验证技能引用的 `statechart` 等本批已补齐。上游指南和 Claude Code 适配说明已补齐；已交付译文中的 Markdown 文件链接，仅 3 处指向尚未写入的 `make-bot-ui`。上游自带的运行脚本、测试和资源已完整交付；外部依赖未安装，宿主兼容性与实际运行尚未验证，因此不能据此认定插件已经可用。`make-bot-ui` 仍仅保留原文，没有用英文文件填充中文技能目录。
+23 个流程和 24 个原则文件已齐备。上游脚本、测试和资源已完整交付。流程的外部依赖及真实任务仍需分别验证。
 
-## 已确认的后续适配
+## 已确认的适配
 
-以下决定用于后续 astack 适配，独立于上面的忠实翻译基线；尚未改写对应译文或安装启用。
+每项分别说明是否已落实；插件均尚未安装启用。
 
-### Build the Lever：复用验证，保留证据
+### D01：按决定性质与明确委托推进（已写入）
+
+2026-11-04 确认并落实。默认模式中，技术方案自主推进，关键业务规则、玩法和偏好由用户选定；明确委托的 Autonomous run 中，范围内业务决定也自行实施、记录并事后汇报。不可逆或重要外部操作在两种模式下都核对对应授权；已有授权不重复请求。用户已确定的目标、规则和保留关卡继续有效。
+
+“继续”“我要睡了”、循环调度或任务时长不自动扩大委托。详细规则集中在 [主入口的自主性一节](skills/poteto-mode/SKILL.md#自主性)，执行步骤见 [Autonomous run](skills/poteto-mode/playbooks/autonomous-run.md)，讨论沿革见 [D01](DISCUSSION.md)。全局 AGENTS.md 尚未调整，因此本机实际执行仍受现行全局规则约束。
+
+### D02：任务外问题记录 Linear（已写入）
+
+2026-11-04 确认。完成当前任务所必需的问题和相关同根因问题，在 D01 边界内处理；与当前任务无关的问题记录到 Linear，继续主线，不自动修复。Autonomous run 不自动扩大任务范围。
+
+DEC-01 已选用现有 Linear 插件。无法写入或回读时，明确标为待补录。详见[任务范围](skills/poteto-mode/SKILL.md#task-scope)。
+
+### D03：Git 操作遵循仓库原则（已写入）
+
+Worktree、分支、重置、推送、PR 状态和合并等操作遵循目标仓库规则及既有授权，插件不写死与仓库相冲突的上游默认值。
+
+### D04、D14、D15：清理确认、接手与暂停（已写入）
+
+三个流程均保留，仅做已确认的小修。D04 只在用户主动要求清理时进入，所有删除目标先展示清单并取得确认，不能把未跟踪内容视为可丢弃。D14 用于明确接手，复用有效证据并只补查变化和缺口。D15 只在明确暂停时停止；上下文压缩留下必要检查点后继续，保存方式遵循仓库规则，不强制创建 `wip` Commit。未改动清理脚本、宿主配置或原文快照，也未实际执行删除、接手或暂停。
+
+### D06：高风险关键设计才自动触发 architect（触发条件已写入）
+
+简单改动不因跨函数而进入设计竞赛。高风险条件统一在 [architect 的触发范围](skills/architect/SKILL.md#risk-trigger)维护；关键设计形成时运行一次，出现实质设计变化再运行。Feature、Bug fix、Refactoring 已同步，简单写法差异不强制 arena。用户明确要求架构探索或竞赛时仍按请求执行。Codex 已按同一宿主选派；候选角色与覆盖范围仍待决定。
+
+### D07：先停止旧写入者，再接管（已写入）
+
+新 Agent 或主 Agent 接管写入前，确认旧 Agent 及其相关写入操作已经停止。无法确认则报告该任务阻塞，不另开替代分支、不竞速替换、不合并新旧两份结果；其他独立任务继续。规则见 [写入任务交接](skills/poteto-mode/SKILL.md#writer-handoff)，已同步负责人更替和定时审计入口。尚未验证具体宿主的停止语义。
+
+### D21：复用验证，保留证据（已写入 Build the Lever）
 
 2026-11-04 确认：优先使用项目已有的测试、脚本、检查工具和验收流程完成工作并验证结果。记录验证对象及其版本或状态、验证场景、执行方式、实际结果和未覆盖项，让后来者能够复核。
 
@@ -242,7 +297,7 @@ Agent 定义同样保留原始字段与行为要求。`comment-sicko` 要求逐�
 
 ## 规划模板中的英文标识
 
-`multi-phase-plan` 的模板由原版 `check-plan.mjs` 按固定英文字符串解析。以下内容属于机器标识，因此保留英文，其余说明已翻译为中文：
+`multi-phase-plan` 的模板由原版 `check-plan.mjs` 按固定英文字符串解析。以下机器标识保留英文。模板中给人填写的自由文本与机器标识分开处理，文档核查结果见 [D18](DISCUSSION.md#d18-中文复刻中的英文机器标识与自然语言)。
 
 - 章节与子块名称，例如 `How to read this`、`Program checklist`、`Verify, live.`、`Review gate.`。
 - 验证规则固定句，以及 `One box is one unit of work`、`names the evidence`、`Check a box only when its evidence exists` 等匹配片段。
@@ -251,7 +306,9 @@ Agent 定义同样保留原始字段与行为要求。`comment-sicko` 要求逐�
 
 保留这些标识是保持原模板接口，不是本地适配。原版脚本也未改成匹配中文。
 
-## 核对结果
+## 基线核对结果
+
+以下为适配前基线的检查记录，不表示修改后的文件仍与原文结构相同。D01 已完成文本一致性与来源保留检查，尚未完成真实任务运行验证。
 
 - `poteto-mode`：原文与译文均为 150 行，8 个标题、73 个列表条目；段落类型及顺序一致，68 个行内技术字面量内容及顺序一致。
 - `figure-it-out`：原文与译文均为 52 行，7 个标题、10 个列表条目；段落类型及顺序一致。
@@ -263,7 +320,7 @@ Agent 定义同样保留原始字段与行为要求。`comment-sicko` 要求逐�
 - 意图、测试与验收批次的 6 个技能与 3 份示例共 352 行、137 个行内技术字面量；逐篇核对结构、技术字面量与链接目标，原文 Git blob hash 与固定提交一致。两个功能示例的四个 H2、`Preconditions:`、选择器和完整命令均保持原文。本轮检查的是翻译完整性，没有运行生成或维护验收技能的流程。
 - 本批 19 个技能与 9 份附属资料共 1788 行，逐篇核对行数、段落类型、列表层级、步骤编号、链接目标和技术标识。TypeScript 示例的可执行代码与 Pele CSS 保持原样，代码注释已翻译；TSV 表头逐字节一致，配置中的角色和模型值不变。28 份对应原文及待处理的 `make-bot-ui` 原文，其 Git blob hash 均与固定提交文件树一致。
 - 上游说明与 benny 批次的 25 份文本共 3146 行，另有 142 行 Bugbot 分诊参考；均核对段落结构、列表编号、链接目标与技术标识。JSON、YAML、安装命令和标记模板保持原文；自然语言提示词与 Mermaid 标签已翻译。保留 230 个英文标题锚点。
-- 137 份文本的来源 Git blob hash 与固定提交一致，62 份 YAML frontmatter 除 `description` 外均与原文一致；340 处已存在的本地 Markdown 链接及其标题锚点检查通过，3 处指向被拦截的 `make-bot-ui`，已明确列为缺口。6 张插图与原版逐字节一致。
+- 137 份文本的来源 Git blob hash 与固定提交一致，62 份 YAML frontmatter 除 `description` 外均与原文一致；340 处已存在的本地 Markdown 链接及其标题锚点检查通过，基线中另有 3 处链接指向当时缺少译文的 `make-bot-ui`；D33 已从适配版移除这些入口。6 张插图与原版逐字节一致。
 - 从中文 `multi-phase-plan` 提取模板，仅为结构检查将模型占位符填为原版默认值 `grok-4.7-xhigh-fast`，运行未修改的原版 `check-plan.mjs`，结果为 `1 PR sections, 0 problems`。这证明模板仍通过原版结构检查，不代表实际项目计划或执行链路已经验证。
 - 人工逐段核对了否定、强制、例外、回退和结束条件。结构检查证明条目及技术字面量的覆盖情况，不单独证明翻译语义或运行效果。
 - 独立 Agent 对读了此前 25 份入口、流程原文与译文，阅读部分原则和 Agent 原文，并完整阅读理解、设计与审查批次的 23 份原文，以及上一批 9 份原文；本轮又完整阅读 20 份技能与 9 份附属原文、25 份上游说明及 benny 原文，并补读 Bugbot 分诊参考，以整理讨论事项；尚未对全部新增译文做独立语义审校。审阅范围在 [DISCUSSION.md](DISCUSSION.md) 中单独说明。

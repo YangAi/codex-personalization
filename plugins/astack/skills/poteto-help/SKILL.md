@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Poteto help
 
+在 Codex 中，执行前先读取[Codex 宿主说明](../../docs/harness/codex.md)，按其中的工具、模型、权限和路径映射执行本技能。
+
 回答用户关于 pstack 的问题，提供一段他们可以发送的提示词，并链接到答案来源文件。对于求助问题，不要开始执行工作。用户问的是怎么做，而运行 pstack 会实际消耗 token，因此让用户自行发送提示词。
 
 要求执行工作的消息，例如“用 pstack 修复这个 bug”，不是求助问题。读取 [`poteto-mode`](../poteto-mode/SKILL.md)，按它执行工作，并提一次 Custom Mode 可以让它持续启用。
@@ -81,7 +83,7 @@ pstack 为 Cursor 构建，也可以在 Claude Code 中通过 `/plugin marketpla
 | 让不同模型审核 diff，并尝试找出使它失败的情况 | [`/interrogate`](../interrogate/SKILL.md) |
 | 在有低成本本地测试时，以测试先行的方式修复 bug | [`/tdd`](../tdd/SKILL.md) |
 | 将 TypeScript 规则应用到 `.ts` 或 `.tsx` 工作中 | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
-| 审核前，由没有编写这些注释的审核者删除注释 | [`/no-comments`](../no-comments/SKILL.md) |
+| 修改手写源码后，核对受影响的注释 | [`/no-comments`](../no-comments/SKILL.md) |
 | 去除文章中明显的 AI 写作痕迹 | [`/unslop`](../unslop/SKILL.md) |
 | 按标准编写文档、RFC、README、PR 描述或 commit 消息 | [`/technical-writing`](../technical-writing/SKILL.md) |
 | 用平实语言重新听一遍上一条回复 | [`/bro`](../bro/SKILL.md) |
@@ -97,7 +99,6 @@ pstack 为 Cursor 构建，也可以在 Claude Code 中通过 `/plugin marketpla
 | 将自己的工作习惯转成个人模式技能 | [`/automate-me`](../automate-me/SKILL.md) |
 | 将已完成任务带来的经验转成技能修改 | [`/reflect`](../reflect/SKILL.md) |
 | 防止 Agent 在本仓库中重复相同错误 | [`/correct`](../correct/SKILL.md) |
-| 构建一个页面，让按钮通过 webhook 唤醒 Grok Bot | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | 了解如何使用 pstack | `/poteto-help` |
 
 如果相邻技能目录未出现在表中，读取其 frontmatter，并根据 description 路由。`principle-*` 目录包含在下方的原则部分。
@@ -114,7 +115,7 @@ pstack 为 Cursor 构建，也可以在 Claude Code 中通过 `/plugin marketpla
 不属于 pstack 的内容：
 
 - `/deslop`、`control-cli` 和 `control-ui` 随 `cursor-team-kit` 插件提供。
-- `/loop` 和 `/create-skill` 是 Cursor 内置功能。
+- `/loop` 和 `/create-skill` 是 Cursor 内置功能。在 Codex 中，普通任务继续执行、显式设置 `/goal`、等待 watcher 和定时唤醒的选用方式见[循环规则](../../docs/harness/codex.md#loop)。
 - pstack 没有 `/orchestrate` 技能。Orchestrate 是 `/poteto-mode` 的一个 playbook。如果 slash 菜单显示 `/orchestrate`，它来自其他插件。
 
 ## Playbook 与原则
