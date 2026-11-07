@@ -15,7 +15,7 @@
 
 `manifest.json` 是首次导入的来源凭证。后续正常编辑由 Git 历史记录，不需要把已经修改的文件伪装成与首次来源相同；重新导入外部来源时，才核对并更新相应来源记录。技能脚本原样导入，本次没有重写代码或注释。
 
-`superpowers@superpowers-dev` 独立于此仓库维护，源为 `YangAi/superpowers`。本次将提交 `b92c887c0c872317c6d4e1abbb9d598adca6dfba` 通过 Git bundle 传到远端的 `~/.local/share/superpowers-git`，使用原生 `codex plugin marketplace add` / `codex plugin add` 安装版本 `6.2.0-yangai.7`。未复制插件安装缓存。此仓库的 `plugins.json` 只是意向清单，插件须独立安装和验证。
+`superpowers@superpowers-dev` 为历史独立插件，来源 `YangAi/superpowers`。此前曾将提交 `b92c887c0c872317c6d4e1abbb9d598adca6dfba` 通过 Git bundle 传到远端的 `~/.local/share/superpowers-git`，安装版本 `6.2.0-yangai.7`；未复制安装缓存。PR #2 将仓库的 `plugins.json` 目标调整为停用 Superpowers、启用现有 astack，不改变 astack 版本或技能。**该清单不是生效配置**，不代表机器已切换或旧插件已卸载。逐项承接、部署前检查与回退参见 [Superpowers 退休计划](plugins/astack/docs/harness/superpowers-retirement.md)。
 
 ## 排除和可移植性边界
 
@@ -97,4 +97,4 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 
 使用方式与验证范围见 [astack README](plugins/astack/README.md)，已确认决定见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)。上游快照、运行脚本、测试、许可证和图片保留；`astack-baseline-2026-11-04` 可用于基线对照。
 
-仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。本次提交不改变 `scripts/link.py`、全局规则、个人角色、`plugins.json` 或任何机器的日常启用配置。
+仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。PR #1 未修改全局规则或日常配置；PR #2 仅为 Superpowers 退休声明默认入口与插件启停目标。`scripts/link.py`、个人角色、个人技能和 astack 技能源码不变，实际切换须在目标机器验收。

@@ -66,6 +66,13 @@
 
 ## 3. 工程原则
 
+### Superpowers 退休后的研发入口
+
+- 在已安装并实际启用 astack 的环境中，日常研发按任务选择 astack 的**现有技能**；Superpowers 不再作为默认研发入口，避免两套调查、规划、审查和验证流程叠加。
+- 不因退出 Superpowers 而强制启用 `poteto-mode`、`arena` 或额外编排；显式技能继续遵守原有触发要求。是否可调用，以当前会话实际加载的插件和宿主能力为准，不能因配置意向清单而假报完成。
+- 本次退休不改变本文件的授权、原生 Handoff、项目 Gate 和个人 `business-code-comments` 规则；它们的独立治理不在此处处理。14 个旧技能的承接边界和部署检查见 astack 的 `docs/harness/superpowers-retirement.md`。
+
+
 默认选择满足真实需求的**最小、真实、可维护方案**。
 
 - 解决根因，不隐藏问题或制造表面成功。
