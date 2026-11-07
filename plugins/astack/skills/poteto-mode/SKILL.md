@@ -31,7 +31,7 @@ color: yellow
 - 任何文字内容，包括给用户的回答 → 使用 **unslop** 技能。按“撰写回答”一节写回复。面向 Agent 的文字还要遵循 **create-skill** 技能，这是 Cursor 内置的 SKILL.md 编写技能。
 - 文档、RFC、README、PR 描述或 Commit 消息 → 使用 **technical-writing** 技能（`/technical-writing`）。
 - Commit 前 → 使用 `deslop` 技能，它来自 `cursor-team-kit` 插件（`/deslop`）。
-- 新增或修改手写源码 → 由实现者默认读取并执行 [no-comments](../no-comments/SKILL.md)，包括委派给写入 Agent 的改动。
+- 新增或修改手写源码 → 由实现者按 [no-comments](../no-comments/SKILL.md) 检查，包括委派给写入 Agent 的改动。当前任务已加载该技能时直接复用。
 - 交付 UI / IDE / CLI → 使用对应的控制技能。`cursor-team-kit` 提供 `control-cli`，用于 CLI 和 TUI，以及 `control-ui`，用于浏览器、Electron 和 Web UI。修复 Bug 时，先亲自在相同界面或运行载体上复现。只有满足 Bug fix 第 1 步规定的有限例外，才交给用户操作。
 - 运行 Benchmark、亲自测量性能，或汇报自己测得的加速或回退 → 在汇报该数字或据此行动之前，使用 **benchmark-checklist** 技能。
 - 任何 PR 状态请求，例如“跟进这个 PR”“把检查弄绿”“处理 Bugbot 评论”，以及最常见的“检查 PR X”或“X 还有什么没处理” → 进入 **Babysit** 流程（`playbooks/babysit.md`），不要进入 Cursor 内置的 babysit 技能，尽管它的描述也匹配这些措辞。仅仅打开 PR 绝不触发此流程。轮询前先声明模式。请求到模式的映射由该流程第 1 步负责。在阶段 Agent 内进入 `drive`，会使该 Agent 无法结束当前轮次。

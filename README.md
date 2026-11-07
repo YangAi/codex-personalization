@@ -67,6 +67,8 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 
 `config/common.toml` 是人工维护的公共字段基线，**不通过链接覆盖整份 config.toml，也不会随 git pull 自动应用**。公共配置变化时，先备份该机器配置，再通过官方配置接口只合并这些字段并验证；`plugins.json` 的变化同样需要单独安装/授权。记忆、登录、代理、MCP、信任与机器权限继续各自维护。
 
+更新到 astack 0.1.14 后，日常注释检查使用 `astack:no-comments`。更新已启用 astack 的机器时，先从已更新的工作副本重新安装插件，再开新会话验证。旧项目显式引用 `business-code-comments` 时，它会转到同一份规则。尚未启用 astack 的宿主可通过个人技能链接读取工作副本中的规则。
+
 ## 备份与恢复
 
 原项保存在各主机 `~/.codex/personalization-backups/`，目录权限 700。链接安装备份有 `mapping.json`：按记录顺序的索引对应 `originals/000` 等文件，`replace` 有原项，`create` 没有原项。恢复前检查目标仍是本仓库创建的链接，再移除该链接，把对应原项移回；有后续修改先保留，禁止直接覆盖。配置备份位于单独的 `config-*` 子目录，不进入 Git。脚本运行中发生异常会回滚本轮已完成的链接和移动；它不提供强制覆盖或后台更新。

@@ -1,6 +1,6 @@
 # astack
 
-astack 0.1.13 提供按任务选择的中文研发技能。日常调查、设计、修复与验证可以独立调用；`poteto-mode` 保留为用户显式选择的完整流程。
+astack 0.1.14 提供按任务选择的中文研发技能。日常调查、设计、修复与验证可以独立调用；`poteto-mode` 保留为用户显式选择的完整流程。
 
 插件包含 57 个技能和 23 条 poteto-mode 流程。上游固定于 `180939f9e59cc9512e9330649175763e81fad16f`，原文、脚本、测试、许可证和资源保留在 `upstream/pstack/`。历史中文基线见 tag [`astack-baseline-2026-11-04`](https://github.com/YangAi/codex-personalization/tree/astack-baseline-2026-11-04/plugins/astack)。Bot UI 已从适配层排除，原文仍保留。
 
