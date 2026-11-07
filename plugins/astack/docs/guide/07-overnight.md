@@ -28,16 +28,17 @@
 
 看看每一行带来什么：
 
-- “我要睡觉了”是会话级覆盖。Agent 停止询问，继续推进。
+- “我要睡觉了”只表示用户离开，Agent 按已有模式与授权继续推进。若要把范围内尚未明确的业务选择也交给 Agent，明确调用 Autonomous run 或说明这项委托；已有委托无需再次确认。
 - “完成意味着……”将目标变成每轮都能运行的检查。
 - “从 `<base>` 新建 worktree”避免本次运行与其他已打开的工作冲突。
 - “提交前不用问我”提前回答了 Agent 原本会因此停下来的权限问题。
+- 在 Codex 中按[循环规则](../harness/codex.md#loop)执行。明确要求设持续目标时使用 `/goal`；约定定时回查时使用当前对话的 heartbeat。
 - `/loop` 是 Cursor 内置唤醒机制，不是 pstack 技能。[Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) 用它在事件或心跳触发时重新检查完成条件。
 - 退出条件允许它在确实走进死路时停止并写明原因，这比花八小时创造性地重新解释目标更好。
 
 因为你将在离开后再审核工作，`/poteto-mode` 会将它路由到 [`/figure-it-out`](../../skills/figure-it-out/SKILL.md)，在写代码前设计执行阶段，并接入决策日志。
 
-要主动停止一次运行，告诉 Agent 暂停，或说明你即将离线、重启 Cursor。[Pause safely playbook](../../skills/poteto-mode/playbooks/pause-safely.md) 会完成或撤回当前步骤，提交一个进行中检查点，并写下恢复说明。新聊天通过 Session pickup playbook 从该说明接手。说“继续推进”绝不会触发暂停。
+要主动停止一次运行，明确告诉 Agent 暂停。[Pause safely playbook](../../skills/poteto-mode/playbooks/pause-safely.md) 会停在安全边界，按仓库规则保存本任务改动，并补齐必要恢复信息，不强制创建 `wip` Commit。新聊天明确接手时使用 Session pickup；同一聊天正常继续即可。离线或重启的说明不自动代表暂停指令；上下文压缩只按需保存检查点并继续，不执行暂停流程。
 
 ## 循环整晚做什么 <a id="what-the-loop-does-all-night"></a>
 

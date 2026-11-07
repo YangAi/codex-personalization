@@ -1,7 +1,6 @@
 ---
 name: tdd
-description: "仅在用户明确要求 TDD、失败测试或回归测试，或者 bug 有显而易见、成本低的本地测试目标时使用。测试路径不明确、成本高、重度依赖集成或未被要求时跳过。"
-disable-model-invocation: true
+description: "用于用户明确要求的 TDD 或回归测试，以及有明确、低成本本地复现路径的缺陷修复。无关文字调整或没有可执行复现的任务不触发。"
 ---
 
 # TDD Bug Fix

@@ -1,7 +1,6 @@
 ---
 name: technical-writing
-description: "分层技术写作标准：Diátaxis 结构、Google 开发者风格句子、STE 指令规则、Global English 句法。用于 /technical-writing，或编写、审查文档、RFC、README、PR 描述和 commit 消息时。"
-disable-model-invocation: true
+description: "用于编写或审查技术文档、RFC、README、PR 描述和 commit 消息。普通聊天及产品 UI 文案不触发。"
 ---
 
 # Technical writing

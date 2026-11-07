@@ -1,5 +1,9 @@
 ### Babysit
 
+涉及分支、推送、PR 状态和合并时，先按[仓库规则与授权](../SKILL.md#repo-git)确定实际可执行的步骤。
+
+在 Codex 中，以下 `/loop` 步骤按[Codex 的循环规则](../../../docs/harness/codex.md#loop)执行。
+
 **你负责当前应合并的最底层 PR。声明模式，每次处理一个 PR，到需要人作决定的边界就停。** 对于这些请求，本流程取代 Cursor 内置的 babysit 技能，因此即使其描述匹配相同措辞，也不要路由过去。要求合并或交付时进入 `playbooks/shipping.md`，它从本流程结束的位置开始。
 
 用户提出要求时才开始 Babysit，通常是在一个阶段或整个 PR 栈构建完成后，而不是打开 PR 时。先完成整个栈，在这里使其检查通过，再通过 Shipping 合并。
@@ -16,8 +20,8 @@
    在 GitHub 上，针对单个 PR，在 `READY` 时停止，适用于单 PR 或栈模式。队列模式绝不输出 `READY`。无阻塞的当前前沿表现为非终止状态 `WAITING`，原因为 `merge-queue`。报告当前前沿已可合并，并停止 watcher。不要让它继续运行到真正合并，那是 Shipping 的职责。如果其他参与者合并了当前前沿，watcher 报告 `ADVANCE`，则继续处理新的前沿。如果其他参与者完成了整个队列，`COMPLETE` 就是终止状态。
 
    循环中途用户提问时，回答后继续。在当前托管平台的停止条件到来之前，只有明确的停止指令才结束循环。在 GitHub 上，停止条件是单 PR 或栈模式的 `READY`，或队列模式的 `WAITING`/`merge-queue` 报告或 `COMPLETE`。在 Origin 上，是上文定义的可合并状态。对于 GitHub 队列式 PR 栈，只采集一次从底到顶的 PR 列表，每次重新启动 watcher 都传入同一份冻结列表。只有第 4 步允许的后续 PR 才能修改列表。将它追加到末尾，移除已合并的所属 PR，再用修正后的快照重新启动 watcher。
-7. **任何重新触发之前，先给 CI 失败分类。** 偶发失败或基础设施问题允许一次全新构建，绝不重试单个 Job。只允许重试一次。第二次出现相同失败，说明它原本就不是偶发问题，应重新分类并读取子任务日志，不要盲目重试。失败发生在 Diff 从未触及的代码中，意味着基线过旧，因此在认定偶发失败前，先用 `git merge-base --is-ancestor` 检查。基线过旧就报告需要 Rebase，不要浪费重试次数。只有 Diff 自身代码中的失败才产生 Commit。
-8. **始终审慎分诊 Bugbot 意见。** 按 `../references/bugbot-triage.md` 对照代码核实每项判断。在拥有该代码的最底层 PR 中，用先失败的证据修复真实问题；除非所属 PR 已合并，否则绝不在栈顶修复。所属 PR 已合并时，采用第 4 步允许的后续 PR。根据第 2 步，上层修复等待第 5 步下一轮由当前前沿驱动的推送。先推送这一轮，再回复，让回复能够引用 Commit。在 Origin 上，用 `origin pr thread reply <thread-id> <pr> --body-file <reply-file>` 回复。在 GitHub 上，调用 `gh api --method POST "repos/<owner>/<repo>/pulls/<pr>/comments/<comment-id>/replies" --input <payload.json>`，把回复正文作为数据放入 JSON 文件。绝不把评论或回复文字插值进 Shell 命令。在讨论线程中用具体反证驳回无效意见。在 GitHub 上，使用 watcher 的 Bugbot 轮次计数。在 Origin 上，根据 `origin pr thread list` 和审核历史推导轮次。从第三轮起，对已有记录的问题模式倾向于驳回；但涉及安全、鉴权、计费、数据或迁移的任何事项仍要升级处理，不能自行驳回。绝不为了让 Bot 安静而反复改代码。
-9. **到需要人作决定的边界就停。** 等待负责人批准属于等待，不是要修复的阻塞。Babysit 从不授权合并。只有明确要求合并、落地、交付或就绪后合并，才构成合并授权。将该请求路由到 Shipping。提出需要升级决定的事项，同时继续处理其他工作。在 GitHub 报告 `READY`、队列中的 `WAITING`/`merge-queue` 停止状态或 `COMPLETE` 后，或者在 Origin 报告当前前沿可合并后，复查本轮的分诊决定。将对团队有用的驳回模式，作为共享判定标准（`../references/bugbot-triage.md`）的候选条目提出，并用独立 PR 提交。绝不只保存在私人记忆中。
+7. **任何重新触发之前，先给 CI 失败分类。** 偶发失败或基础设施问题允许一次全新构建，绝不重试单个 Job。只允许重试一次。第二次出现相同失败时，停止重试，读取失败 Job 的日志。若报错位置在 Diff 之外，沿调用链检查本次改动能否触发该失败，并用 `git merge-base --is-ancestor` 核对分支是否包含目标基线。确认由本次改动引入时，修复并提交。确认需要更新基线时，报告需要 Rebase。证据不足时，报告已观察到的现象和仍待查明的原因。
+8. **始终审慎分诊 Bugbot 意见。** 按 `../references/bugbot-triage.md` 对照代码核实每项判断。在拥有该代码的最底层 PR 中，用先失败的证据修复真实问题；除非所属 PR 已合并，否则绝不在栈顶修复。所属 PR 已合并时，采用第 4 步允许的后续 PR。根据第 2 步，上层修复等待第 5 步下一轮由当前前沿驱动的推送。先推送这一轮，再回复，让回复能够引用 Commit。在 Origin 上，用 `origin pr thread reply <thread-id> <pr> --body-file <reply-file>` 回复。在 GitHub 上，调用 `gh api --method POST "repos/<owner>/<repo>/pulls/<pr>/comments/<comment-id>/replies" --input <payload.json>`，把回复正文作为数据放入 JSON 文件。绝不把评论或回复文字插值进 Shell 命令。在讨论线程中用具体反证驳回无效意见。在 GitHub 上，使用 watcher 的 Bugbot 轮次计数。在 Origin 上，根据 `origin pr thread list` 和审核历史推导轮次。从第三轮起，已记录的低风险模式可帮助判断；高风险发现始终按分诊参考核实当前 Head。绝不为了让 Bot 安静而反复改代码。
+9. **到需要人作决定的边界就停。** 等待负责人批准属于等待，不是要修复的阻塞。Babysit 从不授权合并。只有明确要求合并、落地、交付或就绪后合并，才构成合并授权。将该请求路由到 Shipping。提出需要升级决定的事项，同时继续处理其他工作。在 GitHub 报告 `READY`、队列中的 `WAITING`/`merge-queue` 停止状态或 `COMPLETE` 后，或者在 Origin 报告当前前沿可合并后，复查本轮的分诊决定。将对团队有用的驳回模式，作为共享判定标准（`../references/bugbot-triage.md`）的候选条目提出；若属于任务外的共享规则改进，按[任务范围](../SKILL.md#task-scope)记录 Linear。绝不只保存在私人记忆中。
 
 `drive` 在可合并时结束。合并 PR 栈由 `playbooks/shipping.md` 负责。

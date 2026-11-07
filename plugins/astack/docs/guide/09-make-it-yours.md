@@ -91,10 +91,6 @@ poteto-mode 是一个人的工作风格。其底层的 playbook、路由和模�
 
 接受判定前，自己阅读每份输出。如果你不同意评判者，先怀疑评分标准，再怀疑自己的判断。
 
-## 用 `/make-bot-ui` 构建 Bot UI <a id="build-a-bot-ui-with-make-bot-ui"></a>
-
-有一个面向 Grok Bot 用户的场景技能。[`/make-bot-ui`](../../skills/make-bot-ui/SKILL.md) 构建小页面，按钮通过 webhook routine 唤醒 bot。例如，你可以滑动浏览审核队列，每次滑动都让 bot 处理对应项目。本机服务器持有 webhook 的 sender key，因此密钥不会进入浏览器或聊天。该技能也涵盖通过 Tailscale 开放页面。
-
-**陷阱：**不要因为技能表现不对，就在任务中途修改它。在独立 PR 中修复技能，同时继续推进任务。与功能工作纠缠在一起交付的技能修改，审核时难以看清，也无法评估。
+发现技能故障时按[任务范围](../../skills/poteto-mode/SKILL.md#task-scope)处理。无关的技能治理记录到 Linear，继续当前工作。
 
 下一页：[实用做法与陷阱](./10-recipes-and-pitfalls.md)。

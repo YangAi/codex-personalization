@@ -1,7 +1,6 @@
 ---
 name: principle-prove-it-works
-description: "任务完成后、宣称结束前使用。在真实产物上验证，例如运行功能、读取实际值、检查 Diff，而不是依据替代指标、自我报告或“能编译”。"
-disable-model-invocation: true
+description: "用于实现或修复后、宣称行为已正确之前，核对真实产物与相应运行证据。纯讨论或未实施的方案不触发。"
 ---
 
 # Prove It Works

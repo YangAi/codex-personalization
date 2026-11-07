@@ -28,6 +28,7 @@ Preconditions:
 - **保存笔记。**选择 `Save note`。运行 `control-notes browser click --role button --name "Save note"`。出现名为 `Note saved` 的状态，标题显示 `Release checklist`。
 - **确认持久化。**返回笔记列表，重新打开笔记。运行 `control-notes browser click --role link --name "All notes"` 和 `control-notes browser click --role link --name "Release checklist"`。编辑器展示两个已保存的值。
 - **取消草稿。**打开新笔记，输入 `Discard me`，选择 `Cancel`。运行 `control-notes browser click --role button --name "New note"`、`control-notes browser fill --role textbox --name "Title" --value "Discard me"` 和 `control-notes browser click --role button --name "Cancel"`。返回笔记列表，且没有 `Discard me` 链接。
+- **快捷键入口。**在笔记列表将焦点移出可编辑字段，运行 `control-notes browser press --key "n"`。确认出现 `Note editor` 且焦点位于 `Title`。在标题框内再按 `n`，确认标题变为 `n`，然后选择 `Cancel` 丢弃草稿。
 - **CLI 入口。**创建第二条笔记。运行 `control-notes cli -- notes create --title "CLI note" --body "Created from terminal" --format json`。退出码为 `0`，stdout 包含新笔记 ID 和标题。
 - **证明。**从 `All notes` 重新打开两条已保存笔记。运行 `control-notes browser snapshot --aria --path artifacts/create-note/list.aria.txt` 和 `control-notes browser screenshot --path artifacts/create-note/list.png`。产物展示 `Release checklist` 和 `CLI note`。
 

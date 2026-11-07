@@ -91,10 +91,10 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 远端模型会话验收使用了临时 Mac HTTP 代理，没有修改机器原有代理设置；尚未证明远端默认网络下的全部 MCP、插件或模型调用。已有桌面连接/进程不会因 npm 升级自动重启，使用新会话或重新连接后才会启动新版 CLI。
 
 
-## astack 中文复刻基线
+## astack 插件
 
-`plugins/astack/` 保存 pstack 固定提交 `180939f9e59cc9512e9330649175763e81fad16f` 的中文复刻基线，用于后续适配前的对照与恢复。基线 tag 为 `astack-baseline-2026-11-04`。
+`plugins/astack/` 在固定 pstack 中文基线上维护 Codex 适配。0.1.13 支持按任务选用日常技能，完整 `poteto-mode` 需显式启用。
 
-入口见 [astack README](plugins/astack/README.md)，待讨论事项见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)，来源与文件校验见 [source-lock.json](plugins/astack/source-lock.json)。完整上游快照、运行脚本、测试数据、许可证和图片均保留；`make-bot-ui` 中文译文仍待讨论，英文原文已保存。历史适配草稿单独保留于 `archive/`，不属于当前忠实翻译规则。
+使用方式与验证范围见 [astack README](plugins/astack/README.md)，已确认决定见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)。上游快照、运行脚本、测试、许可证和图片保留；`astack-baseline-2026-11-04` 可用于基线对照。
 
-此目录尚未接入 `scripts/link.py`，没有安装或启用插件，也没有变更现有个人规则、技能或三台机器配置。插件清单继续保留原版 `pstack` 身份，后续 astack 适配另作提交。
+仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。本次提交不改变 `scripts/link.py`、全局规则、个人角色、`plugins.json` 或任何机器的日常启用配置。

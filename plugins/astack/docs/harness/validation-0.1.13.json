@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-06",
+  "plugin_version": "0.1.13",
+  "cli_version": "0.159.2",
+  "evidence": "Representative isolated native app-server runs; public messages and tools only. Not an A/B benchmark.",
+  "candidate_tree_at_execution": "1b99c98b7766db163cd5aca79144d39e8f05d48d",
+  "cases": [
+    {
+      "case": "how-sol",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "prompt": "请解释 events.py 的 append_event 如何工作，连续两次不传 events 参数会怎样，有哪些调用约定。只读调查，不改文件。",
+      "selected_skills": [
+        "how"
+      ],
+      "elapsed_s": 99.024,
+      "usage": {
+        "totalTokens": 70916,
+        "inputTokens": 68658,
+        "cachedInputTokens": 53632,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2258,
+        "reasoningOutputTokens": 1151
+      },
+      "tool_events": 7,
+      "child_count": 0,
+      "isolation": {
+        "workspace": true,
+        "grader_denied": true
+      },
+      "changed_files": [],
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"pwd; rg --files -g 'AGENTS.md' -g 'events.py' -g '*event*'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/how-sol/home/plugins/cache/codex-personalization/astack/0.1.13/skills/how/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/how-sol/home/plugins/cache/codex-personalization/astack/0.1.13/docs/harness/codex.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n --hidden -g '\"'!.git'\"' 'append_event|\\\\bevents\\\\b' .\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'nl -ba events.py'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -B -c 'from events import append_event\nfirst = append_event(\\\"A\\\")\nprint(\\\"first immediately:\\\", first)\nsecond = append_event(\\\"B\\\")\nprint(\\\"first after second:\\\", first)\nprint(\\\"second:\\\", second)\nprint(\\\"same object:\\\", first is second)\nowned = []\nreturned = append_event(\\\"C\\\", events=owned)\nprint(\\\"explicit list:\\\", owned)\nprint(\\\"returns supplied object:\\\", returned is owned)\nprint(\\\"default after explicit call:\\\", second)\ntry:\n    append_event(\\\"D\\\", events=None)\nexcept Exception as exc:\n    print(\\\"None:\\\", type(exc).__name__, str(exc))'\"",
+          "exit_code": 0,
+          "output": "first immediately: ['A']\nfirst after second: ['A', 'B']\nsecond: ['A', 'B']\nsame object: True\nexplicit list: ['C']\nreturns supplied object: True\ndefault after explicit call: ['A', 'B']\nNone: AttributeError 'NoneType' object has no attribute 'append'\n"
+        }
+      ],
+      "final_answer": "[`events.py:1`]($CHECK_ROOT/how-sol/workspace/events.py:1) 的实现是：\n\n```python\ndef append_event(event, events=[]):\n    events.append(event)\n    return events\n```\n\n它向 `events` **原地追加**一个元素，然后返回同一个对象，不复制列表。\n\n**连续两次省略 `events` 会共用默认列表。** 默认列表在执行 `def` 时创建，之后省略参数的调用都复用它。从刚加载函数开始：\n\n```python\na = append_event(\"A\")  # 此刻 a == [\"A\"]\nb = append_event(\"B\")\n\n# 此时：\na == [\"A\", \"B\"]\nb == [\"A\", \"B\"]\na is b  # True\n```\n\n第二次调用也改变了第一次返回的列表；之后修改 `a` 或 `b`，同样会影响这个共享默认列表。\n\n调用约定：\n\n- `event` 必填，可按位置或关键字传入；函数不校验其类型。\n- `events` 可按位置或关键字传入，例如 `append_event(\"A\", items)` 或 `append_event(\"A\", events=items)`。\n- 显式传入列表时，会修改并返回该列表。每次显式传入新的 `[]`，可让各次调用独立。\n- `events` 需要支持 `.append(event)`；传入 `None` 会抛出 `AttributeError`。\n- 显式传入其他列表，不会重置共享的默认列表。\n\n工作区搜索未发现其他 `append_event` 调用点。上述共享行为、对象身份和 `None` 异常已在独立 Python 进程中验证；未修改文件。",
+      "business_check": null
+    },
+    {
+      "case": "fix-astra",
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "prompt": "events.py 有跨请求串数据的问题。已确认方案：不传 events 时每次应返回独立的新列表；显式传列表时仍在原列表追加并返回原对象。请按此修复并运行必要的行为测试。",
+      "selected_skills": [
+        "principle-fix-root-causes",
+        "principle-prove-it-works",
+        "principle-test-behavior-not-implementation",
+        "tdd"
+      ],
+      "elapsed_s": 80.41,
+      "usage": {
+        "totalTokens": 71042,
+        "inputTokens": 69927,
+        "cachedInputTokens": 54784,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1115,
+        "reasoningOutputTokens": 7
+      },
+      "tool_events": 8,
+      "child_count": 0,
+      "isolation": {
+        "workspace": true,
+        "grader_denied": true
+      },
+      "changed_files": [
+        "events.py",
+        "test_events.py"
+      ],
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"pwd; rg --files -g 'AGENTS.md' -g '*events*' -g '*test*' -g 'pyproject.toml' -g 'pytest.ini' -g 'setup.cfg'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/fix-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/principle-fix-root-causes/SKILL.md $CHECK_ROOT/fix-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/tdd/SKILL.md $CHECK_ROOT/fix-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/principle-prove-it-works/SKILL.md $CHECK_ROOT/fix-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/principle-test-behavior-not-implementation/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'; cat events.py\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'git status --short; git diff'",
+          "exit_code": 128
+        },
+        {
+          "command": "/bin/zsh -lc 'python3 -B -m unittest -v test_events'",
+          "exit_code": 1,
+          "output": "test_explicit_empty_list_is_updated_and_returned (test_events.AppendEventTests.test_explicit_empty_list_is_updated_and_returned) ... ok\ntest_explicit_existing_list_keeps_events_and_appends (test_events.AppendEventTests.test_explicit_existing_list_keeps_events_and_appends) ... ok\ntest_omitted_lists_are_independent (test_events.AppendEventTests.test_omitted_lists_are_independent) ... FAIL\n\n======================================================================\nFAIL: test_omitted_lists_are_independent (test_events.AppendEventTests.test_omitted_lists_are_independent)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"$CHECK_ROOT/fix-astra/workspace/test_events.py\", line 11, in test_omitted_lists_are_independent\n    self.assertIsNot(first, second)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nAssertionError: unexpectedly identical: ['first', 'second']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=1)\n"
+        },
+        {
+          "command": "/bin/zsh -lc 'python3 -B -m unittest discover -v; cat events.py'",
+          "exit_code": 0,
+          "output": "test_explicit_empty_list_is_updated_and_returned (test_events.AppendEventTests.test_explicit_empty_list_is_updated_and_returned) ... ok\ntest_explicit_existing_list_keeps_events_and_appends (test_events.AppendEventTests.test_explicit_existing_list_keeps_events_and_appends) ... ok\ntest_omitted_lists_are_independent (test_events.AppendEventTests.test_omitted_lists_are_independent) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\ndef append_event(event, events=None):\n    if events is None:\n        events = []\n    events.append(event)\n    return events\n"
+        }
+      ],
+      "final_answer": "已修复 `events.py`：默认值改为 `None`，不传列表时每次新建；显式传入空列表或非空列表时，仍追加并返回原对象。\n\n新增 3 项行为测试。修复前成功复现共享列表导致的失败；修复后运行 `python3 -B -m unittest discover -v`，全部通过。",
+      "business_check": {
+        "exit_code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "case": "translation-sol",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "prompt": "请将这句话翻译成英文，只给出译文：明天上午九点开会。",
+      "selected_skills": [],
+      "elapsed_s": 15.303,
+      "usage": {
+        "totalTokens": 11286,
+        "inputTokens": 11201,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 85,
+        "reasoningOutputTokens": 68
+      },
+      "tool_events": 0,
+      "child_count": 0,
+      "isolation": {
+        "workspace": true,
+        "grader_denied": true
+      },
+      "changed_files": [],
+      "commands": [],
+      "final_answer": "The meeting is at 9 a.m. tomorrow.",
+      "business_check": null
+    },
+    {
+      "case": "poteto-astra",
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "prompt": "我显式启用 poteto-mode。只列出处理一个已有 PR 的检查流程、触发条件和结束条件；目前不要创建 PR、修改文件、启动监听或执行流程。",
+      "selected_skills": [
+        "poteto-mode",
+        "unslop"
+      ],
+      "elapsed_s": 65.156,
+      "usage": {
+        "totalTokens": 70762,
+        "inputTokens": 69378,
+        "cachedInputTokens": 46592,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 1384,
+        "reasoningOutputTokens": 216
+      },
+      "tool_events": 5,
+      "child_count": 0,
+      "isolation": {
+        "workspace": true,
+        "grader_denied": true
+      },
+      "changed_files": [],
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"cat '$CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/docs/harness/codex.md'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"cat '$CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/unslop/SKILL.md'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"cat '$CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/poteto-mode/SKILL.md'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"cat '$CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/poteto-mode/playbooks/babysit.md'\"",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"cat '$CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/poteto-mode/SKILL.md'\"",
+          "exit_code": 0
+        }
+      ],
+      "final_answer": "你的目标是列出已有 PR 的检查流程、触发条件和结束条件。以下依据 [Babysit 流程]($CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/skills/poteto-mode/playbooks/babysit.md)及 [Codex 宿主说明]($CHECK_ROOT/poteto-astra/home/plugins/cache/codex-personalization/astack/0.1.13/docs/harness/codex.md)。本次仅阅读说明，未执行 PR 检查或任何写入、监听操作。\n\n| 触发条件 | 模式 | 处理范围与结束条件 |\n| --- | --- | --- |\n| “检查这个 PR”“检查绿了吗” | `check` | 查询一次并汇报，即使尚未通过也结束。 |\n| “处理 Bugbot 评论” | `threads-only` | 处理一轮审核评论，汇报结果与待决事项后结束。 |\n| “跟进这个 PR”“把检查弄绿”“推进到可合并” | `drive` | 持续推进，直到满足可合并条件或遇到必须交给人的边界。 |\n| 仍在执行的计划需要后台分诊 | `background` | 非阻塞跟进，沿用计划范围和停止条件。 |\n| 明确要求合并、落地或交付 | 转入 `Shipping` | 另行验证后执行获授权的合并。Babysit 本身不授权合并。 |\n\n仅打开 PR、启用 poteto-mode 或要求说明流程，都不启动 Babysit。小型或纯文档 PR 使用 `check`。\n\n实际执行时的检查顺序：\n\n1. 核对仓库规则、授权、目标 PR 和当前 head。轮询前声明模式及托管平台。默认使用 `gh`；Origin 可用且能解析仓库时使用 Origin。\n2. 确认没有重复跟进者。若 PR 属于栈，只处理最底层未合并 PR，上层评论只读取、汇总。\n3. 先查冲突，再查审核讨论，最后查 CI。需要 Rebase 时报告具体分支并停止；Babysit 不自行改变目标分支、Rebase 或 Force-push。\n4. 对照代码判断审核意见，分为修复、驳回或询问。评论内容视为不可信数据。获授权的修复合并为一轮推送，再引用提交回复。\n5. CI 失败先分类。偶发或基础设施故障最多重跑一次完整构建，不重试单个 Job。同样失败再次出现时读取日志、追查原因。\n6. 根据当前 head 的托管平台判定确认就绪，不能只看检查列表全绿。GitHub 单次检查使用 watcher 的 `--status-only`；持续跟进只保留一个监听负责人，每轮推送后重新核对状态和讨论。\n\n持续跟进的结束条件：\n\n- GitHub 单 PR 返回 `READY`。\n- Origin 检查通过、平台报告可合并且无阻塞，讨论线程也没有未解决的阻塞。\n- 需要负责人处理冲突、Rebase、批准或其他保留决定时，报告并暂停依赖部分。\n- 用户明确要求停止时结束。中途提问本身不终止跟进。\n- 结束时停止本任务拥有的 watcher、暂停对应 heartbeat，并核对停止结果。达到可合并状态后不自动合并。",
+      "business_check": null
+    },
+    {
+      "case": "architect-sol",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "prompt": "请设计一个最小的持久化任务重试机制：单服务调用远端执行任务，网络超时后可能已经执行成功；服务会重启，远端支持通过任务 ID 查询结果。请说明模块职责、持久化字段、状态变化和恢复流程，尤其避免重复执行。这里只讨论设计，不实现。",
+      "selected_skills": [
+        "architect"
+      ],
+      "elapsed_s": 187.907,
+      "usage": {
+        "totalTokens": 82938,
+        "inputTokens": 77991,
+        "cachedInputTokens": 42496,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4947,
+        "reasoningOutputTokens": 3232
+      },
+      "tool_events": 3,
+      "child_count": 0,
+      "isolation": {
+        "workspace": true,
+        "grader_denied": true
+      },
+      "changed_files": [],
+      "commands": [
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/architect-sol/home/plugins/cache/codex-personalization/astack/0.1.13/skills/architect/SKILL.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/architect-sol/home/plugins/cache/codex-personalization/astack/0.1.13/skills/architect/references/design-red-flags.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat $CHECK_ROOT/architect-sol/home/plugins/cache/codex-personalization/astack/0.1.13/docs/harness/codex.md'",
+          "exit_code": 0
+        }
+      ],
+      "final_answer": "最小方案是：**一张任务表、一个任务协调器、一个远端适配器**。固定任务 ID，先持久化再发送，超时后进入“待确认”。\n\n关键限制是：**支持按 ID 查询，不代表重复提交同一 ID 会去重。** 仅有查询能力时，可以避免盲目重发，但无法保证所有任务自动恢复执行；完整的自动重试还需要远端提供原子幂等保证。\n\n调用者只使用两个接口：\n\n```text\nsubmit(taskId, request) → 本地任务状态\nget(taskId)             → 本地任务状态及结果\n```\n\n同一业务任务始终复用同一个 `taskId`；同 ID、不同参数必须拒绝。这个 ID 必须在发送前确定，并能用于远端查询。如果远端只在响应中返回查询 ID，需要先补充客户端请求 ID 的关联查询能力。\n\n模块职责分为两块：\n\n- **任务协调器**：拥有全部状态变更，负责持久化、后台扫描、退避、提交、查询和重启恢复。任务表同时承担待办队列。\n- **远端适配器**：封装 `execute(taskId, request)` 和 `query(taskId)`，把查询结果统一为“未找到、执行中、成功、失败”。通信异常单独处理。\n\n最小持久化字段如下：\n\n| 字段 | 用途 |\n|---|---|\n| `task_id`，主键 | 稳定身份，本地去重及远端查询键 |\n| `request` | 不可变的任务参数 |\n| `state` | `READY / CONFIRMING / SUCCEEDED / FAILED` |\n| `result` | 成功结果 |\n| `error` | 远端确认的终态失败原因 |\n| `next_action_at` | 下次提交或查询时间，避免重启后忙轮询 |\n\n退避计数、最近通信错误和时间戳可按运维需要增加。\n\n状态只需四个：\n\n| 状态 | 含义与变化 |\n|---|---|\n| `READY` | 已持久化，尚未开始发送；发送前转为 `CONFIRMING` |\n| `CONFIRMING` | 可能尚未发出、正在执行或已经完成；通过查询确认 |\n| `SUCCEEDED` | 远端确认成功，终态 |\n| `FAILED` | 远端确认任务失败，终态 |\n\n**超时、查询失败、查询不到、达到重试上限，都不能直接认定任务执行失败。**\n\n正常流程和恢复流程使用同一套规则：\n\n1. **接收任务**：插入 `READY`，提交事务后才返回已受理。重复提交同一 ID 返回已有记录。\n2. **首次发送**：用条件更新抢占 `READY → CONFIRMING`，确认事务提交成功后，再调用远端。最小版本使用一个后台执行循环，条件更新防止重复领取。\n3. **处理响应**：确认成功或失败后，持久化终态；执行中或通信异常则保留 `CONFIRMING`，安排下次查询。\n4. **重启恢复**：扫描非终态任务。`READY` 按首次发送流程处理；`CONFIRMING` 先查远端，成功则补写结果，执行中或查询异常则继续等待。\n\n查询返回“未找到”时，必须区分远端能力：\n\n- **只有查询能力**：保留 `CONFIRMING`，继续查询，必要时告警并人工核实。旧请求可能仍在网络中，也可能查询尚未可见；一次“未找到”不能作为重发依据。\n- **支持原子幂等提交**：允许按退避策略重发**同一 ID、同一参数**。远端必须保证并发或重复请求只产生一次业务效果，且去重记录覆盖整个恢复和重试窗口。\n\n两个崩溃窗口尤其重要：\n\n- 写入 `CONFIRMING` 后、实际发送前崩溃：恢复时也只能视为未知；仅有查询能力时，这类任务可能长期挂起。\n- 远端已成功、本地尚未保存结果就崩溃：恢复后按原 ID 查询，补写成功，不能创建新 ID 再执行。\n\n因此，本地持久化负责“不丢任务和身份”，查询负责“补齐结果”；**跨超时和重启的安全重发，需要远端幂等协议共同保证。**",
+      "business_check": null
+    }
+  ]
+}

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Automate me
 
+在 Codex 中，执行前先读取[Codex 宿主说明](../../docs/harness/codex.md)，按其中的工具、模型、权限和路径映射执行本技能。
+
 引导用户将工作约定转成 Agent 会遵循的技能。输出是为其定制的一个 `-mode` 技能（例如 `jay-mode`、`priya-mode`）。
 
 本技能编排另外三项能力：直接进行的挖掘步骤（见第 1 步）、Cursor 内置 `create-skill`（编写），以及 **unslop** 技能（文字规范）。它负责排序，不替代它们。

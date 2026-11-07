@@ -1,7 +1,6 @@
 ---
 name: principle-laziness-protocol
-description: "重构、评估 Diff 大小，或想增加抽象、层次、跨层信号传递时使用。优先删除，并选择能够解决问题的最小改动。"
-disable-model-invocation: true
+description: "用于重构、审查改动复杂度，或准备增加抽象、层次与跨层信号时。普通读取与问答不触发。"
 ---
 
 # Laziness Protocol

@@ -39,16 +39,16 @@
 
 | Problem | Proposal | Routing |
 |---|---|---|
-| <failure mode in a skill the parent used> | <change to that skill's body> | <skill path + section> |
-| <skill existed but didn't trigger> | <tune the skill's description so it fires next time> | <tune description: <skill path>> |
-| <new pattern, no existing skill is a real home> | <draft a new skill via create-skill> | <new skill via create-skill: <kebab-name>> |
+| <父 Agent 使用该技能时出现的问题> | <对技能正文的具体修改> | <技能路径和章节> |
+| <已有技能应触发却未触发的情况> | <修改技能描述，让它下次能在这个场景触发> | <tune description: <skill path>> |
+| <现有技能都不适合承载的新模式> | <通过 create-skill 起草新技能> | <new skill via create-skill: <kebab-name>> |
 
 每项发现一行，用户逐行批准。
 
 ## Rejected
 
 每项拒绝的发现：
-- 原则：<one sentence>
+- 原则：<用一句话概括>
 - 理由：<durability | specificity | existing-skill-first | convergence | decision-changing | structural | duplicate | skill-not-used | already-covered>
 
 ## Backlog

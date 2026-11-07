@@ -62,8 +62,8 @@
 
 有文字证据的主张，每项均引用或转述，并附精确出处：
 
-- **[Direct]** {Claim}。来源：[PR #123](url) / 工单 ID / 文件:行号。{Brief quote or paraphrase.}
-- **[Supported]** {Claim}。证据：{list of items and what each contributes}。
+- **[Direct]** {结论}。来源：[PR #123](url) / 工单 ID / 文件:行号。{简短引用或转述}
+- **[Supported]** {结论}。证据：{逐条列出证据及其支持的判断}。
 
 `[Direct]` 表示单一来源的明确证据。`[Supported]` 表示多项间接证据汇聚到一个结论。
 
@@ -71,7 +71,7 @@
 
 没有任何来源明确陈述、但有间接证据充分支撑的主张。每个条目必须展示推理链（‘考虑到 A 和 B，很可能 C’），并使用保留性措辞（‘看起来’、‘很可能’、‘暗示’、‘与……一致’）：
 
-- **[Inferred]** {Hedged claim}。推理：{the specific evidence and the inference step}。
+- **[Inferred]** {用保留措辞表述的判断}。推理：{具体证据，以及从证据得出判断的过程}。
 
 没有可推断内容时，跳过本节。
 
@@ -79,9 +79,9 @@
 
 证据符合多种叙事时，逐一呈现。不要强行选出记录并不支持的赢家。每个假设包含：
 
-- **假设：** {one-sentence statement}
-- **支持证据：** {specific items}
-- **反对或缺失的证据：** {what would need to be true but isn't, or what counter-signals exist}
+- **假设：** {用一句话陈述假设}
+- **支持证据：** {具体证据}
+- **反对或缺失的证据：** {哪些必要条件未满足，或有哪些相反迹象}
 
 只有一个明确答案时，跳过本节。
 
@@ -96,15 +96,15 @@
 
 ### 查阅来源
 
-说明实际搜索过什么，让用户判断覆盖情况并调整方向：
+按本次范围选用下列条目。只列实际查过的来源和影响结论的缺口；完整历史调查才逐类说明覆盖情况。
 
-- **版本控制历史**：{file paths}、{number of commits reviewed}、PR #{numbers}，以及搜索过的代码注释。或‘未搜索。不应出现这种情况，因为始终预期 git 和 `gh` 可用。’
-- **Issue / 工单跟踪**：{ticket IDs and keyword searches}。或‘未搜索。当前环境没有匹配的 MCP。’
-- **长篇文档**：{page titles and search queries}。或‘未搜索。当前环境没有匹配的 MCP。’
-- **即时团队聊天**：{channels searched, date ranges, queries}。或‘未搜索。当前环境没有匹配的 MCP。’
-- **基础设施可观测性**：{dashboards, monitors, metrics, logs, traces, or incidents searched}。或‘未搜索。当前环境没有匹配的 MCP。’
-- **错误 / 异常跟踪**：{issues, events, or releases searched}。或‘未搜索。当前环境没有匹配的 MCP。’
-- **产品分析数仓**：{fully-qualified tables queried, the time windows, and the numeric summaries (counts, percentiles, first/last-seen timestamps) that bore on the question}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **版本控制历史**：{文件路径}、{查阅的提交数}、PR #{编号}，以及搜索过的代码注释。或‘未搜索：说明 Git 历史或 PR 记录的实际访问限制。’
+- **Issue / 工单跟踪**：{工单 ID 和搜索关键词}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **长篇文档**：{页面标题和检索语句}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **即时团队聊天**：{查过的频道、日期范围和检索语句}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **基础设施可观测性**：{查过的仪表板、监控项、指标、日志、追踪记录或事故}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **错误 / 异常跟踪**：{查过的问题、事件或发布记录}。或‘未搜索。当前环境没有匹配的 MCP。’
+- **产品分析数仓**：{查询的完整表名、时间范围，以及与问题有关的汇总值（计数、分位数、首次和末次出现时间）}。或‘未搜索。当前环境没有匹配的 MCP。’
 
 ### 置信度总结
 

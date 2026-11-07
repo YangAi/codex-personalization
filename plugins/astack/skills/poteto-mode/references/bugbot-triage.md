@@ -6,24 +6,24 @@ Babysit playbook（`../playbooks/babysit.md`）处理 Bugbot 或审核自动化�
 
 行动前先为每个 Bugbot 讨论串分类：
 
-- `fix`：评论指出了合理的正确性、安全、隐私、数据丢失、身份验证、计费、迁移、幂等性、竞态或已交付行为问题。在最底层的归属 PR 中修复，再用 commit SHA 回复并解决讨论串。
+- `fix`：当前 Head 确实违反既有规则，且修复在授权范围内。在拥有该代码的最底层 PR 修复。高风险问题验证原失败路径及应继续成功的合法路径，记录对应 Head、命令和结果。
 - `dismiss`：评论符合已记录的低风险噪声模式，且当前代码或上下文证明不需要改代码。用简短理由回复并解决讨论串。
-- `ask`：评论属于新情况、高严重性、安全、隐私或数据相关问题，或存在歧义。询问用户，不要猜测。
+- `ask`：需要定义新权限、改变既有契约或接受已知风险时，请用户决定。证据不足时保持线程开放，说明还缺什么，先做权限范围内的核实。
 
-有疑问就问。跳过嘈杂的代码质量评论代价低；漏掉真实数据或安全 bug 则不是。
+已获准处理审核评论时，可引用修复 commit 和当前 Head 的验证结果回复并解决已修复的线程。
 
 ## 经验模式格式
 
 以后按此格式添加模式：
 
 ```markdown
-### <short pattern name>
+### <简短的模式名称>
 
 - Confidence: candidate | recurring | strong
-- Skip when: <conditions that must be true>
-- Do not skip when: <risk boundaries>
-- Example signal: <phrases or code context that identify the pattern>
-- Source: <PR/comment URL or short historical note>
+- Skip when: <必须满足的条件>
+- Do not skip when: <不能跳过的风险情形>
+- Example signal: <可据以识别该模式的措辞或代码上下文>
+- Source: <PR 或评论链接，或简述过往案例>
 ```
 
 一两个示例使用 `candidate`。多次真实驳回后使用 `recurring`。只有模式狭窄、反复验证且低风险时，才使用 `strong`。
@@ -72,16 +72,9 @@ Babysit playbook（`../playbooks/babysit.md`）处理 Bugbot 或审核自动化�
 - Do not skip when: 唯一证据只是有人对高风险问题说“误报”，没有解释。
 - Example signal: 文件命名规则评论的正文已经说明文件符合规则。
 
-## 默认询问
+## 高风险发现
 
-即使以前的 PR 驳回过类似问题，也不要自动跳过以下类别：
-
-- 安全、隐私、身份验证、计费、数据保留、训练数据和权限边界发现。
-- 高严重性发现。
-- 迁移、schema、幂等性、并发和跨系统行为发现。
-- 建议修复很小，并且明确能降低风险、又不改变产品意图的评论。
-
-历史数据显示，人有时会驳回安全或数据流评论。将其视为负责人作出的判断，不要变成全团队跳过规则。
+安全、隐私、鉴权、计费、数据、迁移、幂等、并发及其他高严重性发现，按上面的决策标准逐项核实。以往 PR 的驳回记录只能帮助定位问题。若称旧发现已修好，须在当前 Head 针对评论所指主体和操作验证：保护在副作用前生效，违规路径被阻止，合法路径仍可完成。证据不足时保留线程；涉及新规则或风险接受时交给用户。
 
 ## 近期 Babysit 的候选经验
 
@@ -116,7 +109,7 @@ Babysit 过程中或之后，发现看起来对团队有用但尚不成熟的新
 ### 同一 PR 后续已经修复的过时安全审核发现
 
 - Confidence: candidate
-- Skip when: Agent 安全审核或类似审核声称缺少授权或验证调用，而当前 PR 最新版本已明确包含完全对应的关口及测试，通常是在审核运行之后的加固 commit 中加入的。
+- Skip when: 当前 Head 满足上方高风险证据要求，且已有回复和解决审核线程的授权。在回复中给出修复 commit、核验的 Head 及两条路径的结果。
 - Do not skip when: 被引用的辅助函数对所讨论主体没有作用、检查发生在它要保护的副作用之后，或缺少针对所声称主体的覆盖。
 - Example signal: 一项 HIGH“缺少授权检查”发现，但最新版本中已在副作用之前调用完全对应的保护。
 - Source: 一个 webhook 端点 PR，其加固 commit 晚于审核运行。
