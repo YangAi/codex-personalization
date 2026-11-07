@@ -1,7 +1,4 @@
 interface:
-  display_name: "业务代码注释（显式）"
-  short_description: "显式逐文件核对职责、调用说明与函数索引，保留旧完整注释标准"
-  default_prompt: "使用 $business-code-comments，按逐文件标准检查指定范围内的职责、函数索引和调用说明，并核对注释与实现一致。"
-
-policy:
-  allow_implicit_invocation: false
+  display_name: "业务代码注释"
+  short_description: "逐文件核对并精简注释，讲清职责与调用边界，随改动同步维护"
+  default_prompt: "使用 $business-code-comments，检查本次修改的每个手写源码文件，按真实需要补、改、删注释，并核对说明与实现一致。"

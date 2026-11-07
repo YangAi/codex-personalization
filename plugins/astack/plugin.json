@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astack",
-  "version": "0.1.14",
+  "version": "0.1.13",
   "description": "按任务选用调查、设计、实现与验证技能；poteto-mode 由用户显式启用。",
   "author": {
     "name": "Lauren Tan"

@@ -1,10 +1,10 @@
 # astack
 
-astack 0.1.14 提供按任务选择的中文研发技能。日常调查、设计、修复与验证可以独立调用；`poteto-mode` 保留为用户显式选择的完整流程。
+astack 0.1.13 提供按任务选择的中文研发技能。日常调查、设计、修复与验证可以独立调用；`poteto-mode` 保留为用户显式选择的完整流程。
 
 插件包含 57 个技能和 23 条 poteto-mode 流程。上游固定于 `180939f9e59cc9512e9330649175763e81fad16f`，原文、脚本、测试、许可证和资源保留在 `upstream/pstack/`。历史中文基线见 tag [`astack-baseline-2026-11-04`](https://github.com/YangAi/codex-personalization/tree/astack-baseline-2026-11-04/plugins/astack)。Bot UI 已从适配层排除，原文仍保留。
 
-已有讨论与实施边界见 [DISCUSSION.md](DISCUSSION.md)，按需调用决定见 D34，日常流程迁移见 D35。Benny 自动化、station 交接和外部系统写入并不因安装插件而启用。
+已有讨论与实施边界见 [DISCUSSION.md](DISCUSSION.md)，本版按需调用决定见 D34。Benny 自动化、station 交接和外部系统写入并不因安装插件而启用。
 
 ## 按需调用
 
@@ -13,14 +13,11 @@ astack 0.1.14 提供按任务选择的中文研发技能。日常调查、设计
 | 代码如何工作、设计为何如此 | `how`、`why` |
 | 高风险关键设计 | `architect` |
 | 复现并修复缺陷 | `principle-fix-root-causes`、`tdd` |
-| 手写源码改动后的注释检查 | `no-comments` |
 | 检查测试行为、改动影响及完成证据 | `principle-test-behavior-not-implementation`、`blast-radius`、`principle-prove-it-works` |
 | 性能测量、减少不必要的复杂度 | `benchmark-checklist`、`principle-laziness-protocol` |
 | TypeScript 实现与审查、技术文档 | `typescript-best-practices`、`technical-writing` |
 
-以上 13 个技能可按描述自动选用，其余 44 个保留显式入口。自动选用不意味着每次都运行全部技能。简单调查由当前 Agent 完成；局部修复不启动架构竞赛。委派依据任务的独立边界和已有授权，角色及模型由实际宿主配置决定。
-
-手写源码改动成形后执行 `no-comments`；实现、修复或配置交付前执行 `principle-prove-it-works`。先完成必要修正，再核对最终产物证据；同一版本只补查增量。这些执行节点由全局规则与技能正文衔接，不是后台 hook。旧 `business-code-comments` 仅在用户或项目明确要求时执行。
+以上 12 个技能可按描述自动选用，其余 45 个保留显式入口。自动选用不意味着每次都运行全部技能。简单调查由当前 Agent 完成；局部修复不启动架构竞赛。委派依据任务的独立边界和已有授权，角色及模型由实际宿主配置决定。
 
 需要完整 poteto-mode 流程时明确调用 `astack:poteto-mode`。单独调用其他技能或读取一条相关原则，不会启用其整套触发规则。
 
@@ -34,8 +31,6 @@ codex plugin add astack@codex-personalization
 ```
 
 [Codex 宿主说明](docs/harness/codex.md)规定主入口和单独技能共用的执行方式。日常工作留在当前供应商内；外部审查按仓库约定单独执行。0.1.13 已在 Codex CLI 0.159.2 中通过隔离安装、57 个技能加载和 5 项代表性入口检查，覆盖 Sol xhigh 与 Astra high。详见[验证记录](docs/harness/validation-0.1.13.md)；这不代表全部技能的业务流程已经验证，也不替代两套 harness 的效果对比。
-
-0.1.14 的源码迁移、实际部署顺序与验证范围见[迁移说明](docs/harness/migration-0.1.14.md)。0.1.13 的入口结果只作为历史记录，不代表本版已在日常机器部署或完成原生角色验收。
 
 Codex 的 [`/loop` 规则](docs/harness/codex.md#loop)覆盖即时迭代、用户明确指定的持续目标（`/goal`）、PR 监听和当前对话的定时审计（`heartbeat`）。
 
