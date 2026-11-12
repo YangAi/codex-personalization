@@ -38,10 +38,14 @@
 
 ## 其余宿主操作
 
+本节同时解释上游正文中的 Cursor 内置技能引用。在 Codex 中按这些映射使用当前实际可用的能力，不为保留旧名称复制整批 Cursor 内置技能；能力未提供时明确说明缺口。
+
 | 上游步骤 | Codex 中的执行方式 |
 | --- | --- |
 | AskQuestion、待办、读取文件、MCP 发现 | 使用本轮可用的提问、计划、文件和连接器工具。没有结构化提问工具时，在当前对话直接问。 |
-| 创建或维护验证技能 | 使用当前宿主的 skill-creator 与仓库认可的技能目录；项目有 Start 生命周期时沿用该生命周期。 |
+| create-skill、编写或修改技能 | 使用 Codex 系统技能 `skill-creator` 与仓库认可的技能目录，承接 poteto-mode、automate-me、reflect 和技能编写流程中的同名上游引用；普通对话不因涉及 Agent 文字就启动技能编写流程。项目有 Start 生命周期时沿用该生命周期。 |
+| /visualize | 需要对话内交互图示时使用当前可用的 OpenAI 插件 `visualize:visualize`；简单静态关系使用 Mermaid，普通表格直接回答。不依赖 Cursor 的存储目录或内容标记。 |
+| 独立分析报告、canvas | 按用户要求交付；独立 HTML 盘点或 review 报告使用 `temporary-html-workbench`。Cursor 的 canvas 与 `cursor/canvas` 不是 Codex 的默认报告入口。 |
 | Babysit 的 check 与持续监听 | 用当前 forge、PR 和 head 核对 CI 与 review。GitHub watcher 位于 skills/poteto-mode/scripts/watch-pr/watch-pr，需要 Bun。单次 check 可以结束；持续运行要有实际 watcher 或已获授权且可用的唤醒机制。回报监听状态与停止条件。 |
 | 后台 routine、Project Store、事件订阅 | 分别核实定时唤醒、持续状态和事件来源。只能定时查询时就报告为定时查询。任务依赖缺失能力时，指出受影响的步骤。 |
 | 外部 review、station、凭据、控制工具 | 使用仓库已定义的审查渠道和项目验证工具。需要外部审查时按 repo 规则关联 PR 与 head，分别核实请求、接单和结果。没有对应的服务、授权或验收产物时如实报告。 |
