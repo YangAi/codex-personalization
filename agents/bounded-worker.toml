@@ -1,6 +1,6 @@
 name = "bounded-worker"
 description = "Executes frozen, narrow, mechanically testable implementation tasks without expanding scope."
-model = "gpt-5.6-luna"
+model = "gpt-6-luna"
 model_reasoning_effort = "xhigh"
 
 developer_instructions = """
