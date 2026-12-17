@@ -95,8 +95,8 @@ ssh aliyun 'git -C "$HOME/.local/share/codex-personalization" fetch /tmp/codex-p
 
 ## astack 插件
 
-`plugins/astack/` 在固定 pstack 中文基线上维护 Codex 适配。0.1.13 支持按任务选用日常技能，完整 `poteto-mode` 需显式启用。
+`plugins/astack/` 保留完整的 pstack 固定快照和轻量 Codex 入口。日常按任务选用 12 个技能，完整 `poteto-mode` 需显式启用。
 
-使用方式与验证范围见 [astack README](plugins/astack/README.md)，已确认决定见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)。上游快照、运行脚本、测试、许可证和图片保留；`astack-baseline-2026-11-04` 可用于基线对照。
+使用方式与验证范围见 [astack README](plugins/astack/README.md)，历史决定见 [DISCUSSION.md](plugins/astack/DISCUSSION.md)。上游快照、运行脚本、测试、许可证和图片保留；`astack-baseline-2026-11-04` 可用于基线对照。
 
-仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。PR #1 未修改全局规则或日常配置；PR #2 仅为 Superpowers 退休声明默认入口与插件启停目标。`scripts/link.py`、个人角色、个人技能和 astack 技能源码不变，实际切换须在目标机器验收。
+仓库的 `.agents/plugins/marketplace.json` 提供 astack 安装入口。更新仓库不会替换已经安装的插件。实际切换须在目标机器验收。

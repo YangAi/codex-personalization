@@ -4,15 +4,4 @@ description: "安排新增、重构或重写的顺序时使用。先删除死代
 disable-model-invocation: true
 ---
 
-# Subtract Before You Add
-
-演进系统时，先移除复杂度，再构建。默认做减法。
-
-将简化作为持续投入。让留下的设计比接手时更简单、更有能力，同时对外接口规模相同或更小。
-
-- 安排先移除、后构建
-- 先删减、后打磨；先达到最小规模，再投入质量提升
-- 面向已观察到的用法设计，不面向推测的边界情况
-- 不增加规格要求之外的推测性校验器、解析器或保护逻辑
-- 简化提示词，移除冗余指令和过多模板
-- 某份引用资料没有新内容时，删除它，不留下占位内容
+先读 [Codex 宿主约定](../../docs/harness/codex.md)，再按授权范围使用[原版 principle-subtract-before-you-add](../../upstream/pstack/skills/principle-subtract-before-you-add/SKILL.md)。

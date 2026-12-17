@@ -4,12 +4,4 @@ description: "对授权范围内的工程工作想询问“是否应该做 X”�
 disable-model-invocation: true
 ---
 
-# Never Block on the Human
-
-人类以异步方式监督。按照 [poteto-mode 的自主性规则](../poteto-mode/SKILL.md#自主性)，区分技术决定、业务决定和外部操作。不要把执行责任交回用户，也不要仅凭可逆性推断授权。
-
-- 技术决定在目标与约束内自主完成，展示结果和证据，不逐步询问是否继续。
-- 默认模式下，已明确的业务规则直接实现；尚未明确的关键业务规则、玩法或偏好，先研究并提出推荐，由用户选定。
-- 已明确委托的 Autonomous run 中，范围内的业务选择也自行决定、实施、记录并事后汇报。用户已确定的规则和保留关卡继续有效。
-- 不可逆或重要外部操作执行前核对明确授权；已有授权不重复询问，缺少授权只暂停相关操作。
-- 发现问题时记录，并在任务与授权范围内处理。等待用户决定期间继续不依赖该决定的工作。
+先读 [Codex 宿主约定](../../docs/harness/codex.md)，再按授权范围使用[原版 principle-never-block-on-the-human](../../upstream/pstack/skills/principle-never-block-on-the-human/SKILL.md)。

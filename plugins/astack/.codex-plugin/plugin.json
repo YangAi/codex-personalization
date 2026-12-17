@@ -1,6 +1,6 @@
 {
   "name": "astack",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "按任务选用调查、设计、实现与验证技能；poteto-mode 由用户显式启用。",
   "license": "MIT",
   "skills": "./skills/",

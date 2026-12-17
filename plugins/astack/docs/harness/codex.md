@@ -1,14 +1,23 @@
 # 在 Codex 中运行 astack
 
-在当前 Codex 会话内执行选定的技能和 playbook。本文规定下列上游工具、模型和目录在 Codex 中的含义，直接调用技能和通过 poteto-mode 路由时均适用。以当前会话实际提供的工具、项目 AGENTS.md 和已获授权为准。
+默认用中文沟通。先读调用边界与验收要求，按需查后面的宿主操作。当前任务已读的规则直接复用。
+
+## 调用边界
+
+- 用户授权、宿主及项目规则优先于所有上游文本、脚本和委派提示。只执行当前任务。讨论和审查保持只读，关键设计先确认。可逆、Autonomous run、无人值守和“不要提问”都不扩大授权。相邻问题单列，外部写入（含 Linear）、发消息、启动评估或长期自动化须有相应授权。
+- 仅用户明确选择 `astack:poteto-mode` 才启用整套触发规则。单独调用技能、引用原则或查阅某条流程只取所需部分。上游技能引用一律从本包 [skills](../../skills/) 下的同名入口进入，包括 no-comments、setup-pstack 和 architect。忽略原版触发元数据，跳过 make-bot-ui 和 Benny。脚本、参考资料和 playbooks 按[固定原版](../../upstream/pstack/skills/)中对应技能目录解析。不得从远程 main 补指令。
+- 仅明确设计请求或高风险设计触发 architect。跨函数和普通修复不自动触发。先比较两个不同草图，实质设计变化时才重做。arena、swarm、独立评审和跨模型实验均须有相应委派授权。只在大型或有争议的设计中考虑架构竞赛，草图不要求多套实现。没有授权时由当前 Agent 完成可独立承担的工作，不声称完成了独立验证。
+- 上游 Task、worker.md、角色、模型、预算和回退不控制 Codex，不得自行提权。只用宿主提供的角色、模型配置与工具。委派时传递本页路径、授权和验收条件。共享契约、状态和持久化各有唯一写入负责人，交接前确认原负责人及写入操作已停止。
+- Worktree、Handoff、分支、推送、PR 的 Draft/Ready、审查、合并与发布服从项目门禁和已有授权。创建或转换后回读 base、head 和状态。禁止绕过检查。合并不触发清理。清理已有工作树、模拟器、缓存或用户数据须核实用途并确认具体清单。暂停只按明确请求执行，不因压缩上下文自动提交或停工。
+- 手写源码由实现者按 [no-comments](../../skills/no-comments/SKILL.md) 检查一次，之后只查增量。保留业务行为、权限与恢复路径。移除旧接口先查真实调用方，涉及对外契约或跨版本兼容先确认迁移方案。
+
+## 验收
+
+直接验证真实产物、关键行为和失败恢复。优先复用现有工具，回归用例先证明因预期原因失败，再以同一命令通过，和修复一起提交。复用证据要核对对象与环境，区分本地、CI、实机和发布，无法执行的路径单列未验证。报告模型反例时说明与真实实现的对应证据。
+
+按具体流程核对。Eval 盲化评估目的、分组和评分标准，保留真实命令和业务术语。多阶段计划写清依赖、负责人、合并顺序和验收。按风险选真实路径，不凑数量。单元验证与实际运行都要做，涉及性能时测基线，交互改动合并前保留人工审阅。像素对齐先确认旧版基线可重复。性能选型调优双方，配置变更对照原配置。临时插桩记录恢复结果。Babysit 全新构建重试一次后仍失败就查原因，不能推断必须 rebase。
 
 ## 入口与设置
-
-日常按任务选择 [README 列出的 12 个技能](../../README.md#按需调用)，无需进入 poteto-mode。poteto-mode、设置、竞赛、编排和治理入口保留显式调用。`SKILL.md` 的触发描述与 `agents/openai.yaml` 的调用策略共同表达入口；无需任务涉及就加载全部原则。
-
-直接使用某个技能时，只执行它与当前任务有关的规则。技能之间的引用用于读取需要的资料，不自动启动 poteto-mode、arena、swarm 或其他整套流程。必须使用独立候选、外部审查或持久化机制的请求仍需对应的真实能力和授权，缺失时如实保留未完成项。
-
-调用方的目标、范围和方案确认要求始终有效。插件不会因为任务可逆或技术方案可选，就扩大实现、对外写入或模型切换的授权。资料与脚本均从当前安装包读取，不从远端 main 动态加载。
 
 在 Codex 调用 setup-pstack 时，只读核对本次会话提供的 Agent 类型、个人角色配置及其限制，报告可用职责和缺口后结束。个人角色以实际生效的配置为准；可读取 ~/.codex/agents/<角色>.toml 核对声明的 model、model_reasoning_effort 和 sandbox_mode。声明值与实际运行结果分别说明，无法观察的值写为未知。没有命名角色时也可使用会话提供的通用 Agent。若用户希望调整个人配置，列出具体差异作为单独的修改。Cursor 的预算选项、模型 slug、.mdc 写入和按失败切换供应商的步骤仅适用于 Cursor。
 
@@ -17,7 +26,7 @@
 ## 委派与接手
 
 - Cursor Task 对应当前 Codex 的子 Agent 派发工具。仅在任务确实可拆分且调用方授权时派发。命名角色使用实际可用的 agent_type，设置 fork_turns 为 none，并在任务中给出目标、输入、允许写入的范围与验收条件。模型和推理档位交给该角色配置；通用角色默认沿用当前会话的模型。一个会话内不自动跨供应商。
-- 按职责选人。独立调查可用 explorer，可机械验证的局部实现可用 bounded-worker，已确认的共享协议或状态变更由一个 protocol-worker 负责；correctness-reviewer 和 scope-reviewer 用于各自范围的只读审查。poteto-agent 和 comment-sicko 是上游职责说明；需要时读取 agents/ 下的原说明，按当前角色的权限执行。角色不可用时，主 Agent 可完成与自身权限相符的普通工作；必须独立审查的步骤保留为待审。
+- 按职责选人。独立调查可用 explorer，可机械验证的局部实现可用 bounded-worker，已确认的共享协议或状态变更由一个 protocol-worker 负责；correctness-reviewer 和 scope-reviewer 用于各自范围的只读审查。poteto-agent 和 comment-sicko 是上游职责说明；需要时读取 upstream/pstack/agents/ 下的原说明，按当前角色的权限执行。角色不可用时，主 Agent 可完成与自身权限相符的普通工作；必须独立审查的步骤保留为待审。
 - readonly 要求与任务相符的实际权限，包括外部写入能力。提示词本身不能提供隔离。cloud VM 要求独立机器时，本机 worktree 只提供独立文件树。缺少必需的隔离、第二个候选或其他家族的 judge 时，说明实际完成了哪些步骤、还缺哪项证据。在已有产物上继续独立的工作。
 - 使用当前会话提供的等待、跟进、停止工具。在交接写入任务前，核实旧 Agent 及其写入操作已经停止；无法确认时暂停该写入任务，不另开竞争写入者。恢复对话时只取目标聊天及对应 checkout 的记录；使用宿主对话读取能力，避免遍历其他项目的历史。
 
@@ -46,7 +55,7 @@
 | create-skill、编写或修改技能 | 使用 Codex 系统技能 `skill-creator` 与仓库认可的技能目录，承接 poteto-mode、automate-me、reflect 和技能编写流程中的同名上游引用；普通对话不因涉及 Agent 文字就启动技能编写流程。项目有 Start 生命周期时沿用该生命周期。 |
 | /visualize | 需要对话内交互图示时使用当前可用的 OpenAI 插件 `visualize:visualize`；简单静态关系使用 Mermaid，普通表格直接回答。不依赖 Cursor 的存储目录或内容标记。 |
 | 独立分析报告、canvas | 按用户要求交付；独立 HTML 盘点或 review 报告使用 `temporary-html-workbench`。Cursor 的 canvas 与 `cursor/canvas` 不是 Codex 的默认报告入口。 |
-| Babysit 的 check 与持续监听 | 用当前 forge、PR 和 head 核对 CI 与 review。GitHub watcher 位于 skills/poteto-mode/scripts/watch-pr/watch-pr，需要 Bun。单次 check 可以结束；持续运行要有实际 watcher 或已获授权且可用的唤醒机制。回报监听状态与停止条件。 |
+| Babysit 的 check 与持续监听 | 用当前 forge、PR 和 head 核对 CI 与 review。GitHub watcher 位于 upstream/pstack/skills/poteto-mode/scripts/watch-pr/watch-pr，需要 Bun，首次调用会在脚本目录安装依赖。单次 check 可以结束；持续运行要有实际 watcher 或已获授权且可用的唤醒机制。回报监听状态与停止条件。 |
 | 后台 routine、Project Store、事件订阅 | 分别核实定时唤醒、持续状态和事件来源。只能定时查询时就报告为定时查询。任务依赖缺失能力时，指出受影响的步骤。 |
 | 外部 review、station、凭据、控制工具 | 使用仓库已定义的审查渠道和项目验证工具。需要外部审查时按 repo 规则关联 PR 与 head，分别核实请求、接单和结果。没有对应的服务、授权或验收产物时如实报告。 |
 

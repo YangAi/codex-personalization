@@ -1,4 +1,6 @@
-# astack 待讨论事项
+# astack 历史讨论与决定
+
+本文保留 0.1.14 及之前的讨论。下文相对路径、行号和“已落实”均对应[当时的完整工作副本](https://github.com/YangAi/codex-personalization/tree/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack)。当前入口和例外见 [README](README.md) 与 [Codex 宿主约定](docs/harness/codex.md)。
 
 本文件记录中文复刻后的讨论与决定。33 项都已在主对话或侧栏谈过。27 项已写入工作副本或沿用原版。D06、D08、D23 部分落实；D28 随 Bot UI 排除而不适用；D30、D31 随 Benny 重构延期。DEC-01 单列，实际写入 Linear 仍待验证。状态指工作副本；个人日常安装与部署另计。
 
@@ -23,7 +25,7 @@
 
 ## D02 自主运行发现的相邻问题由谁决定是否修复
 
-- **状态：已确认，已写入执行规则。** 见[任务范围](skills/poteto-mode/SKILL.md#task-scope)、Autonomous run、Orchestrate 和 Babysit。
+- **状态：已确认，已写入执行规则。** 见[任务范围](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/SKILL.md#task-scope)、Autonomous run、Orchestrate 和 Babysit。
 - **最终决定：** 按问题与当前目标的关系判断范围。不解决就无法完成当前任务的必要问题，以及同一根因在相关调用处造成的同类问题，可在 D01 的业务与外部操作边界内修复。与当前任务无关的问题记录到 Linear，继续主线，不顺手实施；另开 PR 不自动扩大任务范围。借机重构、统一架构或修改共享技能与规则，应作为独立事项处理。Autonomous run 的业务委托不自动扩大任务范围。
 - **后续依赖：** 增加 Linear 记录能力的决定见 DEC-01。流程优先复用 Linear 插件；没有真实工单 URL 时，不得把本地记录说成已写入 Linear。
 - **历史调查与建议：** 以下为决定前的原文证据与建议，保留用于追溯；当前结论以上述最终决定为准。
@@ -35,7 +37,7 @@
 
 ## D03 Worktree、重置、推送与 PR 就绪状态的默认值
 
-- **状态：已确认，已写入执行规则。** 见[仓库规则与授权](skills/poteto-mode/SKILL.md#repo-git)、Opening a PR、Autopilot、Babysit、Shipping 和 Multi-phase 计划模板。
+- **状态：已确认，已写入执行规则。** 见[仓库规则与授权](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/SKILL.md#repo-git)、Opening a PR、Autopilot、Babysit、Shipping 和 Multi-phase 计划模板。
 - **最终决定：** Worktree、分支、重置、推送、PR 状态与合并等 Git 操作遵循目标仓库的规则及既有授权；插件不以固定的上游默认值覆盖仓库约定。创建与转换后回读实际 base、head 和状态。
 - **历史调查与建议：** 以下保留原文证据与决定前的建议，供追溯。
 - **Benny 的专用限制：** [reproduce-and-fix-issues 第 284–299 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md#L284-L299)明确只开 Draft、不得合并或部署；[FOR_AGENTS 第 79–87 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/automations/benny/FOR_AGENTS.md#L79-L87)指定共享技能和已提交的专用执行文件，创建/更新自动化仍需用户明确要求。这是专门工作流的限制，不应误判为所有上游 PR 都强制 Ready；后续路由需确定专用流程优先级，避免为复用通用 Opening a PR 步骤而把 Benny 的 Draft 自动升级。
@@ -92,7 +94,7 @@
 
 ## D08 Cursor 专属依赖、Babysit 与 station 的适配边界
 
-- **状态：部分已落实，仍待讨论。** Codex 加载、直接技能调用和宿主说明已落实。此次仅推进 [/loop 的 Codex 映射](docs/harness/codex.md#loop)，普通任务在当前轮次推进，用户明确要求设目标时使用 `/goal`，事件监听用 watcher，定时回查用 heartbeat。目标执行和定时唤醒仍待实测。`13 Babysit` 保留已确定，station 机制尚未决定。
+- **状态：部分已落实，仍待讨论。** Codex 加载、直接技能调用和宿主说明已落实。此次仅推进 [/loop 的 Codex 映射](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/docs/harness/codex.md#loop)，普通任务在当前轮次推进，用户明确要求设目标时使用 `/goal`，事件监听用 watcher，定时回查用 heartbeat。目标执行和定时唤醒仍待实测。`13 Babysit` 保留已确定，station 机制尚未决定。
 - **新增宿主映射依据：** [Claude Code adapter 第 21–27 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/docs/harness/claude-code.md#L21-L27)把 cloud 映射为本机 worktree，把只读映射为仍有 Bash 的 Explore 加提示词与事后 Git 检查；[第 60–67 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/docs/harness/claude-code.md#L60-L67)要求缺少 Cursor 专属能力时声明跳过并继续，后续依赖缺失产物时留占位符。Worktree 只隔离文件树，不等同独立机器的端口、进程和运行环境；Git 检查也不能证明没有外部写入。需要决定哪些映射保留原职责、哪些必须标为能力降级，以及必需的唤醒、凭据或验证产物缺失时是否阻塞依赖步骤。**建议**按能力与验收要求判断，不把所有缺失步骤一律跳过，也不把此 Claude Code 专用映射直接当成本机 Codex 适配方案；模型降级同时参见 D06。
 - **验证技能的宿主前提：** [create-verification-skill 第 9、25–27 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/skills/create-verification-skill/SKILL.md#L9-L27)把生成位置固定为 `.cursor/skills/verify-<app>/`，并为短生命周期 CLI/TUI 描述 PTY 或 tmux 启动方式。后续本机适配需先核对宿主技能注册路径及仓库已有启动机制；存在 `.start/project.json` 的项目仍由本机 Start 生命周期拥有启动与回收，不因技能示例另建长期服务。原文已要求优先采用仓库现有运行命令和验证工具，不应误报为一律绕过已有机制。
 - **原版要求与来源：** [Babysit](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/babysit.md:7)依赖 `scripts/watch-pr/watch-pr`、Cursor `/loop` 和 GitHub/Origin 状态语义；[Orchestrate](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/orchestrate.md:5)依赖 Project Tracker、Project Store、事件订阅且禁止脚本轮询；[Multi-phase](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md:36)又规定 `/loop 1h` 并从 `origin/main:pstack/...` 读流程。[Authoring a skill](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md:5)调用 Cursor 内置 `create-skill`。
@@ -118,19 +120,19 @@
 
 ## D11 CI 失败分类中的两个过强推断
 
-- **状态：已确认，已写入 [Babysit 第 7 步](skills/poteto-mode/playbooks/babysit.md)。** 仍只允许一次全新构建。第二次相同失败就停下查日志，依据调用链、基线和失败证据决定修复或报告 Rebase。原因未明时如实报告。
+- **状态：已确认，已写入 [Babysit 第 7 步](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/babysit.md)。** 仍只允许一次全新构建。第二次相同失败就停下查日志，依据调用链、基线和失败证据决定修复或报告 Rebase。原因未明时如实报告。
 - **原版要求与来源：** [Babysit 第 7 步](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/babysit.md:19)规定相同第二次失败就说明从来不是 flake；Diff 未触及的代码失败就意味着 stale base，并要求用 `git merge-base --is-ancestor` 检查。初版译文保留了这两个因果判断。
 - **关系与风险：** 相同症状可以重复来自基础设施故障；改动也可能经调用关系使未改行失败。祖先关系可检验基线落后，但不能单独证明失败根因。机械分类可能误报需要 Rebase，或遗漏真实回归。
 
 ## D12 删除优先与无兼容路径如何服从行为保持
 
-- **状态：已确认，已写入 [Refactoring 第 5 步](skills/poteto-mode/playbooks/refactoring.md)。** 已查清内部 API 的调用者并验证可随本次改动一起切换时，直接迁移调用者并删除旧 API。对外接口或涉及门店多版本兼容时，先说明受影响的调用者和版本、可能失效的行为、迁移顺序及删除条件，由用户确认后再实施。调用范围尚未查清时，保留旧接口并继续调查。
+- **状态：已确认，已写入 [Refactoring 第 5 步](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/refactoring.md)。** 已查清内部 API 的调用者并验证可随本次改动一起切换时，直接迁移调用者并删除旧 API。对外接口或涉及门店多版本兼容时，先说明受影响的调用者和版本、可能失效的行为、迁移顺序及删除条件，由用户确认后再实施。调用范围尚未查清时，保留旧接口并继续调查。
 - **原版要求与来源：** [Refactoring 第 1、4–6 步](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/refactoring.md:7)要求先固定行为再删减，同一波迁移所有调用者并删除旧 API，不允许兼容垫片或并行新旧路径；[主技能原则摘要](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/SKILL.md:47)鼓励如同需求从第一天存在一样重新设计。独立的 [Migrate Callers Then Delete Legacy APIs 第 11–14 行](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md:11)实际限定了三个前提：没有外部用户依赖向后兼容，项目能够接受协调的破坏性变化，且属于简化或重构。原则本身不是无条件删除。
 - **关系与风险：** 行为保持与本机规则一致；风险在于“所有调用者”是否包含外部用户、已部署旧版本、存储数据与滚动升级。内部封闭迁移可以同批删除，跨版本部署未必可以，不能用结构简单替代兼容性验收。
 
 ## D13 运行时取证中的“只读”与热修复
 
-- **状态：已确认，已写入 [Runtime forensics 第 5 步](skills/poteto-mode/playbooks/runtime-forensics.md)。** 仅采集信号时沿用只读标记。插桩或临时改变运行行为时，记录改动、观察和恢复状态。第 3 步沿用原流程，操作授权继续遵循 D01。
+- **状态：已确认，已写入 [Runtime forensics 第 5 步](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/runtime-forensics.md)。** 仅采集信号时沿用只读标记。插桩或临时改变运行行为时，记录改动、观察和恢复状态。第 3 步沿用原流程，操作授权继续遵循 D01。
 - **原版要求与来源：** [Runtime forensics 第 3、5 步](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/runtime-forensics.md:7)要求通过 CDP eval 插桩或热修改运行代码，同时把任务标记为 `read-only forensics`，交付诊断而非修复。
 - **关系与风险：** 不改仓库文件不等于不改运行状态。热插桩可能影响测量、用户会话、数据写入和进程恢复，尤其不能从“诊断请求”推导出生产热修改授权。
 
@@ -157,13 +159,13 @@
 
 ## D16 原型证据能决定哪些问题，像素零差异如何落地
 
-- **状态：已确认，已写入 [Visual parity 第 1 步](skills/poteto-mode/playbooks/visual-parity.md)。** Prototype 沿用原版。建立旧版基线时在相同条件下连续截图两次，差异来源查明且基线可重复后才用于验收。新版以零像素差异为通过条件。
+- **状态：已确认，已写入 [Visual parity 第 1 步](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/visual-parity.md)。** Prototype 沿用原版。建立旧版基线时在相同条件下连续截图两次，差异来源查明且基线可重复后才用于验收。新版以零像素差异为通过条件。
 - **原版要求与来源：** [Prototype](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/prototype.md:5)要求丢弃式、无需规划、不用生产框架，观察代替断言，并可提出用户未要求的变体；[Visual parity](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/visual-parity.md:5)要求基线不可改、非零像素 Diff 即失败、循环直到为零。
 - **关系与风险：** 原型能回答被实际观测的问题，但轻量技术栈不能自动代表真实框架性能、无障碍、状态与错误恢复。像素零差异需要环境和动态内容可控，图像相同也不能代替交互验收。
 
 ## D17 Eval 的全面词汇禁令与盲评有效性
 
-- **状态：已确认，已写入 [Eval 第一条盲化规则](skills/poteto-mode/playbooks/eval.md)。** 隐去评估目的、分组和评分标准，保留项目真实的测试、命令及业务术语。
+- **状态：已确认，已写入 [Eval 第一条盲化规则](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/eval.md)。** 隐去评估目的、分组和评分标准，保留项目真实的测试、命令及业务术语。
 - **原版要求与来源：** [Eval 盲化规则](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/playbooks/eval.md:5)禁止候选可见的任何目录、文件、提示词出现 `test`、`eval`、`benchmark` 等词；第 2 步又要求提供自然任务会读取的项目骨架和技能，第 6 步依赖本工作区 transcript。
 - **关系与风险：** 正常工程项目和技能可能合法包含这些词。全面清理会改变真实任务环境与被测指令；这不是“盲化一定无效”的事实，而是需要验证的污染风险。当前未运行对照实验，也未核验本机 transcript 可见能力。
 
@@ -172,25 +174,25 @@
 - **决定已确认。** 专有名词、技能名、流程 ID、路径、命令、替换变量、配置键及被读取的固定字面量保留英文。模板中向填写者解释“该写什么”的自然语言使用中文。保留原版检查器。清单列出的 8 份正文已改译。
 - **范围。** 在工作副本 `e0ecaf4` 枚举并扫描 171 份 Markdown（138 份入口、流程、技能、提示词、指南与记录，33 份测试预期报告），并对照固定上游的 169 份 Markdown。4 份历史归档单列。另核对决策日志 TSV、Benny 配置 YAML、文档中的 CSS、图片说明和格式约定。此检查覆盖语言边界，未执行各宿主的全部流程。
 - **实际验证。** 原版 `check-plan.mjs` 检查填入模型名的中文模板，结果为 `1 PR sections, 0 problems`。临时把首条 `Pass when` 译成“通过条件”，检查器报告 `lane 1 has no pass predicate`。只把 `<each other leaf skill the program uses>` 的填空说明译成中文则通过。两次替换均只用于临时副本。
-- **其他应保留项。** [功能地图格式](skills/create-verification-skill/references/feature-map-example/README.md)明文规定四个英文 H2 与 `Preconditions:`。33 份 [statechart 测试预期](skills/statechart/scripts/test/corpus/) 与上游逐字节一致，测试直接比对输出。[render.md](skills/statechart/references/render.md) 的 CSS 被渲染测试读取。决策日志 TSV 和 Benny 配置示例与快照逐字节一致。英文写作对照样例应保留原句，以便解释具体词序和语气。
+- **其他应保留项。** [功能地图格式](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/create-verification-skill/references/feature-map-example/README.md)明文规定四个英文 H2 与 `Preconditions:`。33 份 [statechart 测试预期](https://github.com/YangAi/codex-personalization/tree/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/statechart/scripts/test/corpus/) 与上游逐字节一致，测试直接比对输出。[render.md](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/statechart/references/render.md) 的 CSS 被渲染测试读取。决策日志 TSV 和 Benny 配置示例与快照逐字节一致。英文写作对照样例应保留原句，以便解释具体词序和语气。
 - **已完成的改译。** 下表记录这次修改的范围。格式标签、枚举、字段名、替换变量和真实命令保留原文。
 
 | 位置 | 已处理内容 |
 | --- | --- |
-| [why 综合报告](skills/why/references/synthesizer-prompt.md) | 译 `{Brief quote or paraphrase.}` 等输出填写说明，保留输入变量 `{QUESTION}` 和证据标签 `[Direct]`。 |
-| [reflect 综合表](skills/reflect/references/synthesizer.md) | 译 Accepted 表格示范行中对问题和提案的描述，保留分组标题与路由值。 |
-| [Benny 功能地图](automations/benny/skills/reproduce-and-fix-issues/references/feature-map.example.md) 与 [设置问卷](automations/benny/FOR_AGENTS.md) | 译“如何恢复到初始状态”“填写已提交的仓库内路径”等自由文本提示，保留 YAML 键和实际取值。 |
-| [Bugbot 分诊模板](skills/poteto-mode/references/bugbot-triage.md) | 译 `<conditions that must be true>` 等填写说明，保留字段和置信度枚举。 |
-| [可复制的用户提示词](skills/poteto-help/references/recipes.md) | 译 `<the prompt you're about to send>` 等填空说明，保留 slash 命令。 |
-| [Multi-phase 计划](skills/poteto-mode/playbooks/multi-phase-plan.md) | 已译命令示例中的自由文本填空说明，例如“本计划使用的其他独立技能”。命令前缀、校验词和实际路径原样保留。 |
-| [入口指南](docs/guide/02-poteto-mode.md) | 叙述中的普通名词 `playbook` 已改为“流程”，目录 `playbooks/` 与具名流程照原样保留。 |
+| [why 综合报告](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/why/references/synthesizer-prompt.md) | 译 `{Brief quote or paraphrase.}` 等输出填写说明，保留输入变量 `{QUESTION}` 和证据标签 `[Direct]`。 |
+| [reflect 综合表](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/reflect/references/synthesizer.md) | 译 Accepted 表格示范行中对问题和提案的描述，保留分组标题与路由值。 |
+| [Benny 功能地图](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/automations/benny/skills/reproduce-and-fix-issues/references/feature-map.example.md) 与 [设置问卷](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/automations/benny/FOR_AGENTS.md) | 译“如何恢复到初始状态”“填写已提交的仓库内路径”等自由文本提示，保留 YAML 键和实际取值。 |
+| [Bugbot 分诊模板](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/references/bugbot-triage.md) | 译 `<conditions that must be true>` 等填写说明，保留字段和置信度枚举。 |
+| [可复制的用户提示词](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-help/references/recipes.md) | 译 `<the prompt you're about to send>` 等填空说明，保留 slash 命令。 |
+| [Multi-phase 计划](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/poteto-mode/playbooks/multi-phase-plan.md) | 已译命令示例中的自由文本填空说明，例如“本计划使用的其他独立技能”。命令前缀、校验词和实际路径原样保留。 |
+| [入口指南](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/docs/guide/02-poteto-mode.md) | 叙述中的普通名词 `playbook` 已改为“流程”，目录 `playbooks/` 与具名流程照原样保留。 |
 
 - **整篇译文。** `make-bot-ui` 只有上游原文，当前处置见 D33。
 
 ## D19 内部信任、业务不变量和校验归属
 
-- **状态：已确认，已写入。** 在 [Boundary Discipline](skills/principle-boundary-discipline/SKILL.md) 统一新增、保留和删除校验的判断标准。明确约束、负责模块以及已有保证到使用处是否有效。入口、设计者提示词、重构流程、TypeScript 指南与原则索引已同步。
-- **时长示例。** [TimeRange](skills/typescript-best-practices/references/patterns.md) 保留普通 number，在创建时检查有限且非负，并说明直接构造对象可绕过该函数。
+- **状态：已确认，已写入。** 在 [Boundary Discipline](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/principle-boundary-discipline/SKILL.md) 统一新增、保留和删除校验的判断标准。明确约束、负责模块以及已有保证到使用处是否有效。入口、设计者提示词、重构流程、TypeScript 指南与原则索引已同步。
+- **时长示例。** [TimeRange](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/typescript-best-practices/references/patterns.md) 保留普通 number，在创建时检查有限且非负，并说明直接构造对象可绕过该函数。
 - **原版要求与来源：** [主技能 Boundary Discipline 摘要](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/SKILL.md:59)要求边界保护、信任内部类型、纯业务逻辑。独立原则[第 9、15 行](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/principle-boundary-discipline/SKILL.md:9)写 `Trust internal code unconditionally` 及内部不重新校验；[第 33 行](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/principle-boundary-discipline/SKILL.md:33)直接以是否跨系统边界判断校验是否冗余。
 - **关系与风险：** 本机[防御代码规则](/Users/yangai/.codex/AGENTS.md:90)按真实调用者、信任边界和业务风险判断。内部类型保证不能自动证明数据库内容、跨进程状态、并发不变量或迁移后的历史数据始终有效；同时也不应据此在每层重复校验。
 
@@ -204,7 +206,7 @@
 
 ## D21 非简单工作是否都必须产出一个新工具文件
 
-- **状态：已定案，已写入。** 按 2026-11-04 在 README 确认的决定，优先复用已有工具和验收流程，留下对应版本、场景、执行方式、结果与未覆盖项。已有能力不足才补最小工具，只有后续有复用价值才沉淀。已同步 [原则技能](skills/principle-build-the-lever/SKILL.md)、poteto-mode 入口和 Hillclimb。
+- **状态：已定案，已写入。** 按 2026-11-04 在 README 确认的决定，优先复用已有工具和验收流程，留下对应版本、场景、执行方式、结果与未覆盖项。已有能力不足才补最小工具，只有后续有复用价值才沉淀。已同步 [原则技能](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/principle-build-the-lever/SKILL.md)、poteto-mode 入口和 Hillclimb。
 - **原版要求与来源：** [Build the Lever 第 8–21 行](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/principle-build-the-lever/SKILL.md:8)要求非简单工作默认先造工具，仅简单直观改动可跳过；应用此原则必须产出文件，Diff 中没有 Codemod、脚本、生成器或委派技能，就不算应用。它也明确要求最小脚本、禁止框架，并优先用确定性工具替代重复人工委派。
 - **关系与风险：** 可重复验证是实际收益，但“任务非简单”不必然证明新建工具比复用现有测试、命令或一次性调查更划算。以是否新增文件判断是否应用，可能诱导为流程交付工具，带来维护负担。原文已限制不要造框架，因此不能把它描述为要求建设平台。
 
@@ -231,7 +233,7 @@
 
 ## D24 interrogate 的运行证明门槛是否覆盖全部审查风险
 
-- **已定案，已写入工作副本。** 保留缺陷须有实际证据的门槛。用户明确同意修改输出句：环境导致关键路径无法执行时，单列“未验证”，写明路径与阻塞步骤。见 [interrogate](skills/interrogate/SKILL.md)。
+- **已定案，已写入工作副本。** 保留缺陷须有实际证据的门槛。用户明确同意修改输出句：环境导致关键路径无法执行时，单列“未验证”，写明路径与阻塞步骤。见 [interrogate](https://github.com/YangAi/codex-personalization/blob/4c8daff26147ef28296ad78b30f8093f0e33c619/plugins/astack/skills/interrogate/SKILL.md)。
 - **Bugbot 的反证门槛：** [bugbot-triage 第 98–114 行](/Users/yangai/Documents/Codex/2026-11-03/https-github-com-cursor-plugins-tree/outputs/astack/upstream/pstack/skills/poteto-mode/references/bugbot-triage.md:98)要求在当前 PR tip 运行固定文档/协议文字的 contract test，并把绿色运行作为“测试与文档已不匹配”发现的具体反证。若发现声称现有断言会失败，跑绿确实直接反驳该预测；若发现是测试漏掉应有约束，现有断言跑绿本身不能排除漏测。后续需明确先核对 finding 的命题、实际断言与被测文件，再决定反证是否覆盖它。**建议**保留先运行的步骤，不把任意绿色结果升级为对全部合同漂移的反证。
 - **原版要求与来源：** [interrogate 第 9、19–23 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/skills/interrogate/SKILL.md#L9-L23)只保留实际运行证明的发现，未运行的结构、命名、风格及需要未来变化才触发的风险全部不报；设计或计划通过原型或当前代码探测证明，再由协调者重跑。输出[第 30 行](https://github.com/cursor/plugins/blob/180939f9e59cc9512e9330649175763e81fad16f/pstack/skills/interrogate/SKILL.md#L30)精确表述为 `no verified findings`，并没有声称系统安全或无缺陷。
 - **关系与风险：** 该门槛适合压低无依据的运行缺陷报告，但尚未实现的公共合同、明显权限边界缺口、数据所有权冲突或需要特定生产条件的失败，可能具有可核实的静态证据而无法在当前环境实际触发。若把 interrogate 当作唯一架构或上线审查，就可能漏报影响决策的事项；反过来也不能把纯猜测升级为阻塞缺陷。

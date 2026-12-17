@@ -4,8 +4,4 @@ description: "发现自己第二次编写同一条指令，或注意到反复出
 disable-model-invocation: true
 ---
 
-# Encode Lessons in Structure
-
-如果经验需要判断、无法编码，就让指令更醒目，并增加一个失败模式示例。
-
-**推论：** 如果修复是结构性的，就只使用结构性修复。那条指令是症状。
+先读 [Codex 宿主约定](../../docs/harness/codex.md)，再按授权范围使用[原版 principle-encode-lessons-in-structure](../../upstream/pstack/skills/principle-encode-lessons-in-structure/SKILL.md)。

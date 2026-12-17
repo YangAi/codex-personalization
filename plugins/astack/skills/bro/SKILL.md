@@ -4,4 +4,4 @@ description: 用普通人能理解、没有术语堆砌的语言，重述上一�
 disable-model-invocation: true
 ---
 
-重述你上一条消息。停止堆术语，连贯地说话。表达得更简单、更简洁，像一个人在对另一个人说话。
+先读 [Codex 宿主约定](../../docs/harness/codex.md)，再按授权范围使用[原版 bro](../../upstream/pstack/skills/bro/SKILL.md)。
