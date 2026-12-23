@@ -1,4 +1,0 @@
-interface:
-  display_name: "tools-start 添加服务"
-  short_description: "把本地开发服务注册到 tools-start / Start。"
-  default_prompt: "把当前项目注册到 tools-start。"

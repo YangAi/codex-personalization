@@ -17,11 +17,8 @@ AGENT_NAMES = (
     "scope-reviewer.toml",
 )
 SKILL_NAMES = (
-    "artifact-template-shangri-la-template", "artifact-template-tictoc-it",
     "business-code-comments", "closeout-and-archive-task", "codebase-statistics",
-    "complexity-review", "kds-release-notes", "playwright",
-    "temporary-html-workbench", "tools-start-add-service", "archify", "impeccable",
-    "shadcn",
+    "archify", "impeccable", "shadcn",
 )
 AGENT_SKILLS = set(("archify", "impeccable", "shadcn"))
 def repo_root():

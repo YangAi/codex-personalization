@@ -9,7 +9,6 @@
     "presentations@openai-primary-runtime": true,
     "sentry@openai-curated": true,
     "spreadsheets@openai-primary-runtime": true,
-    "superpowers@superpowers-dev": false,
     "template-creator@openai-primary-runtime": true,
     "unified-computer-use@openai-bundled": true,
     "visualize@openai-bundled": true,

@@ -1,7 +1,0 @@
-interface:
-  display_name: "TICTOC IT 项目汇报基座"
-  short_description: "Create presentations with the TICTOC IT 项目汇报基座 template"
-  icon_large: "./assets/preview.png"
-  default_prompt: "Use $artifact-template-tictoc-it to create a presentation with this template."
-policy:
-  allow_implicit_invocation: true

@@ -39,9 +39,18 @@ class LinkScriptTest(unittest.TestCase):
     def target(self, relative):
         return self.home / relative
 
+    def test_global_skill_scope(self):
+        self.run_apply()
+        expected = {
+            ".agents": {"archify", "impeccable", "shadcn"},
+            ".codex": {"business-code-comments", "closeout-and-archive-task", "codebase-statistics"},
+        }
+        for base, names in expected.items():
+            self.assertEqual({p.name for p in (self.home / base / "skills").iterdir()}, names)
+
     def test_missing_targets_are_linked(self):
         result = self.run_apply()
-        self.assertEqual(18, result["summary"]["created"])
+        self.assertEqual(11, result["summary"]["created"])
         self.assertTrue(self.target(".codex/AGENTS.md").is_symlink())
         self.assertTrue(self.target(".agents/skills/archify").is_symlink())
 
@@ -51,8 +60,8 @@ class LinkScriptTest(unittest.TestCase):
         self.assertFalse(self.home.exists())
 
     def test_identical_directory_is_backed_up_then_replaced(self):
-        source = self.repo / "skills" / "playwright"
-        target = self.target(".codex/skills/playwright")
+        source = self.repo / "skills" / "codebase-statistics"
+        target = self.target(".codex/skills/codebase-statistics")
         target.parent.mkdir(parents=True)
         shutil.copytree(str(source), str(target))
         (target / "__pycache__").mkdir()
@@ -67,7 +76,7 @@ class LinkScriptTest(unittest.TestCase):
     def test_repeat_apply_is_idempotent(self):
         self.run_apply()
         result = self.run_apply()
-        self.assertEqual({"created": 0, "replaced": 0, "managed": 18}, result["summary"])
+        self.assertEqual({"created": 0, "replaced": 0, "managed": 11}, result["summary"])
         self.assertIsNone(result["backup"])
 
     def test_any_conflict_prevents_all_writes(self):
@@ -105,7 +114,7 @@ class LinkScriptTest(unittest.TestCase):
         self.assertTrue(self.run_apply()["conflicts"])
 
     def test_source_with_escaping_symlink_is_refused_before_writes(self):
-        os.symlink(str(self.root / "outside"), str(self.repo / "skills" / "playwright" / "escape"))
+        os.symlink(str(self.root / "outside"), str(self.repo / "skills" / "codebase-statistics" / "escape"))
         result = self.run_apply()
         self.assertTrue(result["conflicts"])
         self.assertFalse(self.target(".codex/AGENTS.md").exists())

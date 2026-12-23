@@ -1,17 +1,61 @@
-# Codex 静态个性化配置
+# 个人 Agent 工作规范
 
-这是以 2026-09-30 当前 Mac 的配置为初始基线建立的 Codex 个性化 Git 仓库，用于维护三台机器共同使用的静态规则、技能和偏好。私有远端为 https://github.com/YangAi/codex-personalization 。三台的运行工作副本统一放在 `~/.local/share/codex-personalization`。
+通用行为、工程原则和验收标准只维护在 [rules/common.md](rules/common.md)。[Codex](adapters/codex.md) 和 [Antigravity](adapters/agy.md) 各自补充会话和工具操作。新增规则先判断是用户偏好、工具操作还是某台设备的要求。项目自己的规则仍随项目维护。
 
-## 目录和来源
+| 环境 | 参数 | 附加要求 |
+| --- | --- | --- |
+| M2021 | `mac` | [本机入口、1Password 和共享算力](profiles/mac.md) |
+| Station | `home` | [家庭、公司站及 Unity Player 测试](profiles/home.md) |
+| Max 个人账号 | `personal` | [个人仓库与个人云](profiles/personal.md) |
+| Max 工作虚拟机 | `work` | [公司 ATP、飞书 Bot 和云效](profiles/work.md) |
+
+### 安装和恢复
+
+在目标用户下运行。示例使用 Work。预检不写文件。应用前核对环境及待处理项。新会话读取生成的普通文件 `~/.codex/AGENTS.md` 和 `~/.gemini/GEMINI.md`。不要直接修改生成文件，手工改动会阻止后续更新。
+
+```sh
+python3 -B scripts/rules.py plan --profile work
+python3 -B scripts/rules.py apply --profile work
+python3 -B scripts/rules.py verify --profile work
+python3 -B scripts/rules.py restore --backup "$backup"
+```
+
+最后一行仅在需要回退时单独执行，`backup` 取该次 apply 输出的绝对路径。备份存放在当前用户的 `~/.local/share/personalization-backups/`。恢复会先核对整批目标和备份，任何差异都会停止。成功恢复后原件移回，不能重复使用同一份备份。首次接入只接受空位置、已核对的旧文件或指定旧链接。后续更新按环境、工具和文件内容摘要识别。verify 只核对文件，不证明模型行为。
+
+Mac 的 `codex-delegation.md` 和 Station 的 `gemini-plan-codex-build.md` 仅在内容与已核对版本相同时随本次迁移移入备份。原有会话命名、编号、角色、账号、MCP、技能、项目和权限配置均保留。默认由当前会话承担实现。按环境分发已提交版本的最小文件集。以下命令在源仓库运行，例子使用 Work。先核对目标主机、用户和目录，在目标机的空目录解包，再从该目录执行上面的预检、应用和验证。没有后台同步。
+
+```sh
+profile=work
+bundle=$(mktemp)
+git archive HEAD scripts/rules.py rules/common.md rules/orca.md adapters/codex.md adapters/agy.md "profiles/$profile.md" > "$bundle"
+```
+
+### Orca 对话
+
+两种工具的公共规则只含来源判断。需要 Orca 能力时，当前命令环境须同时满足 `ORCA_STRUCTURED_SESSION=1` 且 `ORCA_AGENT_SESSION_ID` 非空，才读取 [索引](rules/orca.md)（部署到 `~/.local/share/personalization/orca.md`）。按需用本机 CLI 的 `skills get` 读取 orca-cli、orchestration 或 orca-computer-use。运行 `verify` 和 `restore` 时索引与两份规则一起处理。
+
+这是会话使用约定。它不提供权限隔离，也不自动注册斜杠命令。仅在 Orca 终端、同一项目或只装有 Orca 时跳过。若运行时未传入标识则不会加载。不要在共享或项目目录安装 Orca 技能，否则运行时会自行发现。升级后可用 `codex debug prompt-input` 和 `skills installed --json` 复查全局入口。
+
+### 迁移边界
+
+基线为 `f8baad8`。两端 Max 使用静态快照。Station 的 README、四个角色、接入脚本及其测试有单独修改，保留普通角色文件和原有权限约定。其他机器保持角色链接与审查权限。合并这些差异需要另行验证实际角色加载和权限。不要用整仓同步覆盖旧副本。
+
+`global/AGENTS.md` 冻结为旧安装及回退基线。旧版 `scripts/link.py` 管理整套旧链接，遇到新版生成文件会报告冲突，禁止用替换参数覆盖新规则。规则更新只运行 `scripts/rules.py`。技能和 astack 的安装方式本轮保持原状。下文为旧版记录。
+
+## 当前全局技能范围（2026-12-23）
+
+安装清单保留 6 项。`archify`、`impeccable`、`shadcn` 的入口在 `~/.agents/skills`，其余 3 项由 `~/.codex/skills` 管理。Codex 官方技能留在 Codex。KDS 发布说明退出全局，后续由项目维护。下文的 13 项技能及 18 项安装记录是首次导入时的历史数据。
+
+## 原有静态配置与历史基线
 
 - `global/AGENTS.md`：原样复制 `~/.codex/AGENTS.md`。
 - `agents/`：原样复制 `~/.codex/agents/` 中的 4 个 `.toml` agent 定义。
-- `skills/`：原样收录 13 个指定技能的源目录，保留模板、测试、资源、许可证和文件执行位。`manifest.json` 记录每个复制文件的来源、SHA256 和执行标记；`.agents/skills` 的 3 个技能也通过来源字段保留原映射。
+- `skills/`：初次导入 13 个技能，现保留 6 个技能的源目录，保留模板、测试、资源、许可证和文件执行位。`manifest.json` 记录每个复制文件的来源、SHA256 和执行标记；`.agents/skills` 的 3 个技能也通过来源字段保留原映射。
 - `config/common.toml`：从当前机器配置读取的白名单人工合并基线，不是完整 `config.toml`，不是可直接覆盖文件，也不是 Codex 原生 include 机制。它不包含 memories、代理、notify、MCP、project trust、approval、sandbox、hooks 或 marketplace 路径。
 - `plugins.json`：当前 `config.toml` `[plugins]` 的 enabled 配置意向清单，不是“已安装锁文件”，不能证明插件代码已收录或环境可还原。
 - `manifest.json`：仅覆盖源文件副本；不覆盖本 README、`.gitignore`、`config/common.toml`、`plugins.json` 或 manifest 自身等生成文件。
 
-`scripts/link.py` 将全局规则、4 个 Agent 和 13 个个人技能接入原安装位置，共 18 个符号链接。默认只预检；加 `--apply` 才执行。现有相同文件会先备份；遇到内容差异、陌生链接或全局 override 会停止。station 首次安装通过已核对的旧 AGENTS 哈希明确替换并备份，后续不需要此例外。没有自动同步。修改链接文件就是修改本机的 Git 工作副本；发现独立修改时先合并，不能直接覆盖。项目内 `AGENTS.md` 仍由各项目仓库负责。保留现有安装路径 `.codex/skills` 的个人技能兼容约定；机器 hooks、rules 的历史批准、登录、notify 和 MCP 继续保留在机器本地。
+`scripts/link.py` 将全局规则、4 个 Agent 和 6 个个人技能接入原安装位置，共 11 个符号链接。默认只预检；加 `--apply` 才执行。现有相同文件会先备份；遇到内容差异、陌生链接或全局 override 会停止。station 首次安装通过已核对的旧 AGENTS 哈希明确替换并备份，后续不需要此例外。没有自动同步。修改链接文件就是修改本机的 Git 工作副本；发现独立修改时先合并，不能直接覆盖。项目内 `AGENTS.md` 仍由各项目仓库负责。保留现有安装路径 `.codex/skills` 的个人技能兼容约定；机器 hooks、rules 的历史批准、登录、notify 和 MCP 继续保留在机器本地。
 
 `manifest.json` 是首次导入的来源凭证。后续正常编辑由 Git 历史记录，不需要把已经修改的文件伪装成与首次来源相同；重新导入外部来源时，才核对并更新相应来源记录。技能脚本原样导入，本次没有重写代码或注释。
 
@@ -23,10 +67,7 @@
 
 已知仍绑定当前机器或外部工具的内容包括：
 
-- `skills/kds-release-notes/SKILL.md` 中命中 `/Users/yangai`、`/opt/homebrew` 或 `/Applications` 的本机路径。
-- `skills/tools-start-add-service/SKILL.md` 与 `skills/tools-start-add-service/references/service-config.md` 中的本机路径/工具依赖。
 - `skills/archify/test/webm-artifact.smoke.mjs` 与 `skills/archify/bin/visual-check.mjs` 中的本机路径或外部工具依赖。
-- 模板 `artifact-template.json` 使用相对资源 `assets/reference.pptx` 和 `preview.png`；相关资源已随源目录保留。
 
 这些内容按原样保留，尚未跨机器验证，不能宣称可在 Linux 上直接完整运行。第三方许可证说明随各技能源目录保留；本仓库没有新增全仓自有许可证。
 
@@ -35,15 +76,14 @@
 首次导入核对了源文件 SHA256、执行位、13 个 `SKILL.md`、4 个 Agent TOML、全局 AGENTS 和排除项。接入脚本的 9 个测试在 Mac Python 3.14、station Python 3.9.6、aliyun Python 3.6.8 均通过；三台重复 apply 均为 18 项 managed。公共配置通过官方 app-server `config/batchWrite` 逐字段合并，写后全量比较，证明其余用户配置未被改变。通过新 app-server 的 `skills/list` 核对技能发现；这不代表每个技能的外部工具都已运行验证。
 
 
-## 日常修改与更新
+## 旧版静态副本的维护记录
 
-每台的 `~/.codex/AGENTS.md`、4 个 Agent 定义和 13 个个人技能源文件都指向本机工作副本。修改共享文件后，在对应仓库检查 `git diff`，确认没有凭据，再提交；由具备写权限的 Mac 推送，其他机器显式拉取。aliyun 的 deploy key 只有读取权限，不能推送。不要用 `reset --hard` 或强制覆盖解决差异。
+本机的 6 个个人技能源目录通过链接指向本机工作副本。修改共享文件后，在对应仓库检查 `git diff`，确认没有凭据，再提交；由具备写权限的 Mac 推送，其他机器显式拉取。aliyun 的 deploy key 只有读取权限，不能推送。不要用 `reset --hard` 或强制覆盖解决差异。
 
 ```sh
 cd ~/.local/share/codex-personalization
 git status --short
 git pull --ff-only
-python3 scripts/link.py --apply
 ```
 
 连接 GitHub 需要该主机可用的网络和仓库读取权限。aliyun 已配置本仓库专用只读 deploy key，私钥仅在 `/root/.ssh/codex-personalization_ed25519`，权限 600；GitHub 主机公钥通过 HTTPS API 取得并保存在专用 known_hosts 中，严格校验保持开启。该身份通过仓库级 `core.sshCommand` 绑定，不影响其他仓库。
