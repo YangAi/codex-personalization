@@ -27,8 +27,14 @@ Mac 的 `codex-delegation.md` 和 Station 的 `gemini-plan-codex-build.md` 仅�
 ```sh
 profile=work
 bundle=$(mktemp)
-git archive HEAD scripts/rules.py rules/common.md rules/orca.md adapters/codex.md adapters/agy.md "profiles/$profile.md" > "$bundle"
+git archive HEAD scripts/rules.py scripts/capabilities.py config/capabilities.json rules/common.md rules/orca.md adapters/codex.md adapters/agy.md "profiles/$profile.md" > "$bundle"
 ```
+
+### 家庭与 Unity 能力
+
+[能力清单](config/capabilities.json) 按环境维护米家、MoviePilot、Home Assistant 和 Unity 的目标。只列服务名和适用环境，不含地址或凭据。进入安装目录执行 `python3 -B scripts/capabilities.py --profile home`，按上表替换环境参数。
+
+检查仅查看用户主目录下 Codex 的启用列表和 agy 的 MCP 配置。每项的 `hosts` 列出已登记且未停用的工具。设备上至少一个工具登记即为 `present`，不要求每个工具重复接入。`missing` 表示缺少目标，`unexpected` 表示在范围外登记，`absent` 表示按预期未登记。退出码 0 表示符合清单，1 表示发现差异，2 表示检查失败。命令不改配置，不检查授权、服务连通性、编辑器或真实调用。
 
 ### Orca 对话
 
