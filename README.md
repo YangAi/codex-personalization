@@ -30,11 +30,18 @@ bundle=$(mktemp)
 git archive HEAD scripts/rules.py scripts/capabilities.py config/capabilities.json rules/common.md rules/orca.md adapters/codex.md adapters/agy.md "profiles/$profile.md" > "$bundle"
 ```
 
-### 家庭与 Unity 能力
+### 设备能力
 
-[能力清单](config/capabilities.json) 按环境维护米家、MoviePilot、Home Assistant 和 Unity 的目标。只列服务名和适用环境，不含地址或凭据。进入安装目录执行 `python3 -B scripts/capabilities.py --profile home`，按上表替换环境参数。
+[能力清单](config/capabilities.json) 按环境维护米家、MoviePilot、Home Assistant、Unity 和云效代码管理的目标。只列服务名和适用环境，不含地址或凭据。进入安装目录执行 `python3 -B scripts/capabilities.py --profile home`，按上表替换环境参数。
 
 检查仅查看用户主目录下 Codex 的启用列表和 agy 的 MCP 配置。每项的 `hosts` 列出已登记且未停用的工具。设备上至少一个工具登记即为 `present`，不要求每个工具重复接入。`missing` 表示缺少目标，`unexpected` 表示在范围外登记，`absent` 表示按预期未登记。退出码 0 表示符合清单，1 表示发现差异，2 表示检查失败。命令不改配置，不检查授权、服务连通性、编辑器或真实调用。
+
+### 本机接入
+
+- Mac 和 Station 使用家庭服务。Station 的 [启动脚本](scripts/home_mcp.py) 由其独立环境的 Python 3.14 以 `-I` 运行。当前环境使用 ha-mcp 9.5.0、FastMCP 3.4.17。仅 Station 需要该脚本，按设备独立安装，更新前核对本地依赖和服务地址。米家与 MoviePilot 复用 Station 原有 Codex 配置。Home Assistant 从 Station 的 HomeTwin 本地配置读取登录信息。Mac 通过已有 Station SSH 入口调用米家和 MoviePilot，不转发 SSH Agent，不新开端口。
+- Mac、Station 和 Personal 使用 `unity mcp`。无编辑器连接时仅能查询状态。
+- Mac 和 Work 的 Codex、agy 均通过本机 `~/.local/bin/atp-yunxiao-mcp` 启动官方 `alibabacloud-devops-mcp-server`。固定 `DEVOPS_TOOLSETS=code-management`，由本机的凭据助手在启动时注入令牌。工具范围不会改变云效的授权。CLI 入口为 `~/.local/bin/atp-yunxiao`。不分发含凭据或保险库引用的启动配置。
+- 上面的归档只更新规则和检查清单。登录、MCP 接入和授权单独处理。在 Station 的非交互 SSH 环境运行检查时，将 `/opt/homebrew/bin` 和 `~/.local/bin` 加入 PATH。
 
 ### Orca 对话
 

@@ -13,10 +13,11 @@ import capabilities
 class CapabilityTests(unittest.TestCase):
     def test_device_boundaries(self):
         targets = json.loads((ROOT / 'config/capabilities.json').read_text())
-        expected = {'mac': 4, 'home': 4, 'personal': 1, 'work': 0}
+        expected = {'mac': 5, 'home': 4, 'personal': 1, 'work': 1}
         for profile, count in expected.items():
             report = capabilities.audit(targets, profile, {'codex': set(targets), 'agy': set()})
             self.assertEqual(sum(row['state'] == 'present' for row in report.values()), count)
+            self.assertEqual(report['yunxiao']['state'], 'present' if profile in ('mac', 'work') else 'unexpected')
             self.assertEqual(report['unity']['state'], 'unexpected' if profile == 'work' else 'present')
             self.assertEqual(report['moviepilot']['state'], 'present' if profile in ('mac', 'home') else 'unexpected')
 

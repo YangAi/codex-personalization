@@ -2,6 +2,8 @@
 
 先区分家庭、个人开发和公司开发，分别使用 Station、Personal 和 Work。需要在本机执行时，先核对目标仓库、站点与账号。Multica 默认走个人云，公司 ATP 使用 `multica --profile work`。
 
+米家和 MoviePilot 经内网 SSH 在 Station 执行。Home Assistant 优先直连家庭网络，外出时若直连不可达，使用 Station 已登记的同一服务。公司云效仅用于代码管理。仓库和合并请求可用 `yunxiao` MCP 或 `~/.local/bin/atp-yunxiao` 的 Codeup 命令，组织与仓库从目标 Git 远端核对。
+
 ### 本机 1Password 凭据
 
 已获授权的本机任务需要凭据时，优先用 `~/.local/bin/op-agent` 访问只读的 `AI Agent` 保险库。登录钥匙串受宿主沙箱限制时，按宿主审批流程在沙箱外运行。用 `op-agent check` 检查连接，必要时用 `op-agent list` 查找条目。用 `KEY='op://AI Agent/条目/字段' op-agent run -- <命令>` 只向可信的目标程序注入所需字段。

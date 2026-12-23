@@ -1,4 +1,4 @@
-"""按设备只读核对家庭与 Unity MCP 的用户级登记，不调用服务。"""
+"""按设备只读核对家庭、Unity 与云效代码 MCP 的用户级登记，不调用服务。"""
 import argparse
 import json
 import subprocess

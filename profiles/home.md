@@ -1,6 +1,6 @@
 ## 当前环境 · Station（家庭）
 
-家庭设备、HomeTwin、米家和 MoviePilot 在这里处理。Multica 默认走个人云。明确指定在 Station 处理的公司任务使用 `multica --profile zenia`，先核对公司站和 ATP 工作区。
+家庭设备、HomeTwin、米家、MoviePilot 和 Home Assistant 在这里处理。Multica 默认走个人云。明确指定在 Station 处理的公司任务使用 `multica --profile zenia`，先核对公司站和 ATP 工作区。
 
 ### Station 上的 Unity Player 测试
 
