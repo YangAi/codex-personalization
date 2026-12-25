@@ -34,7 +34,8 @@ class RulesTest(unittest.TestCase):
                 for name in (b'orca-cli', b'orchestration', b'orca-computer-use'):
                     self.assertNotIn(name, text)
                 self.assertEqual(b'fork_turns' in text, tool == 'codex')
-                self.assertEqual(b'astack:' in text, tool == 'codex')
+                for skill in (b'poteto-mode', b'no-comments', b'principle-prove-it-works'):
+                    self.assertIn(skill, text)
                 self.assertEqual(b'Antigravity' in text, tool == 'agy')
                 self.assertEqual(b'op-agent' in text, profile == 'mac')
                 self.assertEqual(b'station-player.' in text, profile == 'home')

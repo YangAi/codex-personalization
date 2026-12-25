@@ -15,11 +15,20 @@ class CapabilityTests(unittest.TestCase):
         targets = json.loads((ROOT / 'config/capabilities.json').read_text())
         expected = {'mac': 5, 'home': 4, 'personal': 1, 'work': 1}
         for profile, count in expected.items():
-            report = capabilities.audit(targets, profile, {'codex': set(targets), 'agy': set()})
+            report = capabilities.audit(targets, profile, {'codex': set(targets), 'agy': set(targets)})
             self.assertEqual(sum(row['state'] == 'present' for row in report.values()), count)
             self.assertEqual(report['yunxiao']['state'], 'present' if profile in ('mac', 'work') else 'unexpected')
             self.assertEqual(report['unity']['state'], 'unexpected' if profile == 'work' else 'present')
             self.assertEqual(report['moviepilot']['state'], 'present' if profile in ('mac', 'home') else 'unexpected')
+
+    def test_partial_registration_is_missing(self):
+        for host in ('codex', 'agy'):
+            registered = {'codex': set(), 'agy': set()}
+            registered[host].add('unity')
+            report = capabilities.audit({'unity': ['personal']}, 'personal', registered)
+            self.assertEqual(report['unity'], {'state': 'missing', 'hosts': [host]})
+            report = capabilities.audit({'unity': ['personal']}, 'work', registered)
+            self.assertEqual(report['unity']['state'], 'unexpected')
 
     @patch('capabilities.subprocess.run')
     def test_empty_config_disabled_and_host_visibility(self, run):

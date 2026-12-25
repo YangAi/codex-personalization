@@ -19,3 +19,15 @@ class HomeMCPTest(unittest.TestCase):
                                    env={'HOME': tmp}, capture_output=True, text=True)
                 self.assertNotEqual(p.returncode, 0)
                 self.assertIn(message, p.stderr)
+
+    def test_direct_does_not_drop_host_restrictions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / '.codex/config.toml'
+            path.parent.mkdir()
+            for setting, message in [('enabled = false', '已停用'), ('enabled_tools = ["read"]', '权限')]:
+                path.write_text('[mcp_servers.home-assistant]\nurl = "http://example.org/private"\n' + setting)
+                result = subprocess.run([sys.executable, '-I', str(SCRIPT), 'home-assistant-direct'],
+                                        env={'HOME': tmp}, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertNotIn('private', result.stderr)

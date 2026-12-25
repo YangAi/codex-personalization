@@ -25,7 +25,7 @@ def audit(targets, profile, registered):
     for name, profiles in targets.items():
         hosts = [host for host, entries in registered.items() if name in entries]
         if profile in profiles:
-            state = 'present' if hosts else 'missing'
+            state = 'present' if set(hosts) == {'codex', 'agy'} else 'missing'
         else:
             state = 'unexpected' if hosts else 'absent'
         result[name] = {'state': state, 'hosts': hosts}
