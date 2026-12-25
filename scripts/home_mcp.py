@@ -1,4 +1,4 @@
-"""Station 的本地 stdio 入口，仅复用现有的家庭服务授权。"""
+"""家庭服务的本地 stdio 入口，仅复用现有的家庭服务授权。"""
 import argparse
 import json
 import os
@@ -11,7 +11,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('service', choices=['home-assistant', 'moviepilot', 'mijiaflow'])
+    parser.add_argument('service', choices=['home-assistant', 'home-assistant-direct', 'moviepilot', 'mijiaflow'])
     service = parser.parse_args().service
     home = Path.home()
     os.chdir(home)
@@ -22,22 +22,30 @@ def main():
                           NO_PROXY='*', no_proxy='*')
         os.execv(client, [str(client)])
 
+    direct = service == 'home-assistant-direct'
+    if direct:
+        service = 'home-assistant'
     config = tomllib.loads((home / '.codex/config.toml').read_text())['mcp_servers'][service]
     if not config.get('enabled', True):
-        raise SystemExit('Station 已停用 ' + service)
+        raise SystemExit('本机已停用 ' + service)
     if service == 'mijiaflow':
         os.execv(config['command'], [config['command'], *config['args']])
 
-    if config['url'] != 'http://127.0.0.1:3001/api/v1/mcp':
+    if direct and set(config) - {'enabled', 'url'}:
+        raise SystemExit('请核对 Home Assistant 的直连接入方式和权限')
+    if not direct and config['url'] != 'http://127.0.0.1:3001/api/v1/mcp':
         raise SystemExit('请先核对 Station 的 MoviePilot 本机地址')
     from fastmcp.client.transports import StreamableHttpTransport
     from fastmcp.server import create_proxy
 
-    os.environ.update(NO_PROXY='127.0.0.1', no_proxy='127.0.0.1')
-    helper = shlex.split(config['http_headers_helper'])
-    headers = json.loads(subprocess.check_output(helper, timeout=10, stderr=subprocess.DEVNULL))
+    os.environ.update(NO_PROXY='*', no_proxy='*')
+    headers = {}
+    if not direct:
+        helper = shlex.split(config['http_headers_helper'])
+        headers = json.loads(subprocess.check_output(helper, timeout=10, stderr=subprocess.DEVNULL))
     transport = StreamableHttpTransport(config['url'], headers=headers)
-    create_proxy(transport, name='MoviePilot').run(transport='stdio', show_banner=False)
+    create_proxy(transport, name='Home Assistant' if direct else 'MoviePilot').run(
+        transport='stdio', show_banner=False)
 
 
 if __name__ == '__main__':

@@ -30,15 +30,31 @@ bundle=$(mktemp)
 git archive HEAD scripts/rules.py scripts/capabilities.py config/capabilities.json rules/common.md rules/orca.md adapters/codex.md adapters/agy.md "profiles/$profile.md" > "$bundle"
 ```
 
+### 两端技能
+
+规则、插件和服务分别验证。Codex 用仓库的本地市场安装 astack，检查 `codex plugin list --marketplace codex-personalization`，用新 app-server 的 `skills/list` 核对启用的 59 个入口和 6 个个人技能。全局角色、模型和授权仍由各宿主管理。
+
+在干净的已提交副本中执行以下命令。向其他机器分发时，在上面的归档中加上 `scripts/agy_plugins.py plugins/astack skills/business-code-comments skills/closeout-and-archive-task skills/codebase-statistics`。保留既有的三个共享技能链接。
+
+```sh
+python3 -B scripts/agy_plugins.py verify
+python3 -B scripts/agy_plugins.py install
+python3 -B scripts/agy_plugins.py verify
+```
+
+安装复用同一份快照，生成带 [Antigravity 宿主约定](plugins/astack/docs/harness/agy.md) 的 astack 和补充 3 个个人技能的 personal-skills。archify、impeccable、shadcn 从 `~/.agents/skills` 发现。安装只补缺失项，遇到停用、来源不一致或已修改的插件先保留并报告。中断后先 verify，确认部分安装状态后可重试。回退只对本次新装项运行 `agy plugin uninstall <名称>`，规则按前文单独恢复。更新已有插件前先保留旧包，核对差异后再卸载重装。
+
+verify 比对 agy 的登记、启用、技能名称和包内源文件。登录后再用新会话的斜杠菜单或 ACP 的 available_commands_update 核对 poteto-mode、no-comments 和 6 个个人技能。宿主支持的归档、委派与只读隔离按实际能力判断。
+
 ### 设备能力
 
 [能力清单](config/capabilities.json) 按环境维护米家、MoviePilot、Home Assistant、Unity 和云效代码管理的目标。只列服务名和适用环境，不含地址或凭据。进入安装目录执行 `python3 -B scripts/capabilities.py --profile home`，按上表替换环境参数。
 
-检查仅查看用户主目录下 Codex 的启用列表和 agy 的 MCP 配置。每项的 `hosts` 列出已登记且未停用的工具。设备上至少一个工具登记即为 `present`，不要求每个工具重复接入。`missing` 表示缺少目标，`unexpected` 表示在范围外登记，`absent` 表示按预期未登记。退出码 0 表示符合清单，1 表示发现差异，2 表示检查失败。命令不改配置，不检查授权、服务连通性、编辑器或真实调用。
+检查仅查看用户主目录下 Codex 的启用列表和 agy 的 MCP 配置。每项的 `hosts` 列出已登记且未停用的工具。设备范围内的服务须由 Codex 和 agy 两端同时登记才为 `present`，单边缺失时看 `hosts` 定位。`missing` 表示缺少目标，`unexpected` 表示在范围外登记，`absent` 表示按预期未登记。退出码 0 表示符合清单，1 表示发现差异，2 表示检查失败。命令不改配置，不检查授权、服务连通性、编辑器或真实调用。
 
 ### 本机接入
 
-- Mac 和 Station 使用家庭服务。Station 的 [启动脚本](scripts/home_mcp.py) 由其独立环境的 Python 3.14 以 `-I` 运行。当前环境使用 ha-mcp 9.5.0、FastMCP 3.4.17。仅 Station 需要该脚本，按设备独立安装，更新前核对本地依赖和服务地址。米家与 MoviePilot 复用 Station 原有 Codex 配置。Home Assistant 从 Station 的 HomeTwin 本地配置读取登录信息。Mac 通过已有 Station SSH 入口调用米家和 MoviePilot，不转发 SSH Agent，不新开端口。
+- Mac 和 Station 使用家庭服务。Station 的 [启动脚本](scripts/home_mcp.py) 由其独立环境的 Python 3.14 以 `-I` 运行。当前环境使用 ha-mcp 9.5.0、FastMCP 3.4.17。Station 的 agy 复用这套启动脚本的 home-assistant、moviepilot 和 mijiaflow 入口。Mac 的 agy 使用单独的 FastMCP 3.4.17 环境，以 `python -I home_mcp.py home-assistant-direct` 读取本机 Codex 的直连地址，避免把地址复制到新配置。其他两项沿用本机 Codex 的 SSH 命令。按设备独立安装，更新前核对本地依赖和服务地址。米家与 MoviePilot 复用 Station 原有 Codex 配置。Home Assistant 从 Station 的 HomeTwin 本地配置读取登录信息。Mac 通过已有 Station SSH 入口调用米家和 MoviePilot，不转发 SSH Agent，不新开端口。
 - Mac、Station 和 Personal 使用 `unity mcp`。无编辑器连接时仅能查询状态。
 - Mac 和 Work 的 Codex、agy 均通过本机 `~/.local/bin/atp-yunxiao-mcp` 启动官方 `alibabacloud-devops-mcp-server`。固定 `DEVOPS_TOOLSETS=code-management`，由本机的凭据助手在启动时注入令牌。工具范围不会改变云效的授权。CLI 入口为 `~/.local/bin/atp-yunxiao`。不分发含凭据或保险库引用的启动配置。
 - 上面的归档只更新规则和检查清单。登录、MCP 接入和授权单独处理。在 Station 的非交互 SSH 环境运行检查时，将 `/opt/homebrew/bin` 和 `~/.local/bin` 加入 PATH。
@@ -53,7 +69,7 @@ git archive HEAD scripts/rules.py scripts/capabilities.py config/capabilities.js
 
 基线为 `f8baad8`。两端 Max 使用静态快照。Station 的 README、四个角色、接入脚本及其测试有单独修改，保留普通角色文件和原有权限约定。其他机器保持角色链接与审查权限。合并这些差异需要另行验证实际角色加载和权限。不要用整仓同步覆盖旧副本。
 
-`global/AGENTS.md` 冻结为旧安装及回退基线。旧版 `scripts/link.py` 管理整套旧链接，遇到新版生成文件会报告冲突，禁止用替换参数覆盖新规则。规则更新只运行 `scripts/rules.py`。技能和 astack 的安装方式本轮保持原状。下文为旧版记录。
+`global/AGENTS.md` 冻结为旧安装及回退基线。旧版 `scripts/link.py` 管理整套旧链接，遇到新版生成文件会报告冲突，禁止用替换参数覆盖新规则。规则更新只运行 `scripts/rules.py`。Codex 的安装方式保持原状，agy 安装见上文。下文为旧版记录。
 
 ## 当前全局技能范围（2026-12-23）
 
