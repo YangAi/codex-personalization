@@ -1036,921 +1036,423 @@
       "executable": false
     },
     {
+      "target": "skills/impeccable/LICENSE",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/LICENSE",
+      "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/NOTICE.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/NOTICE.md",
+      "sha256": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308",
+      "executable": false
+    },
+    {
       "target": "skills/impeccable/SKILL.md",
-      "source": "~/.agents/skills/impeccable/SKILL.md",
-      "sha256": "9d124382509eb15da0862f145bca0e53be00aaddb05272e4efc9a0832de048a9",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/SKILL.md",
+      "sha256": "732709dd6245a9d5d7dbfde137d33d1b70c7cb88074eb135aa603cb629248e4f",
       "executable": false
     },
     {
       "target": "skills/impeccable/agents/impeccable_asset_producer.toml",
-      "source": "~/.agents/skills/impeccable/agents/impeccable_asset_producer.toml",
-      "sha256": "d2be0f7b066b1af4f52a9c61539e4c50deaf4b0673e2bf2b7ea429e4c02c830f",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/impeccable_asset_producer.toml",
+      "sha256": "4dbdb0cfdc2466961da6b22d200f3ec7bf8bb47c27448a2e6e3c03cdbf589831",
       "executable": false
     },
     {
       "target": "skills/impeccable/agents/impeccable_documenter.toml",
-      "source": "~/.agents/skills/impeccable/agents/impeccable_documenter.toml",
-      "sha256": "d5922228b571900e21a47855d7de9e081c2246fc9cec6c6235b1a6da31098896",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/impeccable_documenter.toml",
+      "sha256": "4df1e09feae14414edb13c7c49b19b11861dbacba16426e93a828f700dfbada5",
       "executable": false
     },
     {
       "target": "skills/impeccable/agents/impeccable_finish_reviewer.toml",
-      "source": "~/.agents/skills/impeccable/agents/impeccable_finish_reviewer.toml",
-      "sha256": "4420b0265029caf82d3d1bd5672d570e848856369c528d650ed8128fef098fdd",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/impeccable_finish_reviewer.toml",
+      "sha256": "0688c1c01766347d67037553d613076648dadca36e7b523f52e45fb260ace8a8",
       "executable": false
     },
     {
       "target": "skills/impeccable/agents/impeccable_manual_edit_applier.toml",
-      "source": "~/.agents/skills/impeccable/agents/impeccable_manual_edit_applier.toml",
-      "sha256": "7c519ed4a94aa01677b741afa9ae56c71d3b9bc19f48f4166d87b1e4579613ed",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/impeccable_manual_edit_applier.toml",
+      "sha256": "8e8b8ce35edcba399330cf3e902b2d7bf6b5023a1ef6c5d762c8dea2eae1fe4b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/agents/impeccable_motion_reviewer.toml",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/impeccable_motion_reviewer.toml",
+      "sha256": "0067e7d3c4f52e8ff51ec94b960e2bed3917facdefee1ff91a4f1471fbd158b8",
       "executable": false
     },
     {
       "target": "skills/impeccable/agents/openai.yaml",
-      "source": "~/.agents/skills/impeccable/agents/openai.yaml",
-      "sha256": "cbd8bd68fa00935dd0f179adb169252629cf7ee443ea9dc7db77e7ef2cf77446",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/agents/openai.yaml",
+      "sha256": "ce9967ad70f99cf04456f3347c266723c2fbbb600267d10a822b7cd20562c321",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/adapt.md",
-      "source": "~/.agents/skills/impeccable/reference/adapt.md",
-      "sha256": "bead87679caad7c537dd7c04c3bb78be56ac7eec279ad6aad7322f48ff2df2d9",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/adapt.md",
+      "sha256": "fa68e46b9d163923717da6b3826782ded4a4d32434553994b5dd10bdf08d7399",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/adapt.native.md",
-      "source": "~/.agents/skills/impeccable/reference/adapt.native.md",
-      "sha256": "6acc0bf221a4ddc6e5c6438348920b2ca2393b29c4314dbde2cdc23f2b1a9639",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/adapt.native.md",
+      "sha256": "2455a2613e1fa29b986521c73cbad9424ccda70ef6cbe505779dbca5e16272a2",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/android.md",
-      "source": "~/.agents/skills/impeccable/reference/android.md",
-      "sha256": "058f81f256134841875fd3183e06b37a023de0c877fd2b9eecd97011640791fe",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/android.md",
+      "sha256": "43780abcf10ac12a569d98001ae38af2b337727a0f7ce66268246ac1d54b5d34",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/animate.md",
-      "source": "~/.agents/skills/impeccable/reference/animate.md",
-      "sha256": "d658c48ffbe0031e8e3b318996cad6ceafe29e40aa50d5bb25e4bf1d6839dc7c",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/animate.md",
+      "sha256": "737325d1985d876ecd366ae7d25120c434711a7e9288dc24a6baa84d8b58e94c",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/audit.md",
-      "source": "~/.agents/skills/impeccable/reference/audit.md",
-      "sha256": "910461b1c1f8216155165955c860a884a1e2f557cb38f21ef512ea90ef6503c2",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/audit.md",
+      "sha256": "360cb94a8f26a739f281144f024d21adc9f30e3d50d98e2e63cd24c9fd2bc2ce",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/audit.native.md",
-      "source": "~/.agents/skills/impeccable/reference/audit.native.md",
-      "sha256": "1b10f9ad3d3a1494ee1bbdf35bb6aa453e98defa6e1ae99177b167795054a4f1",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/audit.native.md",
+      "sha256": "bac8d9ab8f08ecb5620b029a8ab4364be2ae59ff37aaa291308a1e501ade71fa",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/bolder.md",
-      "source": "~/.agents/skills/impeccable/reference/bolder.md",
-      "sha256": "f964506c0fae87b3c2c1db7016ddc9be9ef970bbcf5548d684b997b5d5991586",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/bolder.md",
+      "sha256": "e8b19038cf77f744939b7052aa861f703e55207f507e9f180f0a6e5bc31e28f7",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/clarify.md",
-      "source": "~/.agents/skills/impeccable/reference/clarify.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/clarify.md",
       "sha256": "173dd66abe65633910dcb04a51f40d6ff2a793f87088f022a02fc4cad24dd133",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/colorize.md",
-      "source": "~/.agents/skills/impeccable/reference/colorize.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/colorize.md",
       "sha256": "bc5f71f1129d0f2c310d913d07c8dc609a1d25644121bd78c308f42d52a0b9e9",
       "executable": false
     },
     {
+      "target": "skills/impeccable/reference/component-review.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/component-review.md",
+      "sha256": "10489e5265e49a4ef2737cd0e674c149ed41e1f703efe922e53ea3c91e833427",
+      "executable": false
+    },
+    {
       "target": "skills/impeccable/reference/craft-floor.md",
-      "source": "~/.agents/skills/impeccable/reference/craft-floor.md",
-      "sha256": "e802e4f7bdc89050a9c0f2ca506e1d493a2316e6e810c0336c57aa073717ef3e",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/craft-floor.md",
+      "sha256": "af89bf8e7209a4b35dec426ccab416cab543bd84740b729c42c10e309a6999bc",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/craft.md",
-      "source": "~/.agents/skills/impeccable/reference/craft.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/craft.md",
       "sha256": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c",
       "executable": false
     },
     {
+      "target": "skills/impeccable/reference/critique-rubric.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/critique-rubric.md",
+      "sha256": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866",
+      "executable": false
+    },
+    {
       "target": "skills/impeccable/reference/critique.md",
-      "source": "~/.agents/skills/impeccable/reference/critique.md",
-      "sha256": "869932e7b8d22e251b5af97bfba8c1c01c41ddfaeff66ee0151e9ddcef91bd9c",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/critique.md",
+      "sha256": "6ed6d73ea2157762195ca928dc695a97784df37559423a473741893447188f03",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/degraded/asset-producer.md",
-      "source": "~/.agents/skills/impeccable/reference/degraded/asset-producer.md",
-      "sha256": "e28c0d9e42b127ebf09762ae160b9e94a376576f66fb1d66888871467fb11884",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/degraded/asset-producer.md",
+      "sha256": "cf726ce0c7dd1005078fbf560745d4114afe363319648cc9de42d1536370d117",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/degraded/documenter.md",
-      "source": "~/.agents/skills/impeccable/reference/degraded/documenter.md",
-      "sha256": "97a09e350c383cb2f6bba027b83bedffd12a23b1b439ad4a045a48953eb19365",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/degraded/documenter.md",
+      "sha256": "5a175082e1357b20cbf25c965e18b520700aa441d9fdb76757cc43fc590b9305",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/degraded/finish-reviewer.md",
-      "source": "~/.agents/skills/impeccable/reference/degraded/finish-reviewer.md",
-      "sha256": "16a6a402f1cece340fd4b0db63f5bd3b57bdac0c53559b48c2ba8bd7ac418d8b",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/degraded/finish-reviewer.md",
+      "sha256": "905e318d3664baae7ac01afa8d52446e8e9aff92ed549a582cd71f6569411ae9",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/degraded/manual-edit-applier.md",
-      "source": "~/.agents/skills/impeccable/reference/degraded/manual-edit-applier.md",
-      "sha256": "9aae8d5bfb72a8cf3473dca74d5046e28002c0b43a7f9b3c14cd0f1a06c8deb4",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/degraded/manual-edit-applier.md",
+      "sha256": "4e377450509b555420c94d7c63e4273c4cf304c8aa8825766d1c945e24f09a3a",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/degraded/motion-reviewer.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/degraded/motion-reviewer.md",
+      "sha256": "363003cd992724abdec08c30d54e79e33829d1938b5f875a7770be98d15e043f",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/delight.md",
-      "source": "~/.agents/skills/impeccable/reference/delight.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/delight.md",
       "sha256": "098a891028ce59c212b747d3c70468dd750aff7053a703d1336045ed31e0da7c",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/distill.md",
-      "source": "~/.agents/skills/impeccable/reference/distill.md",
-      "sha256": "ea8432c90c30ecb0426662a681ead5c0941113079704e1a766cda09e85b15b4f",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/distill.md",
+      "sha256": "dcf3b5ccf15d5d048114291129685faf9639d15f4def15ab0a68e4acdc1ef94a",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/doctor.md",
-      "source": "~/.agents/skills/impeccable/reference/doctor.md",
-      "sha256": "c7a439efd70bdc232da970d0695c60502525e5b7e882ad9d5b1f4794b00dd260",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/doctor.md",
+      "sha256": "2d9d59bddb5cc675339f7558232414d2dcb89770c046b2e1f2a24c90d2e1204a",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/document.md",
-      "source": "~/.agents/skills/impeccable/reference/document.md",
-      "sha256": "3673248740bcdd1122ccc610093ba2fe52f3943a61ce0b7170b74dc49e5b6098",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/document.md",
+      "sha256": "9c4d4832367d8ae4f3d1618af057cb686f67a6f1dba0421916be8cca9d0b835b",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/extract.md",
-      "source": "~/.agents/skills/impeccable/reference/extract.md",
-      "sha256": "31b90048c0b540daec46762a10c2b6b6434737a89af005054d8b848d829d003b",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/extract.md",
+      "sha256": "5477ae97189e5c1236cee71a25a5ae50014429a5a2e6da28355c8021a6cdeddd",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/generate.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/generate.md",
+      "sha256": "846a959a1fa43c2f458c1206bf970ea54a1325dd1452399d045f089cfa8b856f",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/harden.md",
-      "source": "~/.agents/skills/impeccable/reference/harden.md",
-      "sha256": "b31ff29c7a1ea979c6d039f7e8d17007410697ab49536690dca109f0af3f20f8",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/harden.md",
+      "sha256": "741e1b8bb91b6fc8a9f6340c15c17275cae078c0e78518339a4ba83c3c6758bf",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/hooks.md",
-      "source": "~/.agents/skills/impeccable/reference/hooks.md",
-      "sha256": "bf83d84025e4af80c6aa13f872c0bf9cd5fb227f98d828f2fff4c3848cf06fd0",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/hooks.md",
+      "sha256": "60450a2e1cd212b0d37f2a567a8d88deec0256940a0248a242da61e902416159",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/init.md",
-      "source": "~/.agents/skills/impeccable/reference/init.md",
-      "sha256": "09edecac88d50cd6046c8a43e741685c0f845cf59254116bc85f543a6aa81384",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/init.md",
+      "sha256": "e4cd83bbd95fe3326e2796e5a1ed69ef5ded138647af0b053e6b0b8141b23b0f",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/ios.md",
-      "source": "~/.agents/skills/impeccable/reference/ios.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/ios.md",
       "sha256": "40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/layout.md",
-      "source": "~/.agents/skills/impeccable/reference/layout.md",
-      "sha256": "2d5eba1b9493f85c149a197fe6c4e9d015f5e68c49f24f5210a237cee4e44348",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/layout.md",
+      "sha256": "9d5546711d51122cb47ec855a7e7f223bfb9ceed22f04fbd7add431c7dd26b02",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/live-setup.md",
-      "source": "~/.agents/skills/impeccable/reference/live-setup.md",
-      "sha256": "d649665aaead9e8ac4ccba57bbc7726d276c5bcb464130eb914f6c08cd79d711",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/live-setup.md",
+      "sha256": "13096bc58e6ed3e074ffd55cb6113f4eb7c0c12c50903aa4e71a7b5e225a354d",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/live.md",
-      "source": "~/.agents/skills/impeccable/reference/live.md",
-      "sha256": "2b4b05cae6d54fe0f9633e79cfc5bc58262548de89c25225b7a7728221ca64be",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/live.md",
+      "sha256": "6809976fec758736fa66dbed6b09894ecfe1771ee1926c27c027e61afdea23be",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/mode-operate.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/mode-operate.md",
+      "sha256": "7a52dd7a94ee75f6ae89542c86a1b6e1d306812b16e0d9dbf12d4acad44d148b",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/mode-persuade.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/mode-persuade.md",
+      "sha256": "21e78c8a77badb3f83290cd4577ed3b24bd4dd3b57136d7da75733d4f3ee9ac0",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/mode-read.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/mode-read.md",
+      "sha256": "a569989e6a3d6453b4c45e9474e162a15cc54e11732ac6baa7990a6e7cccc0b5",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/new-work-comp.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/new-work-comp.md",
+      "sha256": "af8b2b5776a5f673f6fb3ce8a7a2fe790b8df12a5723cb65f02fffbed8c38c5d",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/new-work-world.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/new-work-world.md",
+      "sha256": "eec16dec37dcbb915b04a33101e2566dcdbee987f0047fba9050ca385c944b93",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/new-work.md",
-      "source": "~/.agents/skills/impeccable/reference/new-work.md",
-      "sha256": "10a4be8e9ad311003b5f2f461046a4a0e306dbaefbc16a812f768877f1c4b03a",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/new-work.md",
+      "sha256": "85686ca416f24746ebbed160813575f2d9fadc95d7276668b9cae535ab2992b1",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/onboard.md",
-      "source": "~/.agents/skills/impeccable/reference/onboard.md",
-      "sha256": "ef2dde00030580ed2765cbf7be9b2ea4a6f64cb915b804fd6f6abcf38051c7b9",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/onboard.md",
+      "sha256": "fde093391d5b8ce6a68c99c60be993f14486ec6be0bc12415fdc93b39c56c192",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/operate.md",
-      "source": "~/.agents/skills/impeccable/reference/operate.md",
-      "sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/operate.md",
+      "sha256": "66db3c97508195074f8dbaee1bf964dc69424c99d3d0ac2b65bc8ceac966e37f",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/optimize.md",
-      "source": "~/.agents/skills/impeccable/reference/optimize.md",
-      "sha256": "f672ef8251a3ed4051a053d30819664951b17540b2899acd27d20e500c234abc",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/optimize.md",
+      "sha256": "092c85e5a644e6e528aaff0f341ee1ed57e012c195162fef0a5fc97605f9bb73",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/overdrive.md",
-      "source": "~/.agents/skills/impeccable/reference/overdrive.md",
-      "sha256": "fce6688138d2ceb1e3d2cde5231f54b1d8dc8748b4c95a7919aa83b6f924cf96",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/overdrive.md",
+      "sha256": "ad0465df104431974d2cca39a910c84c72afad3addb1ddd4c8bf418dffdb653c",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/polish.md",
-      "source": "~/.agents/skills/impeccable/reference/polish.md",
-      "sha256": "e6bbc05a9e1f905811d19401c1e6c7b97588375454e1462dbd811f803d239b07",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/polish.md",
+      "sha256": "5be27e675cf12b52b46ffaa3e67578f713dcfa4e0da0b5dd09bcab2e879b80c7",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/quieter.md",
-      "source": "~/.agents/skills/impeccable/reference/quieter.md",
-      "sha256": "190a4e642ca362d7499f3c3ab123e21f18f75457d11f072b545a183f296e6495",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/quieter.md",
+      "sha256": "e3bfcb08302cf14347f2a09de6460b1ec8df12dbf2c7d8474bede9a159298c3a",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/reference/region-map.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/region-map.md",
+      "sha256": "778cedc9199b407d3e23fa1041e38d548b00b1101a33517aa2a2eb299f9d0edc",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/routing.md",
-      "source": "~/.agents/skills/impeccable/reference/routing.md",
-      "sha256": "b2fda1126e4a05d127f656d878d9baa593860bd8bc7f70186f8e13c5474c14cc",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/routing.md",
+      "sha256": "8c9aac06b4e6f61a7d9765fe2209791982400c8276dd3ae256c2381b5277a536",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/shape.md",
-      "source": "~/.agents/skills/impeccable/reference/shape.md",
-      "sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/shape.md",
+      "sha256": "e037e5165c316255fde107dadfbdd34aaf9064941c751a066bf57014d48e2317",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/typeset.md",
-      "source": "~/.agents/skills/impeccable/reference/typeset.md",
-      "sha256": "6d803447fb419ee718012f6263d2685ad462a14dc08c338392e28b79823a0553",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/typeset.md",
+      "sha256": "e92e6b687dea48ee4b9e7456cd96d10828a79bae98ed0c31a2483cb3b7ce5ae1",
       "executable": false
     },
     {
       "target": "skills/impeccable/reference/visualize.md",
-      "source": "~/.agents/skills/impeccable/reference/visualize.md",
-      "sha256": "552e5b0eaed94fb2f694bdf52735bf4918c7c374e588c01914b02837f8b444ec",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/reference/visualize.md",
+      "sha256": "953a7c69e893d161b88789480bd21d33b583a3adfd71c7f6bdc387e78baad3ff",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/VERSION",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/VERSION",
+      "sha256": "ccb09fa5c8658c6e6fdfef90e7baea1ca7a38c53d0e83c1da4666c4ad51a06ea",
       "executable": false
     },
     {
       "target": "skills/impeccable/scripts/command-metadata.json",
-      "source": "~/.agents/skills/impeccable/scripts/command-metadata.json",
-      "sha256": "6bdbc3f745ceee15e10b050f109ce42bbeb53ab3c3b5239257de1d596654dee7",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/command-metadata.json",
+      "sha256": "c6dcbeed7f13152205ca022c8f24d08683770835083f0a7325261c1c2d5f215c",
       "executable": false
     },
     {
-      "target": "skills/impeccable/scripts/concept-seed.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/concept-seed.mjs",
-      "sha256": "8ea706b9aedaa2a5c8cac88cf5cf5a2252bd90ff9430f0e7c1e79bddfa50fa17",
+      "target": "skills/impeccable/scripts/data/font-index-failures.json",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/data/font-index-failures.json",
+      "sha256": "835f19a0a3812f3652dd6979a2ce5597f654fd01f26e1b420b92d5f42b997ce4",
       "executable": false
     },
     {
-      "target": "skills/impeccable/scripts/context-signals.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/context-signals.mjs",
-      "sha256": "c7c70735fae0834576636fb9b9c32504a7f08efc95fdc4db97a469f6ca4dd2c4",
+      "target": "skills/impeccable/scripts/data/font-index.json",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/data/font-index.json",
+      "sha256": "47edbdfaf27073c47033d1ac7dfee881be49e2dcbda7671d1157300481dde6da",
       "executable": false
     },
     {
-      "target": "skills/impeccable/scripts/context.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/context.mjs",
-      "sha256": "74261ab4799140e12770ab52789105e708bd60f7e30d44007c2338376356d8a1",
+      "target": "skills/impeccable/scripts/engine-checksums.txt",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/engine-checksums.txt",
+      "sha256": "556cef9269e1a2d312bc0479e95e423cc069735a252903dca315746ed6057869",
       "executable": false
     },
     {
-      "target": "skills/impeccable/scripts/critique-storage.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/critique-storage.mjs",
-      "sha256": "17c14fc03d9c53f7f48dfe6e8ef2a15d2a35c9b8f341ddb25720e01cc1ca68e9",
-      "executable": false
+      "target": "skills/impeccable/scripts/impeccable",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/impeccable",
+      "sha256": "302b7d6ffccfc3255d55edf2de7244d396432b7fec4f372fd30eb1fa22c7b613",
+      "executable": true
     },
     {
-      "target": "skills/impeccable/scripts/detect-csp.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detect-csp.mjs",
-      "sha256": "2d80520bef13cb93107699714bc0d2be5a2787a9aa079ecec91b94508a8125a4",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detect.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detect.mjs",
-      "sha256": "f5dfd05ca1e314acd8ed79c6301a20a1b844f2eb6691bd63e04116a8e7efb187",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/browser/injected/index.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/browser/injected/index.mjs",
-      "sha256": "636c59afe083227d6f7d03613a60bd2ac5fe5092b2efc4f4ff52cb6dd4ab79dd",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/cli/main.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/cli/main.mjs",
-      "sha256": "a319e56a41da58b1f6cccff8ca77dbc1f090fadce693fbc057276a315f53891f",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/design-system.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/design-system.mjs",
-      "sha256": "52d854090acb933bff492b17ed42ffd8032f705851aae381032572c54d5527fc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/detect-antipatterns-browser.js",
-      "source": "~/.agents/skills/impeccable/scripts/detector/detect-antipatterns-browser.js",
-      "sha256": "5fa3b211e05d77e015c1443117f9b41074f65bf9eb49c23e1f9a2d960b2815fc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/detect-antipatterns.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs",
-      "sha256": "c48465e64d390d97e7a3891fbe443e2abe45c3c6da58b5df26cb847bb88018cc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/engines/browser/detect-url.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/engines/browser/detect-url.mjs",
-      "sha256": "a972cb4fc1390ba131e6cd9707b4b20aa2730ad04c43b0a9551321777c04c8e9",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/engines/regex/detect-text.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs",
-      "sha256": "799ac535620096cf497ee9ab8cf81010d65749586644f7152a2dea95496528ac",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs",
-      "sha256": "498cd6541e27fc8c9265e98fcee99a45b91eca2f3902f34c190dacbc0659b31d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs",
-      "sha256": "06437c765cddd1b0bd8b90f216fce0b8b34f3016eda54cb7a8947c03bef8f729",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/engines/visual/screenshot-contrast.mjs",
-      "sha256": "b4520b3f001079bd175bf20d46c5197b1b8ec5fb98fdf72c50a24c0b6598ee99",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/findings.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/findings.mjs",
-      "sha256": "8b8af7212c8515d6791a8af1375d0619a9f9a707a881e6fbd850e4216b3f8eca",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/node/file-system.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/node/file-system.mjs",
-      "sha256": "a6369b2573cf8af096a5f38f85a9cf4ee3af68817846a0ec9047534cbe05d05e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/profile/profiler.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/profile/profiler.mjs",
-      "sha256": "5e201f3557360bd368a3977fecf925f376fd95f8a4dd6c4cc63fbd62848cda43",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/registry/antipatterns.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/registry/antipatterns.mjs",
-      "sha256": "4544ccca3d7c341d878b941fbe20620750dbf9d29dd6d15e063128a1e390b345",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/rules/checks.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/rules/checks.mjs",
-      "sha256": "fd02ff7e5af0ab13cdcf3ce7ac4bc7c2f937d408ce853c25e387841819bf45b6",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/shared/color.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/shared/color.mjs",
-      "sha256": "3e10dc8c3d8f19c6c76ac53d4a129ae1500f0a544d23e4c7d67c83c56b2a454d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/shared/constants.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/shared/constants.mjs",
-      "sha256": "606f50159d56b5e972724c13933e63220696636215292e5316846426f3e12896",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/shared/fonts.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/shared/fonts.mjs",
-      "sha256": "869c297295a10082d87988f31c136c5df9ddad84da0c2bbba2e85e1261e320a6",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/shared/inline-ignores.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/shared/inline-ignores.mjs",
-      "sha256": "74c80303e25f017b4671ae299b9fca424a5f7714203d19207a8d8896dfd2eecc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/detector/shared/page.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/detector/shared/page.mjs",
-      "sha256": "b4cef5548d84fa90d15e6b42b20be9ef74ed05e4e6e46076ec5acc61b343315c",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/doctor.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/doctor.mjs",
-      "sha256": "859c3450436106252957c2f7481e368751dfe6383fc7a78ab87d405c39bad182",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/embed-prompt.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/embed-prompt.mjs",
-      "sha256": "166db97ec593659eb4c41fc3a2461e7f65d697731b420ba950a00ca2d1295c81",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/generate-image.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/generate-image.mjs",
-      "sha256": "0994c7ab8bc280b9b09676bc0296ca9eea8609b00b1a48eb783486f145c0f338",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/hook-admin.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/hook-admin.mjs",
-      "sha256": "7985b9e77049bf747e5d9b7a11a143c69e9568109e52e408327ae3ddb9fa279d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/hook-before-edit.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/hook-before-edit.mjs",
-      "sha256": "49224a98a9addbeaca554b648c3973cb0250ba4cf9dfb56a1b4469c56d98dccc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/hook-lib.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/hook-lib.mjs",
-      "sha256": "0c710385ccfe5e58b045e7f88c8c5fdaae35d5c4441133c2939c910d93c2d88c",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/hook.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/hook.mjs",
-      "sha256": "4e3629e60d2672258ab98ae382325096a237f100cb0f430d9f692b6d5b93cc7e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/artifact-schema.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/artifact-schema.mjs",
-      "sha256": "ad0a72e96c74be09490b1aea095478e307f45d707b15021c922cbd4466619359",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/composition-catalog.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/composition-catalog.mjs",
-      "sha256": "a733122589e5bf6dbfcfbc2f9d016d6f54db0e4cebf278ac7f6a9cea374c9916",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/concept-catalog.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/concept-catalog.mjs",
-      "sha256": "43fa911f54d6f36384c727a62b4bfead8a7b282d0d7ad56230fdd59d1be2ac01",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/design-parser.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/design-parser.mjs",
-      "sha256": "94d3a97903157c54d3c7a41f929ef5059c29b11d736f7cb52db82a55488ad76f",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/impeccable-config.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/impeccable-config.mjs",
-      "sha256": "7297e323a700ef8f819641169ebb1c1ae09e7f730d947eaf77a83dd415c2e3fd",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/impeccable-paths.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/impeccable-paths.mjs",
-      "sha256": "276ec7ac47e3c250e76616755d83cca4846f0f951b51c29f985ec84b51282aa2",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/is-generated.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/is-generated.mjs",
-      "sha256": "2d6c37f821cb42161264068b81c4c97629a653b661403cedadb5eb23099d0acc",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/open-system-browser.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/open-system-browser.mjs",
-      "sha256": "3785ef4ba47bbbe176469e2536e8ef29e885f955970404f46ff34763f831bf11",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/provider.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/provider.mjs",
-      "sha256": "998c57324fdab98a0bfbd01a6099eadac7276038da961697d6069bbdeb0e5856",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/roll-selection.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/roll-selection.mjs",
-      "sha256": "769cf0d4f8ea8aaee78ae29c7ee9ec27a18070b2137e0ee18adff862c84634e5",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/staleness-deep.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/staleness-deep.mjs",
-      "sha256": "c6ea09855e346a3b3bdb9601bbe843db07cbd25e9ebac67d93bc75e14a372725",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/staleness-notice.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/staleness-notice.mjs",
-      "sha256": "2770f3360119836822a5823d08248976e327d49adbb06caee1492493e257c8c4",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/staleness.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/staleness.mjs",
-      "sha256": "bd1164f90403275180ac522e4d76167ded94e8b090275c3976a894f88156641b",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/surface-briefs.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/surface-briefs.mjs",
-      "sha256": "abcc992d8d05475f8761b4d9147ffdf0258e17facb9abedcc0c77c7a56600e0d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/target-args.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/target-args.mjs",
-      "sha256": "8f8b902d9ec7dbad0431226bb8aea935cd67d68878d19d95a605be0585056f31",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/target-slug.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/target-slug.mjs",
-      "sha256": "dbc2670ad1461658d1b43fe15778ac220bc0db57af1f3fd8ccb6251b5ca5a2a4",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/lib/template-extensions.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/lib/template-extensions.mjs",
-      "sha256": "1a3808237835998f3fea600424c64ab1775beac7e0c344d6b23f472ffc2a3e64",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-accept.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-accept.mjs",
-      "sha256": "f823b4f71a6ae21ffb8b52aa3a78768f0bee551329cf76ad4144e4680a05c154",
+      "target": "skills/impeccable/scripts/impeccable.cmd",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/impeccable.cmd",
+      "sha256": "2aec73107203ca9952e1bbda826967e43abce30733a380b1f427da6e162dae35",
       "executable": false
     },
     {
       "target": "skills/impeccable/scripts/live-browser-dom.js",
-      "source": "~/.agents/skills/impeccable/scripts/live-browser-dom.js",
-      "sha256": "bcfa4022e741f8034b841aed76b9ea3f6a64a8e08e4dfa43ba99f8be65a73393",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/live-browser-dom.js",
+      "sha256": "4b379aff87ce0f485008a2b6a0dc711d00a869f5cf0ec2459279d6364fbf0c9e",
+      "executable": false
+    },
+    {
+      "target": "skills/impeccable/scripts/live-browser-ignores.js",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/live-browser-ignores.js",
+      "sha256": "ba8905ab865fde5162e34fc17eb80eba26cc990b319b14a6eed6ca89fd491897",
       "executable": false
     },
     {
       "target": "skills/impeccable/scripts/live-browser-session.js",
-      "source": "~/.agents/skills/impeccable/scripts/live-browser-session.js",
-      "sha256": "dddcb8b941f7460aa6a134f7d456b1820747172c12e01de36dab3265b1065cff",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/live-browser-session.js",
+      "sha256": "e042339a54d4521fc47555b602013ed5b51410ec9d7d8878d99a526f5f237f68",
       "executable": false
     },
     {
       "target": "skills/impeccable/scripts/live-browser.js",
-      "source": "~/.agents/skills/impeccable/scripts/live-browser.js",
-      "sha256": "0a22b857f473c2bf38f69c278ab82b7c69c6621ea102a76b699030a1b74327f5",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-commit-manual-edits.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-commit-manual-edits.mjs",
-      "sha256": "f179372ebcd34723cfca72bf718853beb5cfa05ea3a02e9137508d585eb94aa9",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-complete.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-complete.mjs",
-      "sha256": "28db300c3a5b42ee01d4250a664020523d2b85158fa987d92c403cab19ae030c",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-copy-edit-agent.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-copy-edit-agent.mjs",
-      "sha256": "e33514592d56b8e8416f3e7c58ee11a2416047ad559c096c3f16c4e9fc57c41c",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-discard-manual-edits.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-discard-manual-edits.mjs",
-      "sha256": "fa967fe27e442dd6c9b467713dd4a05c5d2189af03ad76b98bae9f6642cda545",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-inject.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-inject.mjs",
-      "sha256": "0e1bc4e9a43b74d4b4571ff2191f813b8716346a4bcafe7d42bd84a47397d92e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-insert.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-insert.mjs",
-      "sha256": "057c81807b2f02d565edd41456fb10a43fb01209cb60a541b58f653e480f8991",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-manual-edit-evidence.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-manual-edit-evidence.mjs",
-      "sha256": "c5a36c361c435fc023e17be16a78aaf672adb48a6a74e8177cfa775592502638",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-poll.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-poll.mjs",
-      "sha256": "ae7529597d53b5a11cd3a53b5b54f377ccb92968f521acaa08a1744ebd14dc14",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-resume.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-resume.mjs",
-      "sha256": "b5c9e4b1c27ea2dbbf95b563df7314ddb77c6aa75ce2c760cde15f7082ccbec0",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-server.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-server.mjs",
-      "sha256": "40b1b93948c46f85d1397443730efc3f01474949f5cc0414f45c154fb6ba74c2",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-status.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-status.mjs",
-      "sha256": "12ce152c6aec4ea2c938bd629b8406de0ee9926586e5af9fe550ab06bba88639",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-target.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-target.mjs",
-      "sha256": "7f18323b89167804c2d9005d4766b159c81268c9f21daab9fdec24f513f25eb0",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live-wrap.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live-wrap.mjs",
-      "sha256": "f0c5845155c76cd01422a5de92e15e1bb81bb531a2c2985edb21965c5ad38c0a",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live.mjs",
-      "sha256": "d59eb657dfb142fcb3fc9c159efd7ec50d62f2294eabecc6134c6cabda6d3996",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/accept-css.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/accept-css.mjs",
-      "sha256": "b72ea8f2cfc445598e8948f55e1625f5045ff1c5b968c246b92dbc839d4b6f1e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/accept-verify.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/accept-verify.mjs",
-      "sha256": "fcb04462d65b664f6d663a4fe993acd41921dea7d3c387b7755332290f951580",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/browser-script-parts.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/browser-script-parts.mjs",
-      "sha256": "74e9d7cdfb5851eb827770e6c44ec4eac532522c54f51999be7a42676f6e234e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/completion.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/completion.mjs",
-      "sha256": "d7821979aec5fbc2028a6d98aa3d0abe34b88b0e2527f6df4e4f71e5782430bd",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/event-validation.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/event-validation.mjs",
-      "sha256": "ef06987cfc2c8d8cde0e292fafec4a1aeba9fb43d84dffe2526fac803668c598",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/astro.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/astro.mjs",
-      "sha256": "9bc679fd9e2f2800e97519bd16f36af7afb696d61391a08f7c9bbc687f03e87d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/detect-utils.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/detect-utils.mjs",
-      "sha256": "c69d859d73574784c33e6ac81e537022d619dbaf7f6f2d3637317a3df41b30f8",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/index.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/index.mjs",
-      "sha256": "54936fa60f0abb9483fbaac59ba9797c4173e9a77f504ff3df9a32b208ae1bab",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/journal.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/journal.mjs",
-      "sha256": "536535b977a063fe220447a78cdd351fbc224ac1bfb1bdd1f0827577ad4a5954",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/nextjs.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/nextjs.mjs",
-      "sha256": "a724f8fd9be4ef0c58c268c81e0ff651da4ee6c5a7a7a96258932aaab0d3842e",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/nuxt.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/nuxt.mjs",
-      "sha256": "8f243e1e91f59b1a61036c0adf45ba4ea49e78983ee56d4634a6d567dfa7d263",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/script-src.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/script-src.mjs",
-      "sha256": "3594a9941214bcea837f2807bd1e77aca33aeb5cea5f4212f5c03f802e6d7f26",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/static-html.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/static-html.mjs",
-      "sha256": "4521a21f9b2d171d78a923d4e2c000b729549055f1f82ca1f1725be9455c10f1",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/sveltekit.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/sveltekit.mjs",
-      "sha256": "4f4cb04e6c584f7f179933c79f75514f2c7086a29205527667ba214a60022c2b",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/tag-strategy.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/tag-strategy.mjs",
-      "sha256": "deb03caaaaef15da569c7453d7a6839dc9a47cf504d5c6c74f1127a84d23c4eb",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/tanstack-start.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/tanstack-start.mjs",
-      "sha256": "be7b9135a7b934f29f119c301cf3572b622045120d65ec47444ee58ca51acd62",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/frameworks/vite-generic.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/frameworks/vite-generic.mjs",
-      "sha256": "63fadafbecf340f037e9d52912483774aa9a41761b1680b9c8cf9c2e5bba30b3",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/generation-preflight.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/generation-preflight.mjs",
-      "sha256": "d98806a798bc0425c204e3dcbbf40071fe9ab46a95bcfb3624f36740b6a0f1da",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/insert-ui.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/insert-ui.mjs",
-      "sha256": "c86839fc9be98eadc0ff6afaa6ab010a7539e9af77e8deeba898cb93f7f311f4",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/instructions.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/instructions.mjs",
-      "sha256": "9bebb2689fbf4f454b3c3afb2b58e1bcb70705113b05041f959f67caa5c802e1",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/manual-apply.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/manual-apply.mjs",
-      "sha256": "c0e7fc5c3d4a7d6e1d6a8e6f85cbe005e5dc01d77b16fd0735605f287c4c8b66",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/manual-edit-routes.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/manual-edit-routes.mjs",
-      "sha256": "5517c40db7c91a5b24b134f79cb0f87c90e307b2f7831b1de670d60e529557c0",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/manual-edits-buffer.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/manual-edits-buffer.mjs",
-      "sha256": "bbd1aba1b9bc891cba771ee8b891d344542119967ae4666e7147da59de5485fd",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/poll-lanes.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/poll-lanes.mjs",
-      "sha256": "a516bc942c55b66be915619794f4ec79aadf94d6966c6fc7aee24f1fbaa60ab3",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/roots.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/roots.mjs",
-      "sha256": "715e9658cb28746c126faf24bbd3cd949e1ebc5dd189eb455887544ae4efbf12",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/session-store.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/session-store.mjs",
-      "sha256": "03217be8aad575f3ce44c1a634c40a013ca18edeefa81894450637af2603c411",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/source-lock.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/source-lock.mjs",
-      "sha256": "2919dd7641a5ff2320a01a1bf9f9adcff6e7e2f2b3ccb1b48cdf0b5c091b3803",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/source-search.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/source-search.mjs",
-      "sha256": "429dcbcf21785df225fa97a24906dec11b5170e76df6ed0a2b098fa2c2057de2",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/svelte-ast.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/svelte-ast.mjs",
-      "sha256": "11feee00b0637e5960c2045f3dca290eb00ceef00f9a09e3fbf3458abfa8779d",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/svelte-component.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/svelte-component.mjs",
-      "sha256": "234dae2735aae9385716416a4e958d6890ec7cb42dec2e158fe128e8856eaf97",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/sveltekit-adapter.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/sveltekit-adapter.mjs",
-      "sha256": "b12650fd2b9801331fe13d4a2af60197e248954142aa2c09a7508c2a698e0e39",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/tanstack-adapter.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/tanstack-adapter.mjs",
-      "sha256": "e0265a317130051f51ff85c51fcd48056ac37dcd8665caa366cbd3fab6865690",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/ui-surfaces.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/ui-surfaces.mjs",
-      "sha256": "eccf5853861fd2df44a094037b9fa9302f7de8035e53c956bf8cbac7cd6c4baa",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/live/vocabulary.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/live/vocabulary.mjs",
-      "sha256": "f1765c853a8894074f511f7b34bda815552e45ea6458babee0ace97416c652ed",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/live-browser.js",
+      "sha256": "80edce2a2d4789c9f24e4bdd13c68b939ce436c997259f87a1abc61ffaa82013",
       "executable": false
     },
     {
       "target": "skills/impeccable/scripts/modern-screenshot.umd.js",
-      "source": "~/.agents/skills/impeccable/scripts/modern-screenshot.umd.js",
+      "source": "https://github.com/pbakaus/impeccable/blob/0e1a11e3f501388468b5d9949534f95a45dbb554/.agents/skills/impeccable/scripts/modern-screenshot.umd.js",
       "sha256": "bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/palette.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/palette.mjs",
-      "sha256": "6e09e15188033bfb8fe1f8de66f667c2b8b13d48cb55b1f50808330856e5fe16",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/pin.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/pin.mjs",
-      "sha256": "82c50a1bcabc9dda6487b1dd61bf74a8c2d67befd387aba6a0e283a2dd5ab144",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/serve-question.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/serve-question.mjs",
-      "sha256": "5d1d4d9e078960222cf1790605aec2d8b286fcbf7e6d7a6a2106b23d362cd90a",
-      "executable": false
-    },
-    {
-      "target": "skills/impeccable/scripts/surface-brief.mjs",
-      "source": "~/.agents/skills/impeccable/scripts/surface-brief.mjs",
-      "sha256": "acd03bf38f6aef2b5d5287cefccacac018063b5b5356c99d191b3bd012f28ed3",
       "executable": false
     },
     {
